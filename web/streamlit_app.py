@@ -102,7 +102,7 @@ def xu_ly(tin: dict) -> None:
         if ss.get("da_doc", 0) >= MOI_PHIEN:
             raise doc.LoiDoc(f"Mỗi lần mở trang chỉ đọc được {MOI_PHIEN} tài liệu.")
         if dem.get(nay, 0) >= MOI_NGAY:
-            raise doc.LoiDoc("Hôm nay đã hết lượt đọc hóa đơn. Mai bạn quay lại nhé.")
+            raise doc.LoiDoc("Hôm nay đã hết lượt đọc hóa đơn. Vui lòng thử lại vào ngày mai.")
         dem[nay] = dem.get(nay, 0) + 1
         ss.da_doc = ss.get("da_doc", 0) + 1
         ss.phien = doc.bat_dau(str(tep.get("ten", ""))[:120], tep["mime"], du_lieu, so_cai, str(tin.get("cong_ty", "")), nay, khac, tep.get("mau") is True, dau_ky if isinstance(dau_ky := tin.get("dau_ky"), dict) else None)

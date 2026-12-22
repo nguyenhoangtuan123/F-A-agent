@@ -233,7 +233,7 @@ def kiem_tra(hd: dict, so_cai: list[dict], hom_nay: date, khac: list[dict] = ())
     elif lap > hom_nay:
         them("ngay", "Ngày lập hóa đơn ở tương lai")
     if not han:
-        them("han", "Hóa đơn không ghi hạn thanh toán, bạn cần chọn ngày", True)
+        them("han", "Hóa đơn không ghi hạn thanh toán, cần chọn ngày trả", True)
     elif lap and han < lap:
         them("ngay", "Hạn thanh toán trước ngày lập hóa đơn", True)
     if hd["da_thanh_toan"]:
@@ -612,7 +612,7 @@ def buoc_tiep(p: dict, ai) -> dict:
     p["luot"] += 1
     if not dung:  # bị cắt, từ chối hoặc sai khuôn: không chạy công cụ nào, thử lại đúng một lần
         if p.get("da_thu_lai"):
-            raise LoiDoc("AI chưa đọc được tài liệu này. Bạn hãy nhập tay.")
+            raise LoiDoc("AI chưa đọc được tài liệu này. Vui lòng nhập tay.")
         p["da_thu_lai"] = True
         return p
     if not goi and p["hoa_don"]:
@@ -638,7 +638,7 @@ def buoc_tiep(p: dict, ai) -> dict:
         return ket_thuc()
     ai.tra_loi(p, ket_qua_cc)
     if p["luot"] >= SO_LUOT_TOI_DA:
-        dung_som("Dừng vì đã đủ số lượt, bạn hãy xem kỹ kết quả")
+        dung_som("Đã dừng vì đủ số lượt, cần kiểm tra kỹ kết quả")
     return p
 
 
