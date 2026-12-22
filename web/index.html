@@ -161,20 +161,25 @@ label input { margin-top: 8px; }
 #nho i { position: relative; } #nho i::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); background: var(--bg-main); border-radius: 3px 3px 0 0; }
 #nho i.hut::before { background: #ff6f80; } #nho u { position: absolute; left: 0; right: 0; border-top: 2px dashed #fff; }
 @media(max-width: 760px) { nav b, #kq small span { display: none; } #dubao { display: flex; flex-direction: column; padding-top: 16px; } #dubao > :nth-child(2) { order: 3; } #chu { margin: 12px 0; } #dubao .hang { margin-top: 14px; } #tuan .o { height: 215px; } #tuan { padding: 0 6px; } #tuan .ho span, #tuan .ten i, #tuan .ten small { display: none; } #tuan button:not([aria-pressed=true]) .gia { display: none; } #tuan .gia { left: -14px !important; right: -14px !important; } #tuan .gia.trong { color: var(--ink); } #tuan .gia b { background: #fff; padding: 1px 4px; border-radius: 4px; } #tuan .ten { min-height: 44px; padding-top: 11px; } #kq strong { font-size: 19px; } }
+/* Mỗi tab là một trang: chỉ hiện phần của trang đang mở */
+body:not([data-trang=dubao]) :is(#dubao, #mottuan), body:not([data-trang=xoay]) #xoay, body:not([data-trang=chia]) #chia, body:not([data-trang=viec]) #viec, body:not([data-trang=solieu]) #solieu, body:is([data-trang=dubao], [data-trang=solieu]) #chuaco { display: none; }
+body:not([data-trang=dubao]) { background: var(--bg-white); } body:is([data-trang=xoay], [data-trang=viec]) { background: var(--bg-light-yellow); }
+nav a[aria-current=page] { background: var(--ink); color: #fff; border-bottom-color: var(--ink); }
 [hidden] { display: none!important; }
 @media(prefers-reduced-motion: reduce) { * { transition: none!important; scroll-behavior: auto!important; } }
-</style></head><body>
+</style></head><body data-trang="dubao">
 <nav><div class="khung"><b>Trợ lý dòng tiền</b><div class="ds"><a href="#dubao">Dự báo</a><a href="#xoay">Xoay tiền</a><a href="#chia">Chia tiền</a><a href="#viec">Việc cần làm</a><a href="#solieu">Số liệu</a></div></div></nav>
 
 <header id="dubao"><div class="tren"><div class="khung">
 <p id="vd">Đang xem số liệu ví dụ của một công ty vật liệu xây dựng. <button id="dungcua">Dùng số liệu của tôi</button></p>
 <h1 id="kl" aria-live="polite"></h1><p id="kl2"></p>
-<div class="hang"><div class="kb" id="kb" role="group" aria-label="Khách trả nhanh hay chậm"></div><button class="c" id="goiy1">Gợi ý cách xoay tiền</button></div>
+<div class="hang"><div class="kb" id="kb" role="group" aria-label="Khách trả nhanh hay chậm"></div><button class="c" id="goiy1">Gợi ý cách xoay tiền</button><button id="xemcach" hidden>Xem các cách đang thử</button></div>
 </div></div>
 <div class="tren"><div class="khung" id="chu"></div></div>
 <div id="tuan" role="group" aria-label="Tiền thấp nhất của từng tuần. Chọn một tuần để xem chi tiết"></div></header>
 
 <main>
+<div class="dai" id="chuaco" hidden><div class="khung"><h2>Chưa có số liệu để tính</h2><p class="phu">Nhập tiền đang có và các khoản thu, chi trước, rồi quay lại trang này.</p><p style="margin-top:18px"><button class="c" id="nhapngay">Nhập số liệu</button></p></div></div>
 <section class="dai" id="mottuan"><div class="khung haicot"><div><h2 id="t-ten"></h2><p class="phu" id="t-y"></p><div class="so4" id="t-so"></div></div><ul class="ds1" id="t-ds"></ul></div></section>
 
 <section class="dai" id="xoay"><div class="khung"><h2>Làm gì để kịp xoay tiền?</h2><p class="phu">Bật thử từng cách, các cột tiền sẽ đổi theo. Đây chỉ là tính thử, chưa có gì được gửi cho ai.</p>
@@ -289,8 +294,8 @@ function tinh(){
   $("loi").textContent=[...q.chung,nl?`${nl} khoản còn thiếu hoặc sai (viền cam), chưa được tính vào dự báo`:""].filter(Boolean).join(". ");
   document.querySelectorAll("#bang tr[data-id]").forEach(tr=>tr.querySelectorAll("[data-k]").forEach(i=>i.classList.toggle("loi",!!q.loi[tr.dataset.id]?.includes(i.dataset.k))));
   $("vd").hidden=!S.vidu;const co=!!dl&&dl.khoan.length>0;
-  for(const i of["mottuan","xoay","chia","viec"])$(i).hidden=!co;for(const i of["chu","tuan","kb","goiy1"])$(i).toggleAttribute("hidden",!co);
-  if(!co){$("kl").textContent="Nhập số liệu để xem tuần nào thiếu tiền";$("kl2").textContent=dl?"Thêm ít nhất một khoản thu hoặc chi ở phần Số liệu bên dưới.":q.chung.join(". ")+".";luu();return}
+  for(const i of["mottuan","xoay","chia","viec"])$(i).hidden=!co;$("chuaco").hidden=co;if(!co)$("xemcach").hidden=true;for(const i of["chu","tuan","kb","goiy1"])$(i).toggleAttribute("hidden",!co);
+  if(!co){$("kl").textContent="Nhập số liệu để xem tuần nào thiếu tiền";$("kl2").textContent=dl?"Thêm ít nhất một khoản thu hoặc chi ở trang Số liệu.":q.chung.join(". ")+".";luu();return}
   cach=cacCach(dl,S.kb);pa=dangThu(S.kb);G=duBao(dl,S.kb);F=duBao(dl,S.kb,pa);
   dau(nl);tuanMot();xoay();chia();viec();luu();
   try{window.claude?.hot?.snapshot(()=>S)}catch{}
@@ -300,7 +305,7 @@ function dau(nl){
   $("kl").textContent=!h?(pa.length?"Đủ tiền cả 13 tuần, nếu mọi bên đồng ý":"13 tuần tới đủ tiền"):d.thap<0?`Tuần ${d.so} không đủ tiền trả, thiếu ${tien(-d.thap)}`:`Tuần ${d.so} hụt ${tien(h)} so với mức dự phòng`;
   $("kl2").textContent=(!h?`Lúc thấp nhất là ngày ${nv(d.luc)}, vẫn còn ${tien(d.thap)}.`:d.thap<0?`Căng nhất là ngày ${nv(d.luc)}. Muốn giữ đủ dự phòng thì cần thêm ${tien(h)}.`:`Ngày ${nv(d.luc)} chỉ còn ${tien(d.thap)}, trong khi bạn muốn giữ ít nhất ${tien(dl.du)}.`)+kem;
   $("kb").innerHTML=Object.entries(KB).map(([m,t])=>`<button data-v="${m}" aria-pressed="${m===S.kb}">${t}<b>Thấp nhất ${sv(duBao(dl,m,dangThu(m)).day.thap)}</b></button>`).join("");
-  $("goiy1").hidden=!G.hut||!cach.length;$("goiy1").textContent=pa.length?"Bỏ các cách đang thử":"Gợi ý cách xoay tiền";
+  $("goiy1").hidden=!G.hut||!cach.length;$("xemcach").hidden=!pa.length;$("goiy1").textContent=pa.length?"Bỏ các cách đang thử":"Gợi ý cách xoay tiền";
   veCot()}
 const tuanDangXem=()=>S.tuan||F.day.so;
 function tuanMot(){const t=F.tuan[tuanDangXem()-1],x=tinhTrang(t.thap,dl.du);
@@ -324,7 +329,7 @@ new ResizeObserver(()=>{if(F&&!$("tuan").hidden)veCot()}).observe($("dubao"));
 const cotNho=()=>{const[p]=thang();return`<div id="nho" aria-hidden="true">${F.tuan.map(t=>`<i class="${t.thap<dl.du?"hut":""}" style="--h:${Math.max(3,p(Math.max(t.thap,0)))}%"></i>`).join("")}<u style="bottom:${p(dl.du)}%"></u></div>`};
 /* ---- xoay tiền ---- */
 function xoay(){const co=cach.length;
-  $("kq").innerHTML=!G.hut?`<strong>Chưa cần xoay tiền</strong><small>Cả 13 tuần đều trên mức dự phòng.</small>`:!co?`<strong>Chưa có cách nào để thử</strong><small>Đánh dấu “Hoãn được” cho khoản chi có thể trả chậm ở phần Số liệu, hoặc tính tới vay hay góp thêm vốn.</small>`:
+  $("kq").innerHTML=!G.hut?`<strong>Chưa cần xoay tiền</strong><small>Cả 13 tuần đều trên mức dự phòng.</small>`:!co?`<strong>Chưa có cách nào để thử</strong><small>Đánh dấu “Hoãn được” cho khoản chi có thể trả chậm ở trang Số liệu, hoặc tính tới vay hay góp thêm vốn.</small>`:
   `<strong>${F.hut?`Còn hụt ${tien(F.hut)}`:"Đủ tiền cả 13 tuần"}</strong><small>${pa.length?`Đang thử ${pa.length} cách. Không làm gì thì hụt ${tien(G.hut)}.${daThu?`<span> Gợi ý này chọn từ ${daThu} phương án, ưu tiên ít phụ thuộc khách.</span>`:""}`:"Bật từng cách bên dưới, hoặc để trang gợi ý."}</small><button id="goiy2">${pa.length?"Bỏ chọn":"Gợi ý"}</button>${cotNho()}`;
   const do1=p=>G.hut-duBao(dl,S.kb,[p]).hut,som=cach.filter(p=>p.kieu==="som").map(p=>[p,do1(p)]).sort((a,b)=>b[1]-a[1]),ch=cach.filter(p=>p.kieu==="hoan");
   $("som").innerHTML=som.map(([p,x])=>`<div class="cach"><label class="ten" for="g${esc(p.id)}">${esc(p.ten)}, ${tien(p.x)}<span>Đỡ được ${tien(x)}</span></label><input type="checkbox" role="switch" class="gat" id="g${esc(p.id)}" data-id="${esc(p.id)}" ${S.chon[p.id]==="som"?"checked":""}><p>${p.k.ngay<dl.bd?`Đã trễ ${dl.bd-p.k.ngay} ngày, nên gọi sớm.`:"Khách có thể xin giảm giá để trả sớm."} Tính tiền về ngày ${ng(p.moi)}.</p></div>`).join("")||`<p class="phu">Không có khoản thu nào cần kéo sớm.</p>`;
@@ -357,7 +362,7 @@ function bang(){
 let hBao=0;function bao(t,lui){const o=$("bao");o.firstChild.textContent=t;o.lastElementChild.hidden=!lui;cu=lui||null;o.hidden=false;clearTimeout(hBao);hBao=setTimeout(()=>o.hidden=true,lui?9000:4500)}
 function thay(moi,t){const truoc=JSON.stringify(S);S=moi;loc="";$("tim").value="";thuSua={};daThu=0;bang();tinh();bao(t,truoc)}
 const them=loai=>{const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ngay:"",loai,ten:"",ma:"",so:"",da:"",tre:"",hoan:false,nhom:""};S.rows.unshift(r);loc="";$("tim").value="";bang();document.querySelector("#bang tbody input").focus()};
-const trong=()=>{const h=homNay();thay({...macDinh(),start:iso(h-((h+3)%7)),tong:"",han:"",du:"",rows:[],vidu:false,ct:S.ct},"Đã mở bảng trống");$("solieu").scrollIntoView();$("d-tong").focus({preventScroll:true})};
+const trong=()=>{const h=homNay();thay({...macDinh(),start:iso(h-((h+3)%7)),tong:"",han:"",du:"",rows:[],vidu:false,ct:S.ct},"Đã mở bảng trống");mo1("solieu");$("d-tong").focus({preventScroll:true})};
 /* ---- Excel ---- */
 const COT=["Ngày dự kiến","Loại","Đối tác / nội dung","Chứng từ / đợt","Giá trị đợt","Đã thanh toán","Còn dự kiến","Nguồn đối chiếu","Nhóm chi","Hoãn được?","Khách thường trễ (ngày)"];
 const thuVien=()=>window.ExcelJS?Promise.resolve():new Promise((ok,hong)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";s.onload=ok;s.onerror=()=>hong(Error("Cần có mạng để đọc và tạo file Excel. Hãy kiểm tra kết nối rồi thử lại."));document.head.append(s)});
@@ -386,7 +391,16 @@ let tai=null;const trongKhung=!window.TU_HOST&&location.protocol!=="file:"&&!/^(
 if(trongKhung){$("tai").hidden=true;window.claude?.use?.("downloads").then(d=>{tai=d;$("tai").hidden=!d}).catch(()=>{})}
 /* ---- sự kiện ---- */
 const bam=(id,s,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest(s);if(b)f(b,e)});
-document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a");if(a){e.preventDefault();$(a.getAttribute("href").slice(1)).scrollIntoView()}});
+const TRANG=["dubao","xoay","chia","viec","solieu"];
+/* luu=true thì thêm vào lịch sử, để nút quay lại của trình duyệt về đúng trang trước. */
+function mo1(t,luu=true){if(!TRANG.includes(t))t="dubao";const cu=document.body.dataset.trang;document.body.dataset.trang=t;
+  document.querySelectorAll("nav a").forEach(a=>{const o=a.hash==="#"+t||a.getAttribute("href")==="#"+t;if(o){a.setAttribute("aria-current","page");const d=a.parentElement;d.scrollLeft=a.offsetLeft-d.offsetLeft-(d.clientWidth-a.offsetWidth)/2}else a.removeAttribute("aria-current")});
+  if(luu&&t!==cu)try{history.pushState({t},"","#"+t)}catch{try{history.pushState({t},"")}catch{}}
+  if(t==="dubao"&&F)veCot(); // lúc ẩn không đo được chiều cao
+  scrollTo({top:0,behavior:"instant"})}
+addEventListener("popstate",e=>mo1(e.state?.t||location.hash.slice(1),false));
+document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();mo1(a.getAttribute("href").slice(1))}});
+$("nhapngay").onclick=()=>{mo1("solieu");$("d-tong").focus({preventScroll:true})};$("xemcach").onclick=()=>mo1("xoay");
 bam("kb","button",b=>{S.kb=b.dataset.v;daThu=0;tinh();document.querySelector(`#kb [data-v=${S.kb}]`).focus()});
 bam("tuan","button",b=>{S.tuan=+b.dataset.v;dau(Object.keys(kiemTra(S).loi).length);tuanMot();luu();document.querySelector(`#tuan [data-v="${S.tuan}"]`).focus();$("mottuan").scrollIntoView({block:"nearest"})});
 $("goiy1").onclick=goi;bam("kq","#goiy2",goi);
@@ -406,10 +420,11 @@ bam("bang",".xoa",b=>{const i=S.rows.findIndex(r=>r.id===b.closest("tr").dataset
 $("bao").lastElementChild.onclick=()=>{if(cu){S=JSON.parse(cu);cu=null;bang();tinh()}$("bao").hidden=true};
 bam("loc","button",b=>{loc=b.dataset.v;bang();tinh();document.querySelector(`#loc [data-v="${loc}"]`).focus()});$("tim").oninput=()=>{bang();tinh()};
 $("themthu").onclick=()=>them("Thu");$("themchi").onclick=()=>them("Chi");$("trong").onclick=trong;$("dungcua").onclick=trong;$("vidu").onclick=()=>thay({...macDinh(),ct:S.ct},"Đã mở số liệu ví dụ");
-$("mo").onclick=()=>$("tep").click();$("tep").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;bao("Đang đọc file…");try{const m=await docFile(f);thay(m,`Đã mở ${m.rows.length} khoản từ file`);$("dubao").scrollIntoView()}catch(x){bao(x.message)}};
+$("mo").onclick=()=>$("tep").click();$("tep").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;bao("Đang đọc file…");try{const m=await docFile(f);thay(m,`Đã mở ${m.rows.length} khoản từ file`);mo1("dubao")}catch(x){bao(x.message)}};
 $("tai").onclick=async()=>{bao("Đang tạo file…");try{const b=await taoFile(),t=`Dong tien ${S.start||""}.xlsx`;if(tai)await tai.save({filename:t,data:b});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=t;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}bao("Đã tạo file Excel")}catch(x){bao(x?.message?.startsWith("Cần có mạng")?x.message:"Chưa tải được file. Hãy thử lại.")}};
 addEventListener("claude:export",e=>e.detail.setRows("#bang",S.rows.map(r=>({"Ngày":r.ngay,"Loại":r.loai,"Nội dung":r.ten,"Số hóa đơn":r.ma,"Số tiền (triệu)":String(r.so),"Đã trả":String(r.da),"Nhóm":r.nhom,"Hoãn được":r.hoan?"Có":"","Hay trễ (ngày)":String(r.tre)}))));
 /* ---- mở trang ---- */
+mo1(history.state?.t||location.hash.slice(1),false);
 const mo=d=>{let x=hop(d)?d:null;if(!x)try{x=JSON.parse(localStorage.getItem(KHOA))}catch{}if(hop(x)&&!(x.vidu&&x.start!==macDinh().start))S={...macDinh(),...x};bang();tinh()};
 if(window.claude?.hot?.ready)window.claude.hot.ready(mo);else mo(window.claude?.hot?.data);
 }</script></body></html>
