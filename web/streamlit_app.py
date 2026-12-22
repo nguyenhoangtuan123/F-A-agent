@@ -105,7 +105,7 @@ def xu_ly(tin: dict) -> None:
             raise doc.LoiDoc("Hôm nay đã hết lượt đọc hóa đơn. Mai bạn quay lại nhé.")
         dem[nay] = dem.get(nay, 0) + 1
         ss.da_doc = ss.get("da_doc", 0) + 1
-        ss.phien = doc.bat_dau(str(tep.get("ten", ""))[:120], tep["mime"], du_lieu, so_cai, str(tin.get("cong_ty", "")), nay, khac, tep.get("mau") is True)
+        ss.phien = doc.bat_dau(str(tep.get("ten", ""))[:120], tep["mime"], du_lieu, so_cai, str(tin.get("cong_ty", "")), nay, khac, tep.get("mau") is True, dau_ky if isinstance(dau_ky := tin.get("dau_ky"), dict) else None)
     elif viec == "tiep" and str(tin.get("phien")) == ss.get("phien_id") and "phien" in ss:
         doc.buoc_tiep(ss.phien, tao_ai(*chon_ai()))
 

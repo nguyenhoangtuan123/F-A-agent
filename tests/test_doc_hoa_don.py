@@ -3,12 +3,14 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace as N
+import json
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "web"))
 import doc_hoa_don as doc  # noqa: E402
 
+MAU = Path(__file__).resolve().parents[1] / "web" / "mau"
 NAY = date(2026, 12, 22)
 SO_CAI = [{"ten": "Nhà cung cấp xi măng", "ma": "XM-31", "ngay": "2026-12-29", "loai": "Chi", "dong": 350_000_000},
           {"ten": "Nhà cung cấp xi măng", "ma": "XM-35", "ngay": "2027-02-24", "loai": "Chi", "dong": 250_000_000}]
@@ -24,6 +26,13 @@ def hd(**doi):
 
 def ma(h, so_cai=(), khac=()):
     return {x["ma"]: x["chan"] for x in doc.kiem_tra(h, list(so_cai), NAY, khac)}
+
+
+DAU_KY = {"start": "2026-12-21", "tong": 1_000_000_000, "han": 0, "du": 500_000_000, "kb": "thuong"}
+
+
+def ket(**doi):
+    return goi("ket_luan", {"stt": 1, "de_xuat": "cho_tra_loi", "ly_do": "Tổng tiền không khớp.", "bang_chung": ["Dòng tổng ghi 17.000"], "viec": ["Gọi bên bán"], "ngay_goi_y": "", **doi}, "k")
 
 
 def goi(ten, vao, i="t1"):
@@ -76,6 +85,14 @@ class QuyTac(unittest.TestCase):
         self.assertEqual(kq(hd()), ["dat"] * 6 + ["khong"])
         self.assertEqual(kq(hd(tien_thue=None, ma_so_thue_ben_ban="", so_hoa_don="", han_thanh_toan="")), ["khong", "xem", "khong", "xem", "khong", "dat", "khong"])
 
+    def test_phong_to(self):
+        for mime, ten in (("application/pdf", "1-thep.pdf"), ("image/png", "2-xang-dau.png")):
+            self.assertTrue(doc.cat_vung(mime, (MAU / ten).read_bytes(), 1, (50, 50, 100, 80)).startswith(b"\xff\xd8\xff"))
+        with self.assertRaises(ValueError):
+            doc.cat_vung("application/pdf", (MAU / "1-thep.pdf").read_bytes(), 9, (0, 0, 100, 100))
+        with self.assertRaises(ValueError):
+            doc.cat_vung("image/png", (MAU / "2-xang-dau.png").read_bytes(), 1, (50, 50, 40, 60))
+
     def test_tep(self):
         doc.kiem_tep("application/pdf", b"%PDF-1.7")
         for mime, d in [("text/html", b"<html>"), ("application/pdf", b"MZ"), ("image/png", b"\x89PNG\r\n\x1a\n" + b"0" * doc.CO_TOI_DA)]:
@@ -85,7 +102,7 @@ class QuyTac(unittest.TestCase):
 
 class Agent(unittest.TestCase):
     def bat(self):
-        return doc.bat_dau("a.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY)
+        return doc.bat_dau("a.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY, dau_ky=DAU_KY)
 
     def chay(self, p, k):
         while not p["xong"]:
@@ -97,36 +114,65 @@ class Agent(unittest.TestCase):
         p = self.chay(self.bat(), k)
         self.assertEqual((len(k.gui), doc.ket_qua(p)[0]["xem"], p["tong_ket"]), (1, [], "Đã đọc 1 hóa đơn, đều đạt mọi kiểm tra."))
 
-    def test_doc_sai_roi_tu_sua(self):
-        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(tong_thanh_toan=17_000))]),
-                     ("tool_use", [goi("ghi_hoa_don", hd(luu_y=["Mờ con dấu"]), "t2")]))
-        ra = doc.ket_qua(self.chay(self.bat(), k))
-        self.assertEqual(ra[0]["tong_thanh_toan"], 11_000)
-        self.assertEqual([x["ma"] for x in ra[0]["xem"]], ["ai"])
+    def test_doc_sai_roi_phong_to_va_sua(self):
+        vung = dict(trang=1, trai=50, tren=60, phai=100, duoi=90, muc_dich="dòng tổng")
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(tong_thanh_toan=17_000))]), ("tool_use", [goi("phong_to", vung, "z")]), ("tool_use", [goi("ghi_hoa_don", hd())]))
+        p = self.bat()
+        p["tai_lieu"] = ("application/pdf", (MAU / "1-thep.pdf").read_bytes(), "")
+        ra = doc.ket_qua(self.chay(p, k))
+        self.assertEqual((ra[0]["tong_thanh_toan"], ra[0]["xem"], ra[0]["de_xuat"]), (11_000, [], None))
         self.assertIn("lệch 6.000", k.gui[1]["messages"][-1]["content"][0]["content"])
-        self.assertEqual(k.gui[1]["messages"][:1], k.gui[0]["messages"])  # lịch sử chỉ thêm
+        self.assertEqual(k.gui[2]["messages"][-1]["content"][0]["content"][1]["source"]["media_type"], "image/jpeg")
+        self.assertEqual(k.gui[2]["messages"][:3], k.gui[1]["messages"])  # lịch sử chỉ thêm
 
-    def test_tai_lieu_ghi_sai_that_thi_dung_sau_hai_luot(self):
-        sai = ("tool_use", [goi("ghi_hoa_don", hd(tong_thanh_toan=17_000))])
-        for lan_hai in (sai, ("end_turn", [N(type="text", text="Đúng như tài liệu")])):
-            k = KhachGia(sai, lan_hai)
-            ra = doc.ket_qua(self.chay(self.bat(), k))
-            self.assertEqual((len(k.gui), [x["ma"] for x in ra[0]["xem"]]), (2, ["so_hoc"]))
+    def test_xu_ly_den_de_xuat(self):
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(tong_thanh_toan=17_000))]),
+                     ("tool_use", [goi("soan_thu", {"stt": 1, "nguoi_nhan": "Thép Đại Việt", "noi_dung": "Xin gửi lại hóa đơn."}, "s"), ket(viec=[])]))
+        h = doc.ket_qua(self.chay(self.bat(), k))[0]
+        self.assertEqual((h["de_xuat"]["de_xuat"], h["thu"]["noi_dung"], [x["ma"] for x in h["xem"]]), ("cho_tra_loi", "Xin gửi lại hóa đơn.", ["so_hoc"]))
 
-    def test_trung_va_thieu_han_khong_ton_them_luot(self):
-        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(doi_tac="Xi măng Hoàng Long", so_hoa_don="XM-31", han_thanh_toan="", trich_han=""))]))
-        ra = doc.ket_qua(self.chay(self.bat(), k))
-        self.assertEqual({x["ma"] for x in ra[0]["xem"]}, {"trung", "han"})
+    def test_tu_choi_de_xuat_trai_quy_tac(self):
+        sai = hd(tong_thanh_toan=17_000)
+        for doi, chua in [({"de_xuat": "them"}, "lệch 6.000"), ({"de_xuat": "bo_qua"}, "trùng"), ({"viec": []}, "thư nháp"), ({"bang_chung": []}, "bằng chứng"), ({"ngay_goi_y": "2027-01-15"}, "đã thử")]:
+            k = KhachGia(("tool_use", [goi("ghi_hoa_don", sai)]), ("tool_use", [ket(**doi)]), ("tool_use", [ket()]))
+            p = self.chay(self.bat(), k)
+            tra = k.gui[2]["messages"][-1]["content"][0]
+            self.assertTrue(tra["is_error"])
+            self.assertIn(chua, tra["content"])
+            self.assertEqual(p["ket"][1]["de_xuat"], "cho_tra_loi")
 
-    def test_so_cai_khong_gui_cho_ai(self):
-        h = hd(doi_tac="Xi măng", so_hoa_don="XM-31", dong_hang=[], cong_truoc_thue=None, tien_thue=None, tong_thanh_toan=2_000_000_000)
-        k = KhachGia(("tool_use", [goi("ghi_hoa_don", h)]), ("end_turn", []))
-        p = self.chay(self.bat(), k)
-        self.assertEqual(doc.ket_qua(p)[0]["doi_tac"], "Nhà cung cấp xi măng")
-        gui = str(k.gui[1]["messages"][0]) + str(k.gui[1]["messages"][2])
-        self.assertIn("bất thường", gui)
-        for x in ("Nhà cung cấp xi măng", "300.000.000", "XM-31"):
-            self.assertNotIn(x, gui)
+    def test_trung_thi_tra_so_roi_bo_qua(self):
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(doi_tac="Xi măng Hoàng Long", so_hoa_don="XM-31"))]),
+                     ("tool_use", [goi("tra_so", {"ten": "", "so_hoa_don": "XM-31"})]), ("tool_use", [ket(de_xuat="bo_qua")]))
+        h = doc.ket_qua(self.chay(self.bat(), k))[0]
+        self.assertEqual(h["de_xuat"]["de_xuat"], "bo_qua")
+        gui = k.gui[2]["messages"][-1]["content"][0]["content"]
+        self.assertIn("350000000", gui)
+        self.assertNotIn("XM-35", gui)  # chỉ gửi khoản được tra
+
+    def test_thieu_han_thi_thu_ngay(self):
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(han_thanh_toan="", trich_han="", dong_hang=[], cong_truoc_thue=None, tien_thue=None, tong_thanh_toan=300_000_000))]),
+                     ("tool_use", [goi("thu_ngay_tra", {"stt": 1, "ngay": ["2027-01-15", "2027-05-01"]})]), ("tool_use", [ket(ngay_goi_y="2027-01-15")]))
+        h = doc.ket_qua(self.chay(self.bat(), k))[0]
+        self.assertEqual(h["de_xuat"]["ngay_goi_y"], "2027-01-15")
+        ra = json.loads(k.gui[2]["messages"][-1]["content"][0]["content"])
+        # 1 tỷ trừ 350 và 250 triệu trong sổ, trừ tiếp 300 triệu nếu trả trong 13 tuần
+        self.assertEqual([(x["tien_thap_nhat"], x["thieu_so_voi_du_phong"], x["trong_13_tuan"]) for x in ra], [(100_000_000, 400_000_000, True), (400_000_000, 100_000_000, False)])
+
+    def test_chua_co_so_du_hoac_so_lieu_hong_thi_tu_choi(self):
+        for dau_ky in ({}, {"start": "2026-12-21", "tong": "abc"}):
+            p = self.bat()
+            p["dau_ky"] = dau_ky
+            k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(han_thanh_toan=""))]), ("tool_use", [goi("thu_ngay_tra", {"stt": 1, "ngay": ["2027-01-15"]})]), ("end_turn", []))
+            self.chay(p, k)
+            self.assertTrue(k.gui[2]["messages"][-1]["content"][0]["is_error"])
+
+    def test_luu_y_cung_can_ket_luan(self):
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(luu_y=["Tài liệu có câu ra lệnh cho AI"]))]), ("tool_use", [ket(de_xuat="them")]))
+        self.assertEqual(doc.ket_qua(self.chay(self.bat(), k))[0]["de_xuat"]["de_xuat"], "them")
+
+    def test_agent_khong_co_cong_cu_hanh_dong_that(self):
+        self.assertEqual({c["name"] for c in doc.CONG_CU}, {"ghi_hoa_don", "phong_to", "tra_so", "thu_ngay_tra", "soan_thu", "ket_luan"})
 
     def test_nhieu_hoa_don(self):
         a, b = hd(tong_so_hoa_don=2), hd(stt=2, tong_so_hoa_don=2, so_hoa_don="TH-26")
@@ -167,6 +213,8 @@ class Agent(unittest.TestCase):
         self.assertEqual((doc.ket_qua(p)[0]["tong_thanh_toan"], p["tong_ket"]), (17_000, "Đã đọc 1 hóa đơn, 1 cần xem."))
         self.assertEqual(gui[1][1].parts[0].thought_signature, b"x")
         self.assertEqual(gui[1][2].parts[0].function_response.id, "g1")
+        ai.tra_loi(p, [("g2", "phong_to", "Ảnh", False, b"jpg")])
+        self.assertEqual(p["tin"][-1].parts[0].function_response.parts[0].inline_data.data, b"jpg")
 
     def test_het_luot_theo_phut_thi_cho(self):
         from google.genai import errors
