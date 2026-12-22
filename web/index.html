@@ -357,7 +357,7 @@ function bang(){
 let hBao=0;function bao(t,lui){const o=$("bao");o.firstChild.textContent=t;o.lastElementChild.hidden=!lui;cu=lui||null;o.hidden=false;clearTimeout(hBao);hBao=setTimeout(()=>o.hidden=true,lui?9000:4500)}
 function thay(moi,t){const truoc=JSON.stringify(S);S=moi;loc="";$("tim").value="";thuSua={};daThu=0;bang();tinh();bao(t,truoc)}
 const them=loai=>{const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ngay:"",loai,ten:"",ma:"",so:"",da:"",tre:"",hoan:false,nhom:""};S.rows.unshift(r);loc="";$("tim").value="";bang();document.querySelector("#bang tbody input").focus()};
-const trong=()=>{const h=homNay();thay({...macDinh(),start:iso(h-((h+3)%7)),tong:"",han:"",du:"",rows:[],vidu:false,ct:S.ct},"Đã mở bảng trống");location.hash="solieu";$("solieu").scrollIntoView();$("d-tong").focus({preventScroll:true})};
+const trong=()=>{const h=homNay();thay({...macDinh(),start:iso(h-((h+3)%7)),tong:"",han:"",du:"",rows:[],vidu:false,ct:S.ct},"Đã mở bảng trống");$("solieu").scrollIntoView();$("d-tong").focus({preventScroll:true})};
 /* ---- Excel ---- */
 const COT=["Ngày dự kiến","Loại","Đối tác / nội dung","Chứng từ / đợt","Giá trị đợt","Đã thanh toán","Còn dự kiến","Nguồn đối chiếu","Nhóm chi","Hoãn được?","Khách thường trễ (ngày)"];
 const thuVien=()=>window.ExcelJS?Promise.resolve():new Promise((ok,hong)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";s.onload=ok;s.onerror=()=>hong(Error("Cần có mạng để đọc và tạo file Excel. Hãy kiểm tra kết nối rồi thử lại."));document.head.append(s)});
@@ -382,10 +382,11 @@ async function taoFile(){await thuVien();const wb=new ExcelJS.Workbook,a=wb.addW
   for(let i=0;i<Math.max(200,S.rows.length+50);i++){const h=6+i,r=S.rows[i];if(r)[D(r.ngay),r.loai,r.ten||null,r.ma||null,X(r.so),X(r.da)??0,null,r.nguon||null,r.loai==="Chi"?(r.nhom||doanNhom(r.ten||"")):null,r.loai==="Chi"?(r.hoan?"Có":"Không"):null,r.loai==="Thu"?X(r.tre)??0:null].forEach((v,j)=>{if(v!=null)b.getCell(h,j+1).value=v});
     b.getCell(h,7).value={formula:`IF(E${h}="","",E${h}-F${h})`};b.getCell(h,1).numFmt=f;[["B","Thu,Chi"],["J","Có,Không"]].forEach(([c,l])=>b.getCell(c+h).dataValidation={type:"list",allowBlank:true,formulae:[`"${l}"`]})}
   return new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
-let tai=null;const trongKhung=location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let tai=null;const trongKhung=!window.TU_HOST&&location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 if(trongKhung){$("tai").hidden=true;window.claude?.use?.("downloads").then(d=>{tai=d;$("tai").hidden=!d}).catch(()=>{})}
 /* ---- sự kiện ---- */
 const bam=(id,s,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest(s);if(b)f(b,e)});
+document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a");if(a){e.preventDefault();$(a.getAttribute("href").slice(1)).scrollIntoView()}});
 bam("kb","button",b=>{S.kb=b.dataset.v;daThu=0;tinh();document.querySelector(`#kb [data-v=${S.kb}]`).focus()});
 bam("tuan","button",b=>{S.tuan=+b.dataset.v;dau(Object.keys(kiemTra(S).loi).length);tuanMot();luu();document.querySelector(`#tuan [data-v="${S.tuan}"]`).focus();$("mottuan").scrollIntoView({block:"nearest"})});
 $("goiy1").onclick=goi;bam("kq","#goiy2",goi);
