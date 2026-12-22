@@ -236,7 +236,9 @@ vietnamese.py          Vietnamese question reading for both Copilots
 dong_tien_app.py       Vietnamese 13-week cash assistant for non-technical users
 dong_tien.py           Its forecast, what-if, allocation, and Excel logic
 web/index.html         Same cash assistant as one web page; open it directly, no Python needed
-web/streamlit_app.py   Serves that page on Streamlit Community Cloud; stores nothing on the server
+web/streamlit_app.py   Serves that page on Streamlit Community Cloud and runs the invoice agent; writes no invoices to disk
+web/doc_hoa_don.py     Invoice agent: Gemini or Claude only reads images/PDFs and rereads doubtful fields; Python does the ledger lookup, rule checks, and summary
+web/mau/               Five fictional sample invoices (made by scripts/tao_hoa_don_mau.py)
 tro-ly-dong-tien.bat   One-click launch of the cash assistant (port 8502)
 i18n.py                Vietnamese/English display layer
 locales/vi.txt         Vietnamese interface text (edit wording here)
