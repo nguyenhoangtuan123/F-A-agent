@@ -4,7 +4,7 @@ import sqlite3
 
 import pandas as pd
 import plotly.graph_objects as go
-import streamlit as st
+import streamlit
 
 from dashboard import style_chart
 from epm import (CATEGORIES, METHODS, periods, base_plan, demo_plan, validate_plan, frame, from_frame,
@@ -14,7 +14,10 @@ from epm import (CATEGORIES, METHODS, periods, base_plan, demo_plan, validate_pl
 from epm_store import PlanStore
 from exports import csv_bytes
 from planning_chatbot import PlanningChatbot
+from i18n import localize, tr
 from uuid import uuid4
+
+st = localize(streamlit)
 
 
 SECTIONS = ["Planning", "Budgeting", "Forecasting", "Business drivers", "Cash planning", "Plan review"]
@@ -466,7 +469,7 @@ def _assistant(store, record, actor):
                                            ("Top variances", "top variances"), ("Export to Excel", "export that to Excel")]):
             if cols[i % len(cols)].button(label, key=f"epm_chat_suggestion_{i}", width="stretch"):
                 question = prompt
-        typed = st.chat_input("Ask about this plan…", key="epm_chat_input", max_chars=4000)
+        typed = st.chat_input("Ask in English or Vietnamese…", key="epm_chat_input", max_chars=4000)
         with st.expander("Assistant settings"):
             provider = st.selectbox("Provider", ["local fallback", "openai", "anthropic"], key="epm_chat_provider")
             st.caption("Local reports work without an API key. An optional provider can classify unfamiliar questions; only the question is sent. Calculations and plan changes stay in Python.")
@@ -544,10 +547,10 @@ def _assistant(store, record, actor):
                 st.session_state.pop("epm_chat_token", None)
                 st.session_state.pop("epm_proposal", None)
                 st.rerun()
-            transcript = "\n\n".join(m["role"].title() + ": " + m["content"] for m in messages)
+            transcript = "\n\n".join(tr(m["role"].title()) + ": " + tr(m["content"]) for m in messages)
             right.download_button("Save conversation", transcript, "planning_conversation.md", "text/markdown", width="stretch")
         # Forecasting renders the same shared proposal in its workbench, with one set of Apply controls.
-        if st.session_state.get("main_navigation") != "Forecasting" or expanded:
+        if st.session_state.get("main_navigation") != tr("Forecasting") or expanded:
             _proposal(store, record, actor)
 
 

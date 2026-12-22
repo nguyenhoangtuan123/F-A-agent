@@ -72,7 +72,9 @@ python -m pip install -r requirements.lock.txt
 streamlit run app.py
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead. The dashboard opens at **http://localhost:8501**.
+**Windows:** double-click [start.bat](start.bat). The first run creates `.venv` and installs the dependencies; later runs open the app directly. To do it by hand in PowerShell, activate with `.venv\Scripts\Activate.ps1`. The dashboard opens at **http://localhost:8501**.
+
+The interface, Copilot answers, briefs, and Excel reports are in Vietnamese by default. Switch to English at the top of the sidebar, or set `FPA_LANGUAGE=en`.
 
 **No API key is needed.** Both workspaces run locally. Planning includes a **24-month synthetic service-business plan** with six closed months and 18 future months. The actuals demonstration contains **600 synthetic monthly records** across 5 cost centers, 10 accounts, and 12 periods.
 
@@ -197,7 +199,7 @@ python scripts/check_repository.py
 python -m unittest discover -s tests -v
 ```
 
-The recorded release passes **213 offline tests**. The suite covers financial calculations, malformed inputs, missing actuals, allocation rounding, revenue/workforce/capital drivers, cash reconciliation, forecast evaluation, scenario scope, review locks, persistence, stale-edit conflicts, backup restore, spreadsheet exports, provider fallbacks, and Streamlit interactions.
+The recorded release passes **250 offline tests**. The suite covers financial calculations, malformed inputs, missing actuals, allocation rounding, revenue/workforce/capital drivers, cash reconciliation, forecast evaluation, scenario scope, review locks, persistence, stale-edit conflicts, backup restore, spreadsheet exports, provider fallbacks, and Streamlit interactions.
 
 [GitHub Actions](.github/workflows/ci.yml) runs the offline suite and dependency checks on pushes and pull requests. A configured workflow is not a claim that a hosted CI run has already passed. The [validation record](docs/VALIDATION.md) distinguishes local checks from services that have not been exercised.
 
@@ -230,12 +232,21 @@ dashboard.py           Chart calculations and stale-result invalidation
 review.py              Review register, backup/restore, reporting pack
 exports.py             Spreadsheet formatting and literal text handling
 reporting.py           Reporting currency and shared formatting
+vietnamese.py          Vietnamese question reading for both Copilots
+dong_tien_app.py       Vietnamese 13-week cash assistant for non-technical users
+dong_tien.py           Its forecast, what-if, allocation, and Excel logic
+web/index.html         Same cash assistant as one web page; open it directly, no Python needed
+tro-ly-dong-tien.bat   One-click launch of the cash assistant (port 8502)
+i18n.py                Vietnamese/English display layer
+locales/vi.txt         Vietnamese interface text (edit wording here)
+docs/vi/               Vietnamese in-app guides
+start.bat              One-click Windows setup and launch
 prompts.py             Provider instructions and tool descriptions
 examples/              Synthetic business sample
 docs/                  User workflow, system design, data contract, deployment
 scripts/               Synthetic actuals/planning reports and repository checks
 tests/                 Offline regressions and Streamlit interaction tests
-.github/               CI and contribution templates
+.github/               CI workflow
 ```
 
 </details>

@@ -4,9 +4,13 @@ Streamlit 1.63 renders these blocks but its get_widget_state only handles Widget
 instances. A browser sends the tab's selected label on every interaction; emulate
 that transport here. Real-browser tests separately verify tab clicks and layout.
 """
+import os
 from unittest.mock import patch
 from streamlit.proto.WidgetStates_pb2 import WidgetState
 from streamlit.testing.v1 import element_tree
+
+# Existing interaction tests address controls by their English labels.
+os.environ["FPA_LANGUAGE"] = "en"
 
 
 def stateful_tabs():

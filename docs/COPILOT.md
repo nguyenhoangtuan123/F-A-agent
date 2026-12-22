@@ -6,6 +6,10 @@ Copilot is a supervised assistant for the loaded monthly expense ledger. It can 
 
 The question box stays above the latest response. Answers grow to their natural height, without a fixed-height scrolling transcript or automatic scrolling to the end. Earlier exchanges are grouped in a collapsed history. Wide tables scroll horizontally within the reply without widening the chat panel. Expand provides the full workspace width for tables; returning to the dashboard preserves the conversation, scope, and retained downloads.
 
+## Vietnamese questions
+
+Both Copilots accept common Vietnamese questions, with or without accents: `tổng chi phí phòng Finance tháng 3`, `phòng nào vượt ngân sách?`, `so sánh tháng 1 và tháng 3`, `xuất kết quả đó ra Excel`; on planning pages, `ngân sách năm 2026`, `dòng tiền`, or `nếu tăng ngân sách Marketing 8% trong tháng 10/2026 thì sao?`. `vietnamese.py` converts the question to a supported English one without a model, and the reply starts with that interpretation so it can be checked. An unrecognized word, name, or negation stops the request instead of widening its scope. Answers and tables follow the display language chosen in the sidebar (Vietnamese by default); commentary written by an external provider is shown as received. With a provider selected, a question the local reader cannot convert is sent to the provider unchanged.
+
 ## Request lifecycle
 
 1. Validate the question length, reporting year, relative-period boundary, and recognizable named entities.

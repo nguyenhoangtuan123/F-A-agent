@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.streamlit/secrets.toml
+data
+outputs
+uploads
+backups
+*.sqlite*
+*.db
+fpa_plan*.json
+.venv
+venv
+__pycache__

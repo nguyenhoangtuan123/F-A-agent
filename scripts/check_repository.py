@@ -18,7 +18,7 @@ def main():
     if (ROOT/'.git').exists() and not args.source_only:
         tracked = []
         try:
-            result = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=False)
+            result = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, encoding='utf-8', check=False)
         except OSError:
             errors.append('Git tracked-file check could not run. Install/configure Git, then retry.')
         else:
@@ -33,7 +33,7 @@ def main():
 
         for path in tracked:
             private = (path.parts[0] in {'data', 'outputs', 'uploads', 'backups', '.venv'} and path.name != '.gitkeep') or path.suffix in {'.sqlite', '.sqlite3', '.db'} or '.sqlite3-' in path.name or path.name.startswith('fpa_plan') and path.suffix == '.json'
-            secret = (path.name.startswith('.env') and path.name != '.env.example') or str(path) == '.streamlit/secrets.toml'
+            secret = (path.name.startswith('.env') and path.name != '.env.example') or path.as_posix() == '.streamlit/secrets.toml'
             if private or secret:
                 errors.append(f'Private/generated file is tracked: {path}')
     sources = [p for p in ROOT.rglob('*') if p.is_file() and not any(part in SKIP for part in p.relative_to(ROOT).parts)]
@@ -41,7 +41,7 @@ def main():
     for path in sources:
         if path.suffix not in {'.py', '.md', '.toml', '.yml', '.yaml', '.txt', '.example'}:
             continue
-        text = path.read_text()
+        text = path.read_text(encoding='utf-8')
         if credential.search(text):
             errors.append(f'Possible credential in {path.relative_to(ROOT)} (value not printed)')
         if path.suffix == '.md':

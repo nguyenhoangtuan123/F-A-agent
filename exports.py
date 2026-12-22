@@ -6,6 +6,8 @@ import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from i18n import localize_workbook
+
 
 def csv_bytes(df):
     """Neutralise spreadsheet formulas in text without changing numeric amounts."""
@@ -17,6 +19,7 @@ def csv_bytes(df):
 
 
 def format_workbook(workbook):
+    localize_workbook(workbook)
     for sheet in workbook.worksheets:
         sheet.freeze_panes = "A2"
         sheet.auto_filter.ref = sheet.dimensions

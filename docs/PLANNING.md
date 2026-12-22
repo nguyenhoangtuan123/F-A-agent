@@ -33,7 +33,7 @@ Forecast and scenario versions retain a locked baseline budget. Approved version
 
 ## Actuals refresh
 
-In Budgeting, expand **Refresh actuals and advance the close**. Upload `period,department,account,actual` and select the cutoff. An optional `currency` must match the plan. Keys must already exist in the plan; duplicate or future-period input is rejected.
+In Budgeting, expand **Refresh actuals and advance the close**. Upload `period,department,account,actual` and select the cutoff. An optional `currency` must match the plan. Keys must already exist in the plan; duplicate keys and amounts dated after the cutoff are rejected. The downloadable template covers the whole horizon: fill in the closed months and leave the rest blank. Blank amounts are ignored, not treated as zero.
 
 The import updates supplied rows. It does not convert omitted rows to zero. Missing closed-period actuals make the affected monthly outlook totals unavailable and prevent submission. Explicitly enter zero where a zero balance is established by the source. Restating actuals creates a saved revision.
 

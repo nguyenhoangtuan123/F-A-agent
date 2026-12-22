@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 from io import BytesIO
+import os
 from pathlib import Path
 from hashlib import sha256
 from html import escape
+import unicodedata
 from uuid import uuid4
 
 import pandas as pd
 import plotly.graph_objects as go
-import streamlit as st
+import streamlit
 
 from agents import run_variance_analysis
 from reporting import money, reporting_currency, currency_from_frame, currency_code, money_prefix
@@ -25,6 +27,9 @@ from data_engine import (
     load_budget_actuals_file,
 )
 
+from i18n import language, language_selector, localize, tr
+
+st = localize(streamlit)
 
 st.set_page_config(
     page_title="AI Finance Agent",
@@ -373,6 +378,28 @@ def render_dashboard_filters(raw_df: pd.DataFrame, flagged_df: pd.DataFrame) -> 
     return view.copy(), view_label
 
 
+def pdf_fonts() -> tuple[str, str, bool]:
+    """Embed an installed font with Vietnamese glyphs; Helvetica has none."""
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFError, TTFont
+
+    windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    candidates = [
+        (windows / "arial.ttf", windows / "arialbd.ttf"),
+        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
+        (Path("/System/Library/Fonts/Supplemental/Arial.ttf"), Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")),
+    ]
+    for regular, bold in candidates:
+        if regular.is_file() and bold.is_file():
+            try:
+                pdfmetrics.registerFont(TTFont("ReportSans", str(regular)))
+                pdfmetrics.registerFont(TTFont("ReportSans-Bold", str(bold)))
+                return "ReportSans", "ReportSans-Bold", True
+            except (TTFError, OSError):
+                continue
+    return "Helvetica", "Helvetica-Bold", False
+
+
 def markdown_to_pdf(markdown_text: str) -> bytes:
     """Create a management working paper with page numbers."""
 
@@ -385,7 +412,15 @@ def markdown_to_pdf(markdown_text: str) -> bytes:
 
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4, rightMargin=42, leftMargin=42, topMargin=42, bottomMargin=42)
+    regular, bold, unicode_font = pdf_fonts()
+    if not unicode_font:
+        # Readable plain letters are better than black boxes when no suitable font is installed.
+        folded = unicodedata.normalize("NFD", markdown_text.replace("đ", "d").replace("Đ", "D"))
+        markdown_text = "".join(char for char in folded if not unicodedata.combining(char))
     styles = getSampleStyleSheet()
+    for name in ("Title", "Heading2", "Heading3"):
+        styles[name].fontName = bold
+    styles["BodyText"].fontName = regular
     story = []
     for line in markdown_text.splitlines():
         if not line.strip():
@@ -397,16 +432,18 @@ def markdown_to_pdf(markdown_text: str) -> bytes:
             story.append(Paragraph(safe[2:], styles["Title"]))
         elif line.startswith("## "):
             story.append(Paragraph(safe[3:], styles["Heading2"]))
+        elif line.startswith("### "):
+            story.append(Paragraph(safe[4:], styles["Heading3"]))
         elif line.startswith("- "):
             story.append(Paragraph(f"• {safe[2:]}", styles["BodyText"]))
         else:
             story.append(Paragraph(safe, styles["BodyText"]))
     def footer(canvas, document):
         canvas.saveState()
-        canvas.setFont("Helvetica", 8)
+        canvas.setFont(regular, 8)
         canvas.setFillColorRGB(0.35, 0.4, 0.46)
-        canvas.drawString(42, 24, "AI Finance Agent | Management working paper")
-        canvas.drawRightString(A4[0]-42, 24, f"Page {document.page}")
+        canvas.drawString(42, 24, f"{tr('AI Finance Agent')} | {tr('Management working paper')}")
+        canvas.drawRightString(A4[0]-42, 24, tr(f"Page {document.page}"))
         canvas.restoreState()
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()
@@ -467,7 +504,7 @@ def render_data_chatbot(raw_df: pd.DataFrame, flagged_df: pd.DataFrame, view_df:
                 if st.button(label, key=f"chat_suggestion_{index}", width="stretch", disabled=row_count == 0):
                     prompt = question
         # The composer stays above the answer, so a longer reply doesn't push it away.
-        typed_prompt = st.chat_input("Ask about your finances…", key="copilot_input", max_chars=4000, disabled=row_count == 0)
+        typed_prompt = st.chat_input("Ask in English or Vietnamese…", key="copilot_input", max_chars=4000, disabled=row_count == 0)
         with st.expander("Assistant settings"):
             provider = st.selectbox("Provider", ["local fallback", "openai", "anthropic"], key="chatbot_provider")
             st.caption("Local mode works immediately. OpenAI and Claude use the credentials in your project environment.")
@@ -488,7 +525,7 @@ def render_data_chatbot(raw_df: pd.DataFrame, flagged_df: pd.DataFrame, view_df:
                 for index, message in enumerate(messages[:-2]):
                     render_copilot_message(index, message)
         if messages:
-            conversation = "\n\n".join(f"{m['role'].title()}: {m['content']}" for m in messages)
+            conversation = "\n\n".join(f"{tr(m['role'].title())}: {tr(m['content'])}" for m in messages)
             clear_col, download_col = st.columns(2)
             with clear_col:
                 if st.button("Clear chat", key="clear_chatbot", width="stretch"):
@@ -596,7 +633,8 @@ def render_application_guide():
     selected = st.selectbox("Guide topic", topics, key="guide_topic")
     document = {"Getting started": "QUICKSTART.md", "Planning workflows": "PLANNING.md",
                 "Reporting workflows": "USER_GUIDE.md"}[selected]
-    text = (Path(__file__).parent / "docs" / document).read_text()
+    folder = Path(__file__).parent / "docs"
+    text = ((folder / "vi" if language() == "vi" else folder) / document).read_text(encoding="utf-8")
     # Repository-relative links are useful on GitHub, but not routes in Streamlit.
     import re
     text = re.sub(r"!?\[([^]]+)\]\((?!https?://|#)[^)]+\)", r"\1", text)
@@ -665,10 +703,10 @@ def render_briefing(view_df: pd.DataFrame, threshold_pct: float, dollar_threshol
                     st.caption(error)
         left, right = st.columns(2)
         with left:
-            st.download_button("Download Markdown", st.session_state.executive_markdown,
+            st.download_button("Download Markdown", tr(st.session_state.executive_markdown),
                 "variance_briefing.md", "text/markdown", width="stretch")
         with right:
-            st.download_button("Download PDF", markdown_to_pdf(st.session_state.executive_markdown),
+            st.download_button("Download PDF", markdown_to_pdf(tr(st.session_state.executive_markdown)),
                 "variance_briefing.pdf", "application/pdf", width="stretch")
     else:
         st.info("Generate a brief to review the financial position, key drivers, and actions. Changing the data or filters clears the previous brief.")
@@ -735,6 +773,7 @@ def render_review_workspace(source_ledger, view_df, source_name, threshold_pct, 
 
 def main() -> None:
     inject_css()
+    language_selector(st)
     st.sidebar.markdown("## ◈ Finance Agent")
     st.sidebar.caption("Planning, performance and financial review")
     pages = ["Reporting", "Planning", "Budgeting", "Forecasting", "Business drivers", "Cash planning", "Plan review", "Guide"]

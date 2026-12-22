@@ -545,11 +545,15 @@ def _finance_close(expected: float, candidate: float, tolerance_pct: float = 0.0
     return difference <= tolerance
 
 
+def _direction_word(variance: float) -> str:
+    return "unfavorable" if variance > 0 else "favorable" if variance < 0 else "neutral"
+
+
 def _build_markdown_brief(analysis: AnalystVarianceJSON) -> str:
     """Render deterministic SAC / Ministry-style commentary in Markdown."""
 
     year = f"FY{analysis.fiscal_year}" if analysis.fiscal_year else "Current Period"
-    direction = "unfavorable" if analysis.net_variance >= 0 else "favorable"
+    direction = _direction_word(analysis.net_variance)
     top_driver = analysis.top_cost_drivers[0] if analysis.top_cost_drivers else None
 
     lines = [
@@ -580,7 +584,7 @@ def _build_markdown_brief(analysis: AnalystVarianceJSON) -> str:
 
     lines.extend(["", "## Top Cost Center Impacts"])
     for cc in analysis.cost_center_summaries[:5]:
-        cc_direction = "unfavorable" if cc.variance >= 0 else "favorable"
+        cc_direction = _direction_word(cc.variance)
         lines.append(
             f"- **{cc.cost_center}**: {_currency(cc.variance)} {cc_direction} "
             f"({percentage(cc.variance_pct)}), driven by {', '.join(cc.top_gl_accounts)}."

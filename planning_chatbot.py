@@ -14,6 +14,7 @@ from epm import (periods, fingerprint, monthly_report, variance_report, cash_rep
                  backtest)
 from planning_whatif import CHANGE_WORDS, UNSUPPORTED_CHANGE, parse_change, resolve_period, evaluate_change
 from exports import workbook_bytes
+from vietnamese import is_vietnamese, note as vietnamese_note, read_planning_question
 
 
 class ReportIntent(BaseModel):
@@ -142,6 +143,18 @@ class PlanningChatbot:
     def answer(self, question, *, context=None, provider="local fallback"):
         if not isinstance(question, str) or not question.strip() or len(question) > 4000:
             return PlanningResponse("Enter a question of 1–4,000 characters.")
+        names = [sorted({r[key] for r in self.plan["rows"]}) for key in ["department", "account", "category"]]
+        if is_vietnamese(question, [value for group in names for value in group]):
+            reading = read_planning_question(question, *names)
+            if reading.question is not None:
+                response = self._answer(reading.question, context, provider)
+                response.message = vietnamese_note(reading.question) + response.message
+                return response
+            if provider not in {"openai", "anthropic"}:
+                return PlanningResponse(reading.problem)
+        return self._answer(question, context, provider)
+
+    def _answer(self, question, context, provider):
         text = question.casefold().strip().rstrip("?.")
         previous = context or {}
         if previous.get("fingerprint") != self.fingerprint:

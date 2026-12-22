@@ -3,6 +3,7 @@
 No model-generated code or formulas are evaluated. Mutations return a new plan.
 """
 from copy import deepcopy
+from datetime import datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from hashlib import sha256
 from io import BytesIO
@@ -11,6 +12,7 @@ import re
 
 import pandas as pd
 
+from data_engine import read_table
 from exports import workbook_bytes
 
 CATEGORIES = ("Revenue", "COGS", "Payroll", "Opex", "Depreciation")
@@ -216,12 +218,15 @@ def read_planning_file(data, name):
     if len(data) > 20_000_000:
         raise ValueError("Planning uploads must be under 20 MB.")
     try:
-        raw = pd.read_excel(BytesIO(data), header=None) if name.lower().endswith(".xlsx") else pd.read_csv(BytesIO(data), header=None)
+        raw = read_table(BytesIO(data), name.lower().endswith(".xlsx"))
         headers = [str(v).strip().lower() for v in raw.iloc[0]]
         if len(set(headers)) != len(headers):
             raise ValueError("Duplicate input headers.")
         df = raw.iloc[1:].copy()
         df.columns = headers
+        if "period" in df:
+            # Excel turns a typed 2026-07 into a first-of-month date cell; read it back as that month.
+            df["period"] = df["period"].map(lambda v: v.strftime("%Y-%m") if isinstance(v, datetime) and not pd.isna(v) and v.day == 1 else v)
         return df.reset_index(drop=True)
     except (IndexError, pd.errors.ParserError, pd.errors.EmptyDataError) as exc:
         raise ValueError("Unable to read a populated planning table.") from exc
@@ -354,10 +359,16 @@ def apply_actuals(plan, df, cutoff):
     if "currency" in df and set(df.currency.astype(str)) != {plan["currency"]}:
         raise ValueError("Actuals currency must match the selected plan.")
     keys = {tuple(row[k] for k in KEYS) for row in plan["rows"]}
-    updates = {}
+    updates, supplied = {}, set()
     for row in df.to_dict("records"):
         key = tuple(str(row[k]).strip() for k in KEYS)
-        if key not in keys or key in updates or key[0] > cutoff:
+        if key not in keys or key in supplied:
+            raise ValueError("Actuals contain an unknown/duplicate key or a period beyond the cutoff.")
+        supplied.add(key)
+        # The downloadable template lists the whole horizon; a blank amount supplies nothing.
+        if pd.isna(row["actual"]):
+            continue
+        if key[0] > cutoff:
             raise ValueError("Actuals contain an unknown/duplicate key or a period beyond the cutoff.")
         updates[key] = cents(row["actual"])
     updated = deepcopy(plan)

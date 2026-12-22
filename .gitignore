@@ -1,0 +1,25 @@
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local plans, uploads, and generated working papers
+data/
+outputs/
+uploads/
+backups/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+fpa_plan*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Superdesign working files
+.superdesign/

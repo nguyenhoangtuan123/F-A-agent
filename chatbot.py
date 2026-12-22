@@ -12,7 +12,8 @@ import math
 import time
 import re
 import ssl
-from dataclasses import dataclass
+import unicodedata
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
@@ -30,6 +31,7 @@ from data_engine import calculate_variances
 
 from agents import _get_chat_model
 from guardrails import validate_response_against_dataframe
+from vietnamese import is_vietnamese, note as vietnamese_note, read_ledger_question
 from prompts import FINAL_RESPONSE_PROMPT, SYSTEM_PROMPT, TOOL_DESCRIPTIONS
 
 try:
@@ -242,6 +244,28 @@ class FinanceDataChatbot:
         chat_history = [{"role": item["role"], "content": str(item.get("content", ""))[:12000]}
                         for item in (chat_history or [])[-12:]
                         if isinstance(item, dict) and item.get("role") in {"user", "assistant"}]
+        names = [sorted(self.raw_df[column].dropna().astype(str).unique()) if column in self.raw_df else []
+                 for column in ("cost_center", "gl_account")]
+        translated = []
+        for item in chat_history:
+            if item["role"] == "user" and is_vietnamese(item["content"], [*names[0], *names[1]]):
+                reading = read_ledger_question(item["content"], *names)
+                if reading.question is None:
+                    continue  # A refused question must not define follow-up scope.
+                item = {**item, "content": reading.question}
+            translated.append(item)
+        chat_history = translated
+        if is_vietnamese(question, [*names[0], *names[1]]):
+            reading = read_ledger_question(question, *names)
+            if reading.question is not None:
+                response = self._answer_in_scope(reading.question, provider, use_llm, chat_history)
+                return replace(response, message=vietnamese_note(reading.question) + response.message)
+            if not use_llm:
+                return ChatbotResponse(reading.problem, agent_used="Guardrail_Agent")
+        return self._answer_in_scope(question, provider, use_llm, chat_history)
+
+    def _answer_in_scope(self, question: str, provider: str | None, use_llm: bool,
+                         chat_history: list[dict[str, Any]]) -> ChatbotResponse:
         years = sorted(self.raw_df["fiscal_year"].dropna().astype(int).unique()) if "fiscal_year" in self.raw_df else []
         requested = {int(value) for value in re.findall(r"\b(?:fy\s*|(?:fiscal\s+)?year\s+|in\s+|for\s+|during\s+)((?:19|20|21|22)\d{2})\b", question.lower())}
         relative = question.lower()
@@ -289,16 +313,17 @@ class FinanceDataChatbot:
             return ChatbotResponse(self._format_out_of_scope_answer(clean_question), agent_used="Guardrail_Agent")
         if self._is_out_of_domain_question(lowered_clean):
             return ChatbotResponse(self._format_non_finance_answer(), agent_used="Guardrail_Agent")
-        unresolved = self._unresolved_scope(clean_question)
+        unresolved = None if _is_spend_ranking_intent(lowered_clean) else self._unresolved_scope(clean_question)
         if unresolved:
             return ChatbotResponse(unresolved, agent_used="Guardrail_Agent")
         if self.default_source is not None and not _source_is_explicit(lowered_clean):
             source = self.default_source
-            if _is_followup_intent(lowered_clean):
+            if self._is_followup(lowered_clean):
                 source = self._memory_context(chat_history or []).get("source") or source
             scope = {"raw": "raw ledger", "flagged": "flagged data", "current_view": "current view"}[source]
             clean_question = f"{clean_question} (scope: {scope})"
-        if _is_executive_summary_intent(lowered_clean) or _is_general_performance_intent(lowered_clean):
+        if (_is_executive_summary_intent(lowered_clean) or _is_general_performance_intent(lowered_clean)
+                or _is_group_budget_status_intent(lowered_clean) or _is_spend_ranking_intent(lowered_clean)):
             return self._answer_locally(clean_question, chat_history or [])
 
         load_dotenv()
@@ -346,7 +371,7 @@ class FinanceDataChatbot:
         deadline = time.monotonic() + 120
         tool_count = 0
         required_filters = self._detect_filters(question)
-        if _is_followup_intent(question.lower()):
+        if self._is_followup(question.lower()):
             required_filters = _merge_filters(required_filters, self._memory_context(chat_history).get("filters", {}))
         for _ in range(4):
             if time.monotonic() >= deadline:
@@ -477,7 +502,7 @@ class FinanceDataChatbot:
         period_pair = _detect_period_pair(lowered)
         memory = self._memory_context(chat_history or [])
         inherited_intent = None
-        if _is_followup_intent(lowered):
+        if self._is_followup(lowered):
             source = source if _source_is_explicit(lowered) else (memory.get("source") or source)
             filters = _merge_filters(filters, memory.get("filters", {}))
             inherited_intent = memory.get("intent")
@@ -500,6 +525,18 @@ class FinanceDataChatbot:
         wants_directional_listing = _is_directional_listing_intent(lowered)
         wants_anomaly_review = _is_anomaly_review_intent(lowered)
         wants_risk_action = _is_risk_action_intent(lowered)
+        status_direction = _detect_direction(lowered) if _is_group_budget_status_intent(lowered) else None
+        status_group = self._detect_group_by(lowered)
+        ranking = _spend_ranking(lowered)
+        if inherited_intent == "spend_ranking" and not wants_excel and not _has_new_analysis_intent(lowered):
+            ranking = memory.get("spend_ranking")
+        if inherited_intent == "budget_status" and not wants_excel and not _has_new_analysis_intent(lowered):
+            # "What about December?" keeps the question, not a row-level direction filter.
+            status_direction = _detect_direction(lowered) or memory.get("status_direction")
+            filters["direction"] = None
+            df = self._filter_dataframe(self._dataset(source), **filters)
+            if not _has_explicit_group_by(lowered) and memory.get("group_by"):
+                status_group = memory["group_by"]
         if inherited_intent and not _has_new_analysis_intent(lowered):
             wants_trend = wants_trend or inherited_intent == "trend"
             wants_compare = wants_compare or inherited_intent == "compare"
@@ -537,6 +574,8 @@ class FinanceDataChatbot:
             or wants_directional_listing
             or wants_anomaly_review
             or wants_risk_action
+            or status_direction
+            or ranking
             or _is_top_list_intent(lowered)
         ) and not _source_is_explicit(lowered):
             source = "raw"
@@ -544,6 +583,22 @@ class FinanceDataChatbot:
 
         if df.empty:
             return ChatbotResponse(self._format_no_data_answer(source=source, filters=filters), agent_used="Guardrail_Agent")
+
+        if ranking:
+            group, ascending = ranking
+            summary = self._summary_dataframe(df, group_by=group, top_n=max(len(df), 1)).sort_values("actual", ascending=ascending)
+            names = [col for col in ["cost_center", "gl_account", "period_label"] if col in summary.columns]
+            return ChatbotResponse(
+                f"**{summary.iloc[0][names[0]]}** has the {'lowest' if ascending else 'highest'} actual spend: "
+                f"{_money(summary.iloc[0]['actual'])}, using `{source}`.\nFilters applied: {_filter_sentence(filters)}.\n\n"
+                + _dataframe_to_markdown(summary.head(20), [*names, "actual", "budget", "variance", "variance_pct", "rows"]),
+                agent_used="Data_Analyst_Agent")
+
+        if status_direction:
+            return ChatbotResponse(
+                self._format_budget_status_answer(df, source, filters, status_group, status_direction),
+                agent_used="Data_Analyst_Agent",
+            )
 
         if wants_period_comparison and period_pair is not None:
             available = set(df["period"].astype(int))
@@ -1316,6 +1371,7 @@ class FinanceDataChatbot:
             ),
             group_by="period",
             top_n=12,
+            chronological=True,
         )
 
         buffer = BytesIO()
@@ -1365,7 +1421,7 @@ class FinanceDataChatbot:
             gl_account=driver["gl_account"],
         )
         scoped_driver_rows = self._filter_dataframe(self._dataset(source), **driver_filters)
-        monthly_trend = self._summary_dataframe(full_year_detail, group_by="period", top_n=12)
+        monthly_trend = self._summary_dataframe(full_year_detail, group_by="period", top_n=12, chronological=True)
         top_drivers = self._summary_dataframe(df, group_by="cost_center_gl_account", top_n=10)
         investigation = pd.DataFrame(
             [
@@ -1637,7 +1693,7 @@ class FinanceDataChatbot:
         top_n: int,
         title: str = "top variance groups",
     ) -> str:
-        summary = self._summary_dataframe(df, group_by=group_by, top_n=top_n)
+        summary = self._summary_dataframe(df, group_by=group_by, top_n=top_n, chronological=title == "period trend")
         columns = [
             *[col for col in ["cost_center", "gl_account", "period_label"] if col in summary.columns],
             "budget",
@@ -1707,6 +1763,30 @@ class FinanceDataChatbot:
                 "- Separate one-off timing items from structural overspend before presenting the final management view.",
             ]
         )
+        return "\n".join(lines)
+
+    def _format_budget_status_answer(
+        self,
+        df: pd.DataFrame,
+        source: DatasetSource,
+        filters: dict[str, Any],
+        group_by: GroupBy,
+        direction: VarianceDirection,
+    ) -> str:
+        """List groups whose net total is over/under budget, not groups with any such row."""
+        summary = self._summary_dataframe(df, group_by=group_by, top_n=max(len(df), 1))
+        net = summary["variance"].round(2)
+        matching = summary[net > 0] if direction == "Unfavorable" else summary[net < 0]
+        status = "over" if direction == "Unfavorable" else "under"
+        lines = [
+            f"{len(matching):,} of {len(summary):,} groups are {status} budget in total, using `{source}`.",
+            f"Filters applied: {_filter_sentence(filters)}. Offsetting overspends and savings within a group are netted.",
+        ]
+        if not matching.empty:
+            names = [col for col in ["cost_center", "gl_account", "period_label"] if col in matching.columns]
+            lines += ["", _dataframe_to_markdown(matching.head(20), [*names, "budget", "actual", "variance", "variance_pct", "rows"])]
+            if len(matching) > 20:
+                lines += ["", f"Showing the 20 largest of {len(matching):,}."]
         return "\n".join(lines)
 
     def _format_period_comparison_answer(
@@ -2120,6 +2200,7 @@ class FinanceDataChatbot:
         df: pd.DataFrame,
         group_by: GroupBy,
         top_n: int,
+        chronological: bool = False,
     ) -> pd.DataFrame:
         if df.empty:
             return pd.DataFrame(columns=["budget", "actual", "variance", "variance_pct", "rows"])
@@ -2140,8 +2221,9 @@ class FinanceDataChatbot:
             axis=1,
         )
         grouped["abs_variance"] = grouped["variance"].abs()
-        grouped = grouped.sort_values("abs_variance", ascending=False).head(top_n)
-        return grouped.drop(columns=["abs_variance"]).reset_index(drop=True)
+        # Period labels are zero-padded, so label order is calendar order.
+        grouped = grouped.sort_values(group_columns) if chronological else grouped.sort_values("abs_variance", ascending=False)
+        return grouped.head(top_n).drop(columns=["abs_variance"]).reset_index(drop=True)
 
     def _filter_dataframe(
         self,
@@ -2231,13 +2313,22 @@ class FinanceDataChatbot:
         lowered = question.lower()
         period_mentions = _detect_period_mentions(lowered)
         multi_periods = period_mentions if len(period_mentions) > 1 else None
+        department = self._detect_choice(question, "cost_center")
+        account = self._detect_choice(question, "gl_account")
+        if department and account and department != account:
+            # "Marketing Campaigns" is one account, not the Marketing department plus an account.
+            inner, outer = sorted([department, account], key=len)
+            outer_words = re.escape(_normalise_lookup(outer))
+            rest = re.sub(rf"(?<!\w){outer_words}(?!\w)", " | ", _normalise_lookup(question))
+            if _contains_normalised_phrase(_normalise_lookup(outer), inner) and not _contains_normalised_phrase(rest, inner):
+                department, account = (None, account) if inner == department else (department, None)
         return {
-            "cost_center": self._detect_choice(question, "cost_center"),
-            "gl_account": self._detect_choice(question, "gl_account"),
+            "cost_center": department,
+            "gl_account": account,
             "period": None if multi_periods else _detect_period(lowered),
             "periods": multi_periods,
             "quarter": _detect_quarter(lowered),
-            "direction": None if _is_net_budget_status_intent(lowered) else _detect_direction(lowered),
+            "direction": None if _is_net_budget_status_intent(lowered) or _is_group_budget_status_intent(lowered) else _detect_direction(lowered),
         }
 
     def _is_out_of_domain_question(self, lowered_question: str) -> bool:
@@ -2317,6 +2408,15 @@ class FinanceDataChatbot:
             return "gl_account"
         return "cost_center_gl_account"
 
+    def _is_followup(self, lowered_question: str) -> bool:
+        """Ignore entity names such as IT Ops when looking for words like 'it'."""
+        names = {str(value).lower() for column in ("cost_center", "gl_account") if column in self.raw_df
+                 for value in self.raw_df[column].dropna().unique()}
+        text = lowered_question
+        for name in sorted(names, key=len, reverse=True):
+            text = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", "entity", text)
+        return _is_followup_intent(lowered_question, text)
+
     def _memory_context(self, chat_history: list[dict[str, Any]]) -> dict[str, Any]:
         context: dict[str, Any] = {
             "filters": {},
@@ -2324,6 +2424,8 @@ class FinanceDataChatbot:
             "intent": None,
             "group_by": None,
             "period_pair": None,
+            "status_direction": None,
+            "spend_ranking": None,
         }
         for message in reversed(chat_history[-12:]):
             # Returned tables mention many accounts; only user requests define filters.
@@ -2337,13 +2439,19 @@ class FinanceDataChatbot:
             if context["intent"] is None:
                 context["intent"] = _detect_intent_label(lowered)
 
+            if context["status_direction"] is None and _is_group_budget_status_intent(lowered):
+                context["status_direction"] = _detect_direction(lowered)
+
+            if context["spend_ranking"] is None:
+                context["spend_ranking"] = _spend_ranking(lowered)
+
             if context["period_pair"] is None:
                 context["period_pair"] = _detect_period_pair(lowered)
 
             if context["group_by"] is None:
                 if context["intent"] == "biggest":
                     context["group_by"] = self._detect_largest_group_by(lowered)
-                elif context["intent"] in {"compare", "top_list", "trend"}:
+                elif context["intent"] in {"compare", "top_list", "trend", "budget_status"}:
                     context["group_by"] = self._detect_group_by(lowered)
 
             if context["source"] is None and _source_is_explicit(lowered):
@@ -2356,7 +2464,7 @@ class FinanceDataChatbot:
                     continue
                 if value is not None and key not in context["filters"]:
                     context["filters"][key] = value
-            if not _is_followup_intent(lowered):
+            if not self._is_followup(lowered):
                 break
 
         return context
@@ -2511,12 +2619,12 @@ def _is_biggest_variance_intent(lowered_question: str) -> bool:
 def _is_period_comparison_intent(lowered_question: str) -> bool:
     if _detect_period_pair(lowered_question) is None:
         return False
+    if re.search(r"\bcompar(?:e|ed|ing|ison)\b", lowered_question):
+        return True
     comparison_words = [
         "between",
         " vs ",
         " versus ",
-        "compare",
-        "compared",
         "difference",
         "movement",
         "change",
@@ -2768,6 +2876,10 @@ def _detect_intent_label(lowered_question: str) -> str | None:
     wants_export = any(token in lowered_question for token in ["excel", "xlsx", "export", "download", "pull"])
     if _is_period_comparison_intent(lowered_question):
         return "period_comparison"
+    if _is_group_budget_status_intent(lowered_question):
+        return "budget_status"
+    if _is_spend_ranking_intent(lowered_question):
+        return "spend_ranking"
     if _is_biggest_variance_intent(lowered_question):
         return "biggest"
     if _is_investigation_intent(lowered_question):
@@ -2789,7 +2901,7 @@ def _detect_intent_label(lowered_question: str) -> str | None:
     return None
 
 
-def _is_followup_intent(lowered_question: str) -> bool:
+def _is_followup_intent(lowered_question: str, reference_text: str | None = None) -> bool:
     short = len(lowered_question.split()) <= 5
     followup_terms = [
         "that",
@@ -2811,7 +2923,8 @@ def _is_followup_intent(lowered_question: str) -> bool:
         or _detect_quarter(lowered_question) is not None
         or _detect_direction(lowered_question) is not None
     )
-    return temporal_only or any(term in lowered_question for term in followup_terms)
+    text = lowered_question if reference_text is None else reference_text
+    return temporal_only or any(re.search(rf"\b{term}\b", text) for term in followup_terms)
 
 
 def _has_new_analysis_intent(lowered_question: str) -> bool:
@@ -2908,6 +3021,33 @@ def _is_net_budget_status_intent(lowered_question: str) -> bool:
             "did we land under budget",
         ]
     )
+
+
+def _is_group_budget_status_intent(lowered_question: str) -> bool:
+    """Which departments/accounts/months are over or under budget overall?"""
+    if any(token in lowered_question for token in ["excel", "xlsx", "export", "download", "pull"]):
+        return False
+    return bool(re.search(
+        r"\b(?:which|what)\s+(?:departments?|cost cent(?:er|re)s?|areas?|(?:g/?l )?accounts?|months?|periods?)\b"
+        r".*\b(?:over|above|under|below)\s+budget\b", lowered_question))
+
+
+def _spend_ranking(lowered_question: str) -> tuple[GroupBy, bool] | None:
+    """Read “which department spent the most/least” as (grouping, ascending)."""
+    if re.search(r"\b(?:excel|xlsx|export|download|budget|variances?|sav(?:e|ed|ings?)|(?:over|under)(?:spend|spent|run)\w*|increase\w*|change\w*)\b", lowered_question):
+        return None
+    match = re.search(r"\b(?:which|what)\s+(departments?|cost cent(?:er|re)s?|(?:g/?l )?accounts?|months?|periods?)\b(.*)", lowered_question)
+    if not match or not re.search(r"\b(?:spen[dt]s?|spending|costs?|actuals?|expenses?)\b", match[2]):
+        return None
+    order = re.search(r"\b(?:(most|highest|largest|biggest)|(least|lowest|smallest))\b", match[2])
+    if not order:
+        return None
+    group: GroupBy = "gl_account" if "account" in match[1] else "period" if match[1].startswith(("month", "period")) else "cost_center"
+    return group, bool(order[2])
+
+
+def _is_spend_ranking_intent(lowered_question: str) -> bool:
+    return _spend_ranking(lowered_question) is not None
 
 
 def _is_out_of_scope_intent(lowered_question: str) -> bool:
@@ -3525,7 +3665,8 @@ def _ssl_context() -> ssl.SSLContext:
 
 
 def _normalise_lookup(value: Any) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip()
+    # Keep accented letters: "Kế toán" must stay a distinct, matchable name.
+    return re.sub(r"[\W_]+", " ", unicodedata.normalize("NFC", str(value)).lower()).strip()
 
 
 def _contains_normalised_phrase(lookup: str, phrase: Any) -> bool:

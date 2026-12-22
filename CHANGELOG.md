@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-22
+
+- Added “Trợ lý dòng tiền” (`tro-ly-dong-tien.bat`), a separate five-step Vietnamese page for non-technical users: 13-week cash forecast from the team Excel template, three customer-payment cases, payment options, allocation by priority, and draft reminders. Nothing is sent or paid by the app.
+- Added `web/index.html`, a redesigned single-page version of the cash assistant that runs in the browser without Python. Entered data stays in that browser; Excel import and export need a network connection the first time.
+- The interface, Copilot answers, briefs, PDF, Excel reports, and Guide are in Vietnamese by default, with an English switch in the sidebar (`FPA_LANGUAGE` sets the default). Calculations, stored plans, templates, and backups are unchanged.
+- Ledger and planning uploads accept Vietnamese column names.
+- Copilot no longer inherits the previous question's filters because a name merely contains “it” (for example Facilities or IT Ops).
+- “Which department is over budget” now nets each group's total instead of listing every group with any overspent row.
+- “Compare June and July” compares the two months, and monthly trends are listed in calendar order in answers and workbooks.
+- The actuals template can be uploaded as downloaded: blank amounts are ignored. First-of-month Excel date cells are accepted as planning periods.
+- A zero net variance is described as neutral rather than unfavorable in the management brief.
+- Fixed the Guide page and repository check on Windows systems whose default encoding is not UTF-8.
+- Both Copilots read common Vietnamese questions (with or without accents) locally, show the interpreted question, and refuse wording or names they do not recognize.
+- Naming the Marketing Campaigns account no longer limits the answer to the Marketing department.
+- Added “which department/account/month spent the most/least”. Accented department and account names are matched exactly.
+- PDF briefs embed an installed Unicode font, so Vietnamese text prints correctly; `###` headings are formatted.
+- CSV uploads accept Excel's UTF-16 exports, explain unsupported encodings, and keep names such as “NA”.
+- Added `start.bat` for one-click Windows startup and a GitHub Actions workflow.
+- Restored `.gitignore`, `.dockerignore`, and `.env.example`, which the documentation relies on.
+
 ## 2026-09-30
 
 - Fixed natural-language budget/forecast what-ifs, including “increase Marketing budget by 8% for next month”, with explicit date resolution and protected closed periods.

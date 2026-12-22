@@ -9,11 +9,14 @@ exported from SAP, Oracle, Workday Adaptive, or public sector ledgers.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from io import StringIO
 from pathlib import Path
 from typing import IO, Any
 
 import numpy as np
 import pandas as pd
+
+from vietnamese import fold
 
 
 FISCAL_YEAR = 2026
@@ -70,6 +73,10 @@ class VarianceConfig:
     dollar_threshold: float = 50_000.0
     seed: int = 42
 
+
+# Every other column treats these spreadsheet placeholders as blank.
+TEXT_COLUMNS = {"cost_center", "cost_centre", "costcenter", "gl", "g/l_account", "g_l_account", "gl_account", "account", "department"}
+MISSING_TEXT = {"", "#N/A", "N/A", "n/a", "NA", "<NA>", "NaN", "nan", "NULL", "null", "None"}
 
 REQUIRED_COLUMNS: tuple[str, ...] = (
     "fiscal_year",
@@ -306,10 +313,52 @@ def load_budget_actuals_file(file: str | Path | IO[str] | IO[bytes]) -> pd.DataF
     raise ValueError("Unsupported upload type. Please upload a .csv or .xlsx file.")
 
 
+VIETNAMESE_HEADERS = {
+    "nam tai chinh": "fiscal_year", "nam": "fiscal_year", "ky": "period", "thang": "period", "phong ban": "department",
+    "bo phan": "department", "tai khoan": "account", "khoan muc": "account", "phan loai": "category", "ngan sach": "budget",
+    "thuc te": "actual", "thuc chi": "actual", "du bao": "forecast", "tien te": "currency",
+}
+
+
+def _plain(header) -> str:
+    return " ".join(fold(str(header)).replace("_", " ").split())
+
+
+def read_table(source, is_xlsx: bool, **options) -> pd.DataFrame:
+    """Read a headerless table; accept Excel's UTF-16 CSV and keep names such as "NA" as text."""
+    options = {"header": None, "keep_default_na": False, "na_values": [""], **options}
+    if is_xlsx:
+        raw = pd.read_excel(source, **options)
+    else:
+        if hasattr(source, "read"):
+            data = source.read()
+        else:
+            data = Path(source).read_bytes()
+        if isinstance(data, str):
+            text = data
+        else:
+            encoding = "utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
+            try:
+                text = data.decode(encoding)
+            except UnicodeDecodeError as exc:
+                raise ValueError("The CSV text encoding is not supported. In Excel choose Save As → CSV UTF-8, or upload an .xlsx file.") from exc
+        first = text.split("\n", 1)[0]
+        # Excel's "Unicode Text" export is tab-separated.
+        raw = pd.read_csv(StringIO(text), sep="\t" if "\t" in first and "," not in first else ",", **options)
+    if raw.empty:
+        return raw
+    raw.iloc[0] = [VIETNAMESE_HEADERS.get(_plain(header), header) for header in raw.iloc[0]]
+    # Placeholders still mean a blank amount or period; only names keep the literal text.
+    for position, header in enumerate(raw.iloc[0]):
+        if str(header).strip().lower().replace(" ", "_") not in TEXT_COLUMNS:
+            raw[raw.columns[position]] = raw[raw.columns[position]].map(
+                lambda value: None if isinstance(value, str) and value.strip() in MISSING_TEXT else value)
+    return raw
+
+
 def _read_ledger(file, file_label):
     # Preserve the original header: pandas' default header mangling hides duplicates.
-    reader = pd.read_excel if file_label == "XLSX" else pd.read_csv
-    raw = reader(file, header=None, dtype=object, nrows=100_002)
+    raw = read_table(file, file_label == "XLSX", dtype=object, nrows=100_002)
     if raw.empty:
         raise ValueError("The file has no ledger rows.")
     df = raw.iloc[1:].copy().reset_index(drop=True)
@@ -391,6 +440,8 @@ def _normalise_columns(df: pd.DataFrame) -> pd.DataFrame:
         "actual_amount": "actual",
         "fy": "fiscal_year",
     }
+    if not {"cost_center", "cost_centre", "costcenter"} & set(normalised.columns):
+        aliases["department"] = "cost_center"
     return normalised.rename(columns=aliases)
 
 
