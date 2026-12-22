@@ -1,6 +1,6 @@
 # Đặc tả: agent xử lý hóa đơn
 
-Bản nháp ngày 22/12/2026, chờ nhóm duyệt. Dùng cho Hong Kong AI Agent Challenge, bảng Business & Finance, Tình huống 2 (tự động hóa xử lý tài liệu).
+Duyệt ngày 22/12/2026. Đã làm xong bước 1 đến 3 ở mục 12. Dùng cho Hong Kong AI Agent Challenge, bảng Business & Finance, Tình huống 2 (tự động hóa xử lý tài liệu).
 
 ## 1. Mục tiêu
 
@@ -80,7 +80,7 @@ Mỗi hóa đơn có lỗi hiện theo thứ tự:
 1. **Đề xuất của agent** và lý do trong một câu.
 2. Nút **Đồng ý**, **Sửa**, **Bỏ qua**.
 3. Thư nháp, nếu có, kèm nút chép.
-4. Bấm mới mở: tài liệu gốc, các bước agent đã làm, 7 quy tắc.
+4. Tài liệu gốc nằm bên cạnh. Bấm mới mở: các bước agent đã làm, 7 quy tắc, ô sửa số liệu.
 
 Các bước hiện dưới dạng câu dễ hiểu, ví dụ: "Phóng to dòng tổng cộng", "Tra sổ: thấy 2 khoản của đối tác này".
 
@@ -132,8 +132,8 @@ Gói miễn phí hiện cho 20 lượt mỗi ngày ở model chính, nên bộ 3
 
 **Ghi chú kỹ thuật:** phần chính nằm ở `web/doc_hoa_don.py`. Dự báo dùng lại hàm `du_bao` trong `dong_tien.py`. Ảnh dùng Pillow đã có; phóng to PDF cần thêm một thư viện.
 
-## 13. Cần nhóm quyết định
+## 13. Quyết định
 
-1. Có chấp nhận gửi các khoản liên quan trong sổ cho dịch vụ AI không? Đề xuất: có, vì cần để xử lý hóa đơn trùng.
-2. Mỗi hóa đơn có lỗi có nên có thư nháp không? Đề xuất: chỉ khi agent thấy cần bên kia trả lời.
-3. Ai trong nhóm sẽ nhập tay bộ 30 hóa đơn để lấy thời gian so sánh?
+1. Đã chốt: gửi cho dịch vụ AI các khoản trong sổ mà agent tra, để xử lý hóa đơn trùng.
+2. Đã chốt: chỉ soạn thư nháp khi agent thấy cần bên kia trả lời.
+3. Còn chờ: ai trong nhóm sẽ nhập tay bộ 30 hóa đơn để lấy thời gian so sánh?
