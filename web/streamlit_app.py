@@ -25,7 +25,7 @@ st.set_page_config(page_title="Trợ lý dòng tiền", page_icon=":material/bar
 # Khung trang phủ kín màn hình để thanh mục trên cùng đứng yên khi cuộn.
 st.html("""<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], .stSkillsNudge { display: none; }
-[data-testid="stAppViewContainer"], .stApp { background: #0a429f; }
+[data-testid="stAppViewContainer"], .stApp { background: #f5f7fa; }
 iframe { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important; border: 0; z-index: 10; opacity: 1 !important; }
 [data-testid="stElementContainer"], .stElementContainer { opacity: 1 !important; }
 </style>""")
