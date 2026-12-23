@@ -63,8 +63,11 @@ class QuyTac(unittest.TestCase):
         self.assertEqual(ma(hd(dong_hang=[dict(ten="A", so_luong=3, don_gia=3333.33, thanh_tien=10_000)])), {})
 
     def test_trung_so_va_trung_trong_dot(self):
-        xm = hd(doi_tac="Công ty CP Xi măng Hoàng Long", so_hoa_don="xm 31")
+        xm = hd(doi_tac="Công ty CP Xi măng Hoàng Long", so_hoa_don="xm 31", dong_hang=[], cong_truoc_thue=None, tien_thue=None, tong_thanh_toan=350_000_000)
         self.assertTrue(ma(xm, SO_CAI)["trung"])
+        self.assertTrue(ma({**xm, "tong_thanh_toan": 500_000_000}, SO_CAI)["trung_lech"])
+        hai_dot = [{**SO_CAI[0], "dong": 100_000_000}, {**SO_CAI[0], "dong": 250_000_000}]
+        self.assertIn("trung", ma(xm, hai_dot))  # một hóa đơn ghi thành hai đợt
         self.assertNotIn("trung", ma(hd(so_hoa_don="XM-31"), SO_CAI))  # cùng số nhưng khác nhà cung cấp
         self.assertTrue(ma(hd(), khac=[{"so_hoa_don": "TH25", "doi_tac": "Thép Đại Việt"}])["trung"])
 
@@ -120,7 +123,7 @@ class Agent(unittest.TestCase):
         p = self.bat()
         p["tai_lieu"] = ("application/pdf", (MAU / "1-thep.pdf").read_bytes(), "")
         ra = doc.ket_qua(self.chay(p, k))
-        self.assertEqual((ra[0]["tong_thanh_toan"], ra[0]["xem"], ra[0]["de_xuat"]), (11_000, [], None))
+        self.assertEqual((ra[0]["tong_thanh_toan"], [x["ma"] for x in ra[0]["xem"]], ra[0]["de_xuat"]), (11_000, ["ai"], None))
         self.assertIn("lệch 6.000", k.gui[1]["messages"][-1]["content"][0]["content"])
         self.assertEqual(k.gui[2]["messages"][-1]["content"][0]["content"][1]["source"]["media_type"], "image/jpeg")
         self.assertEqual(k.gui[2]["messages"][:3], k.gui[1]["messages"])  # lịch sử chỉ thêm
@@ -133,8 +136,9 @@ class Agent(unittest.TestCase):
 
     def test_tu_choi_de_xuat_trai_quy_tac(self):
         sai = hd(tong_thanh_toan=17_000)
+        khong_han = hd(han_thanh_toan="", trich_han="")
         for doi, chua in [({"de_xuat": "them"}, "lệch 6.000"), ({"de_xuat": "bo_qua"}, "trùng"), ({"viec": []}, "thư nháp"), ({"bang_chung": []}, "bằng chứng"), ({"ngay_goi_y": "2027-01-15"}, "đã thử")]:
-            k = KhachGia(("tool_use", [goi("ghi_hoa_don", sai)]), ("tool_use", [ket(**doi)]), ("tool_use", [ket()]))
+            k = KhachGia(("tool_use", [goi("ghi_hoa_don", khong_han if "ngay_goi_y" in doi else sai)]), ("tool_use", [ket(**doi)]), ("tool_use", [ket()]))
             p = self.chay(self.bat(), k)
             tra = k.gui[2]["messages"][-1]["content"][0]
             self.assertTrue(tra["is_error"])
@@ -142,7 +146,7 @@ class Agent(unittest.TestCase):
             self.assertEqual(p["ket"][1]["de_xuat"], "cho_tra_loi")
 
     def test_trung_thi_tra_so_roi_bo_qua(self):
-        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(doi_tac="Xi măng Hoàng Long", so_hoa_don="XM-31"))]),
+        k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(doi_tac="Xi măng Hoàng Long", so_hoa_don="XM-31", dong_hang=[], cong_truoc_thue=None, tien_thue=None, tong_thanh_toan=350_000_000))]),
                      ("tool_use", [goi("tra_so", {"ten": "", "so_hoa_don": "XM-31"})]), ("tool_use", [ket(de_xuat="bo_qua")]))
         h = doc.ket_qua(self.chay(self.bat(), k))[0]
         self.assertEqual(h["de_xuat"]["de_xuat"], "bo_qua")
@@ -155,7 +159,7 @@ class Agent(unittest.TestCase):
                      ("tool_use", [goi("thu_ngay_tra", {"stt": 1, "ngay": ["2027-01-15", "2027-05-01"]})]), ("tool_use", [ket(ngay_goi_y="2027-01-15")]))
         h = doc.ket_qua(self.chay(self.bat(), k))[0]
         self.assertEqual(h["de_xuat"]["ngay_goi_y"], "2027-01-15")
-        ra = json.loads(k.gui[2]["messages"][-1]["content"][0]["content"])
+        ra = json.loads(k.gui[2]["messages"][-1]["content"][0]["content"].split("\n")[0])
         # 1 tỷ trừ 350 và 250 triệu trong sổ, trừ tiếp 300 triệu nếu trả trong 13 tuần
         self.assertEqual([(x["tien_thap_nhat"], x["thieu_so_voi_du_phong"], x["trong_13_tuan"]) for x in ra], [(100_000_000, 400_000_000, True), (400_000_000, 100_000_000, False)])
 
@@ -163,7 +167,7 @@ class Agent(unittest.TestCase):
         for dau_ky in ({}, {"start": "2026-12-21", "tong": "abc"}):
             p = self.bat()
             p["dau_ky"] = dau_ky
-            k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(han_thanh_toan=""))]), ("tool_use", [goi("thu_ngay_tra", {"stt": 1, "ngay": ["2027-01-15"]})]), ("end_turn", []))
+            k = KhachGia(("tool_use", [goi("ghi_hoa_don", hd(han_thanh_toan=""))]), ("tool_use", [goi("thu_ngay_tra", {"stt": 1, "ngay": ["2027-01-15"]})]), ("end_turn", []), ("end_turn", []))
             self.chay(p, k)
             self.assertTrue(k.gui[2]["messages"][-1]["content"][0]["is_error"])
 
@@ -178,7 +182,7 @@ class Agent(unittest.TestCase):
         a, b = hd(tong_so_hoa_don=2), hd(stt=2, tong_so_hoa_don=2, so_hoa_don="TH-26")
         k = KhachGia(("tool_use", [goi("ghi_hoa_don", a)]), ("tool_use", [goi("ghi_hoa_don", b)]))
         self.assertEqual(len(doc.ket_qua(self.chay(self.bat(), k))), 2)
-        p = self.chay(self.bat(), KhachGia(("tool_use", [goi("ghi_hoa_don", a)]), ("end_turn", [])))
+        p = self.chay(self.bat(), KhachGia(("tool_use", [goi("ghi_hoa_don", a)]), ("end_turn", []), ("end_turn", [])))
         self.assertIn("có 2 hóa đơn", doc.ket_qua(p)[0]["xem"][0]["noi_dung"])
 
     def test_khong_phai_hoa_don(self):
@@ -201,7 +205,7 @@ class Agent(unittest.TestCase):
     def test_gemini(self):
         from google.genai import types as t
         luot = [t.Content(role="model", parts=[t.Part(function_call=t.FunctionCall(id="g1", name="ghi_hoa_don", args=hd(tong_thanh_toan=17_000)), thought_signature=b"x")]),
-                t.Content(role="model", parts=[t.Part(text="nghĩ", thought=True), t.Part(text="Đã đọc.")])]
+                t.Content(role="model", parts=[t.Part(text="nghĩ", thought=True), t.Part(text="Đã đọc.")])] + [t.Content(role="model", parts=[t.Part(text="Xong.")])]
         gui = []
 
         def tao(**kw):
@@ -213,6 +217,7 @@ class Agent(unittest.TestCase):
         self.assertEqual((doc.ket_qua(p)[0]["tong_thanh_toan"], p["tong_ket"]), (17_000, "Đã đọc 1 hóa đơn, 1 cần xem."))
         self.assertEqual(gui[1][1].parts[0].thought_signature, b"x")
         self.assertEqual(gui[1][2].parts[0].function_response.id, "g1")
+        self.assertIn("ket_luan", gui[2][-1].parts[0].text)  # nhắc làm nốt
         ai.tra_loi(p, [("g2", "phong_to", "Ảnh", False, b"jpg")])
         self.assertEqual(p["tin"][-1].parts[0].function_response.parts[0].inline_data.data, b"jpg")
 

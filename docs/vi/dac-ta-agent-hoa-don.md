@@ -68,6 +68,11 @@ Hiện nay agent dừng lại sau khi báo lỗi. Đặc tả này thêm bước
 
 - Agent **không có** công cụ gửi thư, trả tiền hay ghi vào dự báo.
 - Tối đa 6 lượt AI cho mỗi tài liệu. Hết lượt thì giữ phần đã đọc và chuyển cho người.
+- Sau mỗi lượt, phần mềm báo cho agent biết còn hóa đơn nào chưa xong và còn mấy lượt. Agent tự chọn bước tiếp theo.
+- Agent chỉ được kết luận sau khi đã thấy kết quả của công cụ tìm hiểu, không kết luận trong cùng lượt.
+- Muốn sửa số tiền, ngày hay số hóa đơn đã đọc, agent phải phóng to chỗ đó ở lượt trước. Mọi lần sửa đều báo cho người duyệt.
+- Cùng số hóa đơn nhưng khác tiền thì không được đề xuất bỏ qua.
+- Agent dừng khi việc chưa xong thì được nhắc một lần. Vẫn không xong thì báo người duyệt.
 - Code từ chối đề xuất "thêm" khi vẫn còn lỗi chặn: cộng sai tổng tiền, trùng số, thiếu ngày, đã trả tiền.
 - Lý do phải dẫn được bằng chứng từ tài liệu hoặc từ kết quả công cụ.
 - AI chỉ nhận các khoản trong sổ mà nó tra, không nhận cả sổ. Trang phải nói rõ điều này.

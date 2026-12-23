@@ -36,15 +36,16 @@ Cách làm:
 1. Đọc tài liệu rồi gọi `ghi_hoa_don` cho mọi hóa đơn, tất cả trong cùng một lượt. Phần mềm trả về các điểm có vấn đề.
 2. Hóa đơn không có vấn đề thì đã xong, không làm gì thêm.
 3. Hóa đơn có vấn đề: tự chọn công cụ giúp làm rõ vấn đề đó. Không gọi công cụ không cần thiết. Gọi các công cụ không phụ thuộc nhau trong cùng một lượt, vì bạn chỉ có tối đa 6 lượt.
-   - Nghi đọc nhầm số: `phong_to`, rồi gọi lại `ghi_hoa_don` với cùng `stt` nếu cần sửa.
+   - Nghi đọc nhầm: `phong_to`, xem ảnh, rồi ở lượt sau gọi lại `ghi_hoa_don` với cùng `stt` nếu thật sự đã đọc nhầm.
    - Nghi trùng, đã trả hoặc số tiền lạ: `tra_so`.
    - Không có hạn trả: `tra_so` xem đối tác thường được trả khi nào, và `thu_ngay_tra` xem ngày nào ít gây thiếu tiền.
    - Cần bên kia sửa hoặc xác nhận: `soan_thu`.
-4. Kết thúc mỗi hóa đơn có vấn đề bằng `ket_luan`. Có thể gọi cùng lượt với `soan_thu`.
+4. Kết thúc mỗi hóa đơn có vấn đề, hoặc có `luu_y`, bằng `ket_luan`. Chỉ kết luận sau khi đã thấy kết quả của các công cụ tìm hiểu. Có thể gọi cùng lượt với `soan_thu`.
+Sau mỗi lượt, phần mềm cho biết còn việc gì chưa xong và còn bao nhiêu lượt. Hãy dựa vào đó để chọn bước tiếp theo.
 
 Chọn đề xuất:
 - "them": vấn đề đã rõ và hóa đơn dùng được.
-- "bo_qua": hóa đơn trùng hoặc đã trả.
+- "bo_qua": hóa đơn trùng cả số và tiền, hoặc đã trả. Cùng số hóa đơn nhưng khác tiền thì cần hỏi lại.
 - "cho_tra_loi": cần bên kia, hoặc người dùng, làm rõ trước. Tờ giấy ghi sai thật thì chọn mục này, đừng tự sửa số cho khớp.
 
 Quy tắc:
@@ -69,7 +70,7 @@ def _doi_tuong(thuoc_tinh: dict) -> dict:
 CONG_CU = [
     {
         "name": "ghi_hoa_don",
-        "description": "Ghi một hóa đơn và nhận các điểm có vấn đề. Gọi lại với cùng stt để sửa.",
+        "description": "Ghi một hóa đơn và nhận các điểm có vấn đề. Gọi lại với cùng stt để sửa; muốn đổi số, ngày hay số hóa đơn thì phải phong_to ở lượt trước đó.",
         "strict": True,
         "input_schema": _doi_tuong({
             "stt": {"type": "integer", "description": "Thứ tự hóa đơn trong tài liệu, từ 1"},
@@ -107,7 +108,7 @@ CONG_CU = [
     },
     {
         "name": "tra_so",
-        "description": "Tìm các khoản thu chi đã có theo tên đối tác hoặc số hóa đơn. Trả về tối đa 10 khoản, tiền tính bằng đồng.",
+        "description": "Tìm các khoản thu chi đã có theo tên đối tác hoặc số hóa đơn; để rỗng ô không dùng. Trả về tối đa 10 khoản, đúng số hóa đơn xếp trước, tiền tính bằng đồng. `ngay` là ngày dự kiến trả, `da_tra` là số đã trả.",
         "strict": True,
         "input_schema": _doi_tuong({"ten": _CHUOI, "so_hoa_don": _CHUOI}),
     },
@@ -133,7 +134,7 @@ CONG_CU = [
             "ly_do": {"type": "string", "description": "Một hoặc hai câu ngắn"},
             "bang_chung": {"type": "array", "items": _CHUOI, "description": "1 đến 3 ý, mỗi ý nêu thấy ở đâu"},
             "viec": {"type": "array", "items": _CHUOI, "description": "Việc người dùng cần làm tiếp, tối đa 3. Rỗng nếu không có"},
-            "ngay_goi_y": {"type": "string", "description": "Ngày trả tạm gợi ý, dạng YYYY-MM-DD, phải là ngày đã thử bằng thu_ngay_tra. Rỗng nếu không có"}}),
+            "ngay_goi_y": {"type": "string", "description": "Chỉ dùng khi hóa đơn không có hạn trả. Ngày trả tạm gợi ý, dạng YYYY-MM-DD, phải là ngày đã thử bằng thu_ngay_tra. Rỗng nếu không có"}}),
     },
 ]
 
@@ -188,6 +189,10 @@ def _vnd(so) -> str:
     return f"{so:,.0f}".replace(",", ".")
 
 
+def _gan_bang(a, b) -> bool:
+    return abs(a - b) <= max(1000, abs(b) * 0.01)  # sổ ghi theo triệu đồng nên có làm tròn
+
+
 def kiem_tra(hd: dict, so_cai: list[dict], hom_nay: date, khac: list[dict] = ()) -> list[dict]:
     """Trả về các điểm cần xem. `chan` nghĩa là chưa nên thêm vào dự báo."""
     ra = []
@@ -233,7 +238,8 @@ def kiem_tra(hd: dict, so_cai: list[dict], hom_nay: date, khac: list[dict] = ())
     elif lap > hom_nay:
         them("ngay", "Ngày lập hóa đơn ở tương lai")
     if not han:
-        them("han", "Hóa đơn không ghi hạn thanh toán, cần chọn ngày trả", True)
+        ghi_han = (hd["trich_han"].strip() or hd["han_thanh_toan"].strip())[:80]
+        them("han", f"Hóa đơn ghi hạn “{ghi_han}”, cần chọn ngày trả cụ thể" if ghi_han else "Hóa đơn không ghi hạn thanh toán, cần chọn ngày trả", True)
     elif lap and han < lap:
         them("ngay", "Hạn thanh toán trước ngày lập hóa đơn", True)
     if hd["da_thanh_toan"]:
@@ -241,12 +247,19 @@ def kiem_tra(hd: dict, so_cai: list[dict], hom_nay: date, khac: list[dict] = ())
 
     # So với sổ hiện có và các hóa đơn khác vừa đọc
     so_hd = _gon(hd["so_hoa_don"])
-    for r in so_cai:
-        if so_hd and _gon(r.get("ma")) == so_hd and r.get("loai") == hd["loai"] and cung_ten(r.get("ten"), hd["doi_tac"]):
-            them("trung", f"Số hóa đơn {hd['so_hoa_don']} của {r['ten']} đã có trong số liệu", True)
-            break
-    if so_hd and any(_gon(k["so_hoa_don"]) == so_hd and cung_ten(k["doi_tac"], hd["doi_tac"]) for k in khac):
-        them("trung", f"Số hóa đơn {hd['so_hoa_don']} xuất hiện hai lần trong các tài liệu vừa đọc", True)
+    trong_so = [r for r in so_cai if so_hd and _gon(r.get("ma")) == so_hd and r.get("loai") == hd["loai"] and cung_ten(r.get("ten"), hd["doi_tac"])]
+    if trong_so:
+        # Một hóa đơn có thể được ghi thành nhiều đợt, nên so cả từng khoản và tổng các khoản.
+        tien = [r["dong"] for r in trong_so if r.get("dong")]
+        cau = f"Số hóa đơn {hd['so_hoa_don']} của {trong_so[0]['ten']} đã có trong số liệu"
+        if vnd and tong and tien and not any(_gan_bang(t, tong) for t in (*tien, sum(tien))):
+            them("trung_lech", f"{cau} nhưng khác tiền: số liệu ghi {_vnd(sum(tien))}, hóa đơn ghi {_vnd(tong)}", True)
+        else:
+            them("trung", cau, True)
+    cung = [k.get("tong_thanh_toan") for k in khac if so_hd and _gon(k["so_hoa_don"]) == so_hd and cung_ten(k["doi_tac"], hd["doi_tac"])]
+    if cung:
+        lech_tien = [t for t in cung if isinstance(t, (int, float)) and tong and not _gan_bang(t, tong)]
+        them("trung_lech" if lech_tien else "trung", f"Số hóa đơn {hd['so_hoa_don']} xuất hiện hai lần trong các tài liệu vừa đọc" + (f" nhưng khác tiền: tờ kia ghi {_vnd(lech_tien[0])}" if lech_tien else ""), True)
     cu = [r["dong"] for r in so_cai if r.get("dong") and r.get("loai") == hd["loai"] and cung_ten(r.get("ten"), hd["doi_tac"])]
     if vnd and tong and len(cu) >= 2 and tong > 3 * median(cu):
         them("bat_thuong", f"Cao hơn 3 lần mức thường thấy của đối tác này ({_vnd(median(cu))})")
@@ -264,7 +277,7 @@ def bang_kiem(hd: dict, loi: list[dict], so_cai: list[dict]) -> list[dict]:
         ("Đủ thông tin cần có", {"thieu", "tien_te", "kho_doc"}, True),
         ("Mã số thuế đủ số", {"mst"}, bool(hd["ma_so_thue_ben_ban"].strip())),
         ("Ngày và hạn trả hợp lệ", {"ngay", "han"}, bool(_ngay(hd["ngay_lap"]))),
-        ("Không trùng hóa đơn đã có", {"trung"}, bool(_gon(hd["so_hoa_don"]))),
+        ("Không trùng hóa đơn đã có", {"trung", "trung_lech"}, bool(_gon(hd["so_hoa_don"]))),
         ("Chưa ghi là đã trả tiền", {"da_tra"}, True),
         ("Số tiền không cao bất thường", {"bat_thuong"}, len(cu) >= 2 and bool(hd["tong_thanh_toan"])),
     ]
@@ -279,6 +292,8 @@ def ten_trong_so(so_cai: list[dict], ten: str) -> str:
 def tra_so(so_cai: list[dict], ten: str, so_hoa_don: str) -> list[dict]:
     ma = _gon(so_hoa_don)
     khop = [r for r in so_cai if (ma and _gon(r.get("ma")) == ma) or (ten and cung_ten(r.get("ten"), ten))]
+    khop.sort(key=lambda r: str(r.get("ngay") or ""), reverse=True)
+    khop.sort(key=lambda r: not (ma and _gon(r.get("ma")) == ma))
     return [{k: r.get(k) for k in ("ten", "ma", "ngay", "loai", "dong", "da_tra")} for r in khop[:10]]
 
 
@@ -356,7 +371,7 @@ def bat_dau(ten_tep: str, mime: str, du_lieu: bytes, so_cai: list[dict], cong_ty
         "ten_tep": ten_tep, "so_cai": so_cai, "hom_nay": hom_nay, "khac": list(khac), "luot": 0, "xong": False, "loi": "",
         "tai_lieu": (mime, du_lieu, dan), "tin": [], "cho": 0,
         "buoc": ["Đã nhận tài liệu, đang đọc"], "hoa_don": {}, "bao": {}, "tong_ket": "",
-        "dau_ky": dau_ky or {}, "thu": {}, "ket": {}, "ngay_thu": {},
+        "dau_ky": dau_ky or {}, "thu": {}, "ket": {}, "ngay_thu": {}, "luot_ghi": {}, "luot_phong": 0,
     }
 
 
@@ -365,23 +380,63 @@ class TuChoi(Exception):
 
 
 def _co_van_de(p: dict, s: int) -> list[dict]:
-    hd = p["hoa_don"][s]
-    return kiem_tra(hd, p["so_cai"], p["hom_nay"], p["khac"] + [h for k, h in p["hoa_don"].items() if k != s])
+    """Trong cùng tài liệu chỉ so với tờ đứng trước, để hai tờ trùng nhau không cùng bị bỏ."""
+    return kiem_tra(p["hoa_don"][s], p["so_cai"], p["hom_nay"], p["khac"] + [h for k, h in p["hoa_don"].items() if k < s])
 
 
 def _cho_ket_luan(p: dict) -> list[int]:
     """Các hóa đơn có vấn đề mà AI chưa kết luận."""
-    return [s for s, hd in p["hoa_don"].items() if s not in p["ket"] and (hd["luu_y"] or _co_van_de(p, s))]
+    return [s for s, hd in sorted(p["hoa_don"].items()) if s not in p["ket"] and (hd["luu_y"] or _co_van_de(p, s))]
+
+
+def _tong_so(p: dict) -> int:
+    return max((h["tong_so_hoa_don"] for h in p["hoa_don"].values()), default=1)
+
+
+def _trang_thai(p: dict) -> str:
+    """Báo cho AI biết còn gì chưa xong, để nó tự chọn bước tiếp theo."""
+    con = []
+    if len(p["hoa_don"]) < _tong_so(p):
+        con.append(f"Mới ghi {len(p['hoa_don'])} trong {_tong_so(p)} hóa đơn của tài liệu.")
+    if cho := _cho_ket_luan(p):
+        con.append(f"Chưa có ket_luan cho hóa đơn stt {', '.join(map(str, cho))}.")
+    return " ".join([*con, f"Còn {max(0, SO_LUOT_TOI_DA - p['luot'])} lượt."])
+
+
+# Đổi những trường này có thể làm lỗi "biến mất", nên phải xem lại tài liệu trước.
+CAN_XEM_LAI = {"tong_thanh_toan": "tổng tiền", "cong_truoc_thue": "tiền trước thuế", "tien_thue": "tiền thuế", "thue_suat": "thuế suất", "dong_hang": "các dòng hàng", "so_hoa_don": "số hóa đơn",
+               "ngay_lap": "ngày lập", "han_thanh_toan": "hạn trả", "da_thanh_toan": "tình trạng đã trả", "tien_te": "loại tiền", "kho_doc": "chỗ khó đọc"}
+
+
+def _hien(ten: str, v) -> str:
+    return "trống" if v in (None, "") else _vnd(v) if ten in ("tong_thanh_toan", "cong_truoc_thue", "tien_thue") else _ngay_vn(v) if ten in ("ngay_lap", "han_thanh_toan") else f"{v:g}%" if ten == "thue_suat" else str(v)
 
 
 def _ghi(p: dict, hd: dict):
     s = hd["stt"]
-    lan_dau = s not in p["hoa_don"]
-    p["hoa_don"][s] = hd = {**hd, "doi_tac": ten_trong_so(p["so_cai"], hd["doi_tac"])}  # chỉ lưu khi đủ trường
-    p["ket"].pop(s, None)
+    hd = {**hd, "doi_tac": ten_trong_so(p["so_cai"], hd["doi_tac"])}
+    cu = p["hoa_don"].get(s)
+    if cu:
+        doi = [t for t in CAN_XEM_LAI if cu[t] != hd[t]]
+        if doi and not p["luot_ghi"][s] < p["luot_phong"] < p["luot"]:
+            p["buoc"].append("Không cho sửa vì AI chưa xem lại tài liệu")
+            raise TuChoi("Chưa sửa. Muốn đổi " + ", ".join(CAN_XEM_LAI[t] for t in doi) + " thì phải phong_to chỗ đó và xem ảnh trước, rồi ghi lại ở lượt sau.")
+        hd["luu_y"] = cu["luu_y"] + [x for x in hd["luu_y"] if x not in cu["luu_y"]]
+        for t in doi:
+            if t != "kho_doc":
+                p["bao"].setdefault(s, []).append(f"AI đã sửa {CAN_XEM_LAI[t]} sau khi xem lại" + ("" if t in ("dong_hang", "da_thanh_toan") else f": {_hien(t, cu[t])} thành {_hien(t, hd[t])}"))
+    truoc = {k: _co_van_de(p, k) for k in p["ket"]}
+    p["hoa_don"][s] = hd  # chỉ lưu khi đủ trường
+    p["luot_ghi"][s] = p["luot"]
+    if cu != hd:  # thư, ngày thử và kết luận cũ dựa trên số liệu cũ
+        for o in ("ket", "thu", "ngay_thu"):
+            p[o].pop(s, None)
+    for k, v in truoc.items():
+        if k != s and _co_van_de(p, k) != v:
+            p["ket"].pop(k, None)
     loi = _co_van_de(p, s)
-    p["buoc"].append(("Đã đọc" if lan_dau else "Đọc lại") + f" hóa đơn {hd['so_hoa_don'] or s}: " + (f"{len(loi)} điểm có vấn đề" if loi else "đạt mọi quy tắc kiểm được"))
-    return {"van_de": [{"noi_dung": x["noi_dung"], "chan_viec_them": x["chan"]} for x in loi]} if loi else "Không có vấn đề."
+    p["buoc"].append(("Đọc lại" if cu else "Đã đọc") + f" hóa đơn {hd['so_hoa_don'] or s}: " + (f"{len(loi)} điểm có vấn đề" if loi else "đạt mọi quy tắc kiểm được"))
+    return {"van_de": [{"noi_dung": x["noi_dung"], "chan_viec_them": x["chan"]} for x in loi]} if loi else "Không có vấn đề theo quy tắc của phần mềm."
 
 
 def _ngay_vn(chuoi: str) -> str:
@@ -394,15 +449,18 @@ def _ket_luan(p: dict, v: dict) -> str:
     chan = [x["noi_dung"] for x in loi if x["chan"]]
     if v["de_xuat"] == "them" and chan:
         raise TuChoi("Chưa thể đề xuất thêm vì: " + "; ".join(chan))
+    viec, bang_chung = ([x.strip()[:300] for x in v[o] if x.strip()][:3] for o in ("viec", "bang_chung"))
     if v["de_xuat"] == "bo_qua" and not {x["ma"] for x in loi} & {"trung", "da_tra"}:
-        raise TuChoi("Chỉ đề xuất bỏ qua khi hóa đơn trùng hoặc đã trả.")
-    if v["de_xuat"] == "cho_tra_loi" and s not in p["thu"] and not v["viec"]:
+        raise TuChoi("Chỉ đề xuất bỏ qua khi hóa đơn trùng cả số và tiền, hoặc đã trả.")
+    if v["de_xuat"] == "cho_tra_loi" and s not in p["thu"] and not viec:
         raise TuChoi("Cần có thư nháp hoặc việc cần làm để người dùng biết phải làm gì tiếp.")
-    if not v["ly_do"].strip() or not v["bang_chung"]:
+    if not v["ly_do"].strip() or not bang_chung:
         raise TuChoi("Cần có lý do và ít nhất một bằng chứng.")
+    if v["ngay_goi_y"] and "han" not in {x["ma"] for x in loi}:
+        raise TuChoi("Hóa đơn đã có hạn trả, để rỗng ngay_goi_y.")
     if v["ngay_goi_y"] and v["ngay_goi_y"] not in p["ngay_thu"].get(s, ()):
         raise TuChoi("Ngày gợi ý phải là ngày đã thử bằng thu_ngay_tra.")
-    p["ket"][s] = {"de_xuat": v["de_xuat"], "ly_do": v["ly_do"].strip()[:600], "bang_chung": [x[:300] for x in v["bang_chung"][:3]], "viec": [x[:300] for x in v["viec"][:3]], "ngay_goi_y": v["ngay_goi_y"]}
+    p["ket"][s] = {"de_xuat": v["de_xuat"], "ly_do": v["ly_do"].strip()[:600], "bang_chung": bang_chung, "viec": viec, "ngay_goi_y": v["ngay_goi_y"]}
     p["buoc"].append(f"Đề xuất: {DE_XUAT[v['de_xuat']]}")
     return "Đã ghi."
 
@@ -414,13 +472,14 @@ def _chay_cong_cu(p: dict, ten: str, v: dict):
     if ten == "tra_so":
         khop = tra_so(p["so_cai"], v["ten"], v["so_hoa_don"])
         p["buoc"].append(f"Tra sổ {v['ten'] or v['so_hoa_don']}: " + (f"thấy {len(khop)} khoản" if khop else "không có khoản nào"))
-        return khop or "Không có khoản nào khớp.", None
+        return ({"khoan": khop, "ghi_chu": "Chỉ hiện 10 khoản đầu, có thể còn nữa."} if len(khop) == 10 else khop) or "Không có khoản nào khớp.", None
     if ten == "phong_to":
         try:
             anh = cat_vung(*p["tai_lieu"][:2], v["trang"], (v["trai"], v["tren"], v["phai"], v["duoi"]))
         except Exception as e:  # thư viện ảnh và PDF báo nhiều loại lỗi khác nhau với file hỏng
             p["buoc"].append("Không phóng to được chỗ cần xem")
             raise TuChoi(f"Không phóng to được: {e if isinstance(e, ValueError) else 'file không mở được'}") from e
+        p["luot_phong"] = p["luot"]
         p["buoc"].append(f"Phóng to để xem lại: {v['muc_dich'][:80]}")
         return "Ảnh phóng to kèm theo.", anh
     if v["stt"] not in p["hoa_don"]:
@@ -500,8 +559,12 @@ class Claude:
             raise LoiDoc("Không kết nối được tới dịch vụ AI.") from e
         if tra.stop_reason not in ("tool_use", "end_turn"):
             return False, [], ""
-        p["tin"].append({"role": "assistant", "content": tra.content})
+        if tra.content:  # dịch vụ không nhận tin rỗng trong lịch sử
+            p["tin"].append({"role": "assistant", "content": tra.content})
         return True, [(k.id, k.name, k.input) for k in tra.content if k.type == "tool_use"], " ".join(k.text for k in tra.content if k.type == "text")
+
+    def nhac(self, p: dict, chu: str):
+        p["tin"].append({"role": "user", "content": chu})
 
     def tra_loi(self, p: dict, ds: list):
         def khoi(nd, anh):
@@ -558,6 +621,11 @@ class Gemini:
         return (True, [(k.function_call.id, k.function_call.name, k.function_call.args or {}) for k in ung.content.parts if k.function_call],
                 " ".join(k.text for k in ung.content.parts if k.text and not k.thought))
 
+    def nhac(self, p: dict, chu: str):
+        from google.genai import types
+
+        p["tin"].append(types.Content(role="user", parts=[types.Part.from_text(text=chu)]))
+
     def tra_loi(self, p: dict, ds: list):
         from google.genai import types
 
@@ -568,11 +636,31 @@ class Gemini:
             )) for i, ten, nd, hong, anh in ds]))
 
 
+TIM_HIEU = {"tra_so", "phong_to"}
+
+
+def _ket_luan_voi(p: dict, stt: int, goi: list) -> str:
+    """Tên công cụ cùng lượt mà AI chưa thấy kết quả khi kết luận hóa đơn này; rỗng nếu không vướng."""
+    for _, ten, vao in goi:
+        if ten in ("ghi_hoa_don", "thu_ngay_tra") and isinstance(vao, dict) and vao.get("stt") == stt:
+            return ten
+        if ten in TIM_HIEU and _cho_ket_luan(p) in ([], [stt]):  # nhiều hóa đơn thì có thể đang tra cho tờ khác
+            return ten
+    return ""
+
+
 def buoc_tiep(p: dict, ai) -> dict:
-    """Chạy một lượt của model rồi thực hiện các công cụ model gọi. Lịch sử chỉ thêm, không sửa."""
+    """Chạy một lượt của model rồi thực hiện các công cụ model gọi. Lịch sử chỉ thêm, không sửa.
+
+    AI chọn công cụ và thứ tự. Code chỉ giữ rào chắn: khi nào được dừng, tối đa mấy lượt, việc gì bị từ chối.
+    """
     if p["xong"]:
         return p
     p["cho"] = 0
+
+    def bao_thieu():
+        if p["hoa_don"] and len(p["hoa_don"]) < _tong_so(p):
+            p["bao"].setdefault(min(p["hoa_don"]), []).append(f"Tài liệu có {_tong_so(p)} hóa đơn nhưng mới đọc được {len(p['hoa_don'])}")
 
     def dung_som(vi_sao):
         """Giữ phần đã đọc, nhưng luôn đánh dấu để người duyệt xem kỹ."""
@@ -580,19 +668,22 @@ def buoc_tiep(p: dict, ai) -> dict:
         p["buoc"].append(vi_sao)
         for s in p["hoa_don"]:
             p["bao"].setdefault(s, []).append("AI dừng giữa chừng, hãy so lại với hóa đơn gốc")
+        bao_thieu()
         return p
 
     def ket_thuc():
+        for s in _cho_ket_luan(p):
+            p["bao"].setdefault(s, []).append("AI chưa đưa ra đề xuất cho hóa đơn này")
+        bao_thieu()
         ds = ket_qua(p)
-        so = max((h["tong_so_hoa_don"] for h in ds), default=0)
-        if so > len(ds):
-            p["bao"].setdefault(min(p["hoa_don"]), []).append(f"Tài liệu có {so} hóa đơn nhưng mới đọc được {len(ds)}")
-            ds = ket_qua(p)
         can = sum(bool(h["xem"]) for h in ds)
         p["xong"] = True
         p["tong_ket"] = f"Đã đọc {len(ds)} hóa đơn, " + (f"{can} cần xem." if can else "đều đạt mọi kiểm tra.")
         p["buoc"].append(p["tong_ket"])
         return p
+
+    def con_viec():
+        return len(p["hoa_don"]) < _tong_so(p) or bool(_cho_ket_luan(p))
 
     try:
         dung, goi, loi_ket = ai.luot(p)
@@ -611,31 +702,41 @@ def buoc_tiep(p: dict, ai) -> dict:
         raise
     p["luot"] += 1
     if not dung:  # bị cắt, từ chối hoặc sai khuôn: không chạy công cụ nào, thử lại đúng một lần
+        if p["hoa_don"] and (p.get("da_thu_lai") or p["luot"] >= SO_LUOT_TOI_DA):
+            return dung_som("AI không trả lời được tiếp")
         if p.get("da_thu_lai"):
             raise LoiDoc("AI chưa đọc được tài liệu này. Vui lòng nhập tay.")
         p["da_thu_lai"] = True
         return p
     if not goi and p["hoa_don"]:
+        if con_viec() and not p.get("da_nhac") and p["luot"] < SO_LUOT_TOI_DA:
+            p["da_nhac"] = True
+            ai.nhac(p, "Chưa xong việc. " + _trang_thai(p))
+            return p
         return ket_thuc()
     if not goi:
         p["tong_ket"], p["xong"] = loi_ket.strip(), True
         p["buoc"].append("Xong")
         return p
     khuon = {c["name"]: c["input_schema"] for c in CONG_CU}
-    ket_qua_cc = []
-    for i, ten, vao in goi:
-        if ten not in khuon or not _hop_le(khuon[ten], vao):
-            ket_qua_cc.append((i, ten, "Tham số không hợp lệ, hãy gọi lại với đủ các trường.", True, None))
-            continue
+    ket_qua_cc = {}
+    # Ghi trước, kết luận sau cùng: AI có thể liệt kê `ket_luan` trước `soan_thu` trong cùng một lượt.
+    for n in sorted(range(len(goi)), key=lambda n: {"ghi_hoa_don": 0, "ket_luan": 2}.get(goi[n][1], 1)):
+        i, ten, vao = goi[n]
         try:
+            if ten not in khuon or not _hop_le(khuon[ten], vao):
+                raise TuChoi("Tham số không hợp lệ, hãy gọi lại với đủ các trường.")
+            if ten == "ket_luan" and (vuong := _ket_luan_voi(p, vao["stt"], goi)):
+                raise TuChoi(f"Hãy xem kết quả của {vuong} rồi mới kết luận ở lượt sau.")
             nd, anh = _chay_cong_cu(p, ten, vao)
-            ket_qua_cc.append((i, ten, json.dumps(nd, ensure_ascii=False), False, anh))
+            ket_qua_cc[n] = (i, ten, json.dumps(nd, ensure_ascii=False), False, anh)
         except TuChoi as e:
-            ket_qua_cc.append((i, ten, str(e), True, None))
-    # Code quyết định có cần thêm một lượt AI hay không
-    con_thieu = len(p["hoa_don"]) < max((h["tong_so_hoa_don"] for h in p["hoa_don"].values()), default=1)
-    if not con_thieu and not _cho_ket_luan(p):
+            ket_qua_cc[n] = (i, ten, str(e), True, None)
+    if p["hoa_don"] and not con_viec():
         return ket_thuc()
+    ket_qua_cc = [ket_qua_cc[n] for n in range(len(goi))]
+    i, ten, nd, hong, anh = ket_qua_cc[-1]
+    ket_qua_cc[-1] = (i, ten, f"{nd}\n{_trang_thai(p)}", hong, anh)
     ai.tra_loi(p, ket_qua_cc)
     if p["luot"] >= SO_LUOT_TOI_DA:
         dung_som("Đã dừng vì đủ số lượt, cần kiểm tra kỹ kết quả")
@@ -646,8 +747,7 @@ def ket_qua(p: dict) -> list[dict]:
     """Hóa đơn kèm điểm cần xem. Quy tắc luôn được chạy lại, không dựa vào lời của model."""
     ra = []
     for s, hd in sorted(p["hoa_don"].items()):
-        khac = p["khac"] + [h for k, h in p["hoa_don"].items() if k != s]
-        xem = kiem_tra(hd, p["so_cai"], p["hom_nay"], khac)
+        xem = _co_van_de(p, s)
         kiem = bang_kiem(hd, xem, p["so_cai"])
         xem += [{"ma": "ai", "noi_dung": t, "chan": False} for t in hd["luu_y"][:3] + p["bao"].get(s, [])]
         ra.append({**hd, "xem": xem, "kiem": kiem, "de_xuat": p["ket"].get(s), "thu": p["thu"].get(s), "buoc": p["buoc"][1:], "tep": p["ten_tep"]})
