@@ -12,7 +12,7 @@ THU = {"stt": 1, "nguoi_nhan": "Thép Đại Việt", "noi_dung": "Xin gửi l�
 class LogicAgent(unittest.TestCase):
     def chay(self, *luot):
         k = KhachGia(*[(("tool_use" if x else "end_turn"), x) for x in luot])
-        p = doc.bat_dau("t.pdf", "application/pdf", (MAU / "1-thep.pdf").read_bytes(), SO_CAI, "An Bình", NAY, dau_ky=DAU_KY)
+        p = doc.bat_dau("t.pdf", "application/pdf", (MAU / "1-thep.pdf").read_bytes(), SO_CAI, "An Bình", NAY, dau_ky=DAU_KY, soat=False)
         while not p["xong"]:
             doc.buoc_tiep(p, doc.Claude(khach=k))
         return p, k
@@ -70,7 +70,7 @@ class LogicAgent(unittest.TestCase):
         self.assertTrue(self.tra(k, 3)[0]["is_error"])
 
     def test_viec_va_bang_chung_rong_thi_tu_choi(self):
-        for doi in ({"viec": [" "]}, {"bang_chung": [""]}):
+        for doi in ({"viec": [" "]}, {"bang_chung": [{"nguon": "hoa_don", "noi_dung": " "}]}):
             _, k = self.chay([goi("ghi_hoa_don", SAI)], [ket(**doi)], [ket()])
             self.assertTrue(self.tra(k, 2)[0]["is_error"])
 
@@ -94,7 +94,7 @@ class LogicAgent(unittest.TestCase):
 
     def test_ai_hong_hai_lan_van_giu_hoa_don_da_doc(self):
         k = KhachGia(("tool_use", [goi("ghi_hoa_don", SAI)]), ("max_tokens", []), ("max_tokens", []))
-        p = doc.bat_dau("t.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY)
+        p = doc.bat_dau("t.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY, soat=False)
         while not p["xong"]:
             doc.buoc_tiep(p, doc.Claude(khach=k))
         self.assertEqual(len(doc.ket_qua(p)), 1)

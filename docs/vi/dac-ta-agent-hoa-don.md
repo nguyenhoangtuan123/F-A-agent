@@ -21,10 +21,26 @@ Hiện nay agent dừng lại sau khi báo lỗi. Đặc tả này thêm bước
 1. Người dùng đưa tài liệu vào.
 2. AI đọc và ghi số liệu bằng `ghi_hoa_don`.
 3. Code kiểm tra 7 quy tắc.
-4. Nếu đạt hết: kết thúc, chờ duyệt. Tốn 1 lượt AI.
+4. Nếu đạt hết: chuyển thẳng sang bước 8.
 5. Nếu có lỗi: AI nhận danh sách lỗi và **tự chọn công cụ** để tìm hiểu.
 6. AI kết thúc bằng `ket_luan`: đề xuất, lý do và bằng chứng.
-7. Code kiểm tra lại đề xuất. Người dùng duyệt.
+7. Code kiểm tra lại đề xuất và đối chiếu bằng chứng.
+8. **Agent soát** đọc lại tài liệu từ đầu, không thấy kết quả của agent xử lý.
+9. Code so hai bản. Người dùng duyệt.
+
+### Hai agent
+
+| | Agent xử lý | Agent soát |
+|---|---|---|
+| Vai trò | Người lập: đọc, tìm hiểu lỗi, đề xuất | Người soát: đọc lại độc lập |
+| Công cụ | 6 công cụ ở mục 5 | `phong_to`, `ghi_ban_soat` |
+| Số lượt tối đa | 6 | 3 |
+| Model Gemini | `gemini-helium` | `gemini-4-hydrogen`, để khó đọc sai giống nhau |
+| Được thấy | Tài liệu, lỗi quy tắc, khoản đã tra | Chỉ tài liệu |
+
+Code so 8 mục: số hóa đơn, tổng tiền, loại tiền, ngày lập, hạn trả, đã trả hay chưa, tên bên bán, tên bên mua. Lệch thì hiện cả hai cách đọc cho người duyệt. Hai agent không tự thỏa thuận với nhau.
+
+Nếu chỉ có khóa Claude, hai agent dùng cùng model nên khả năng sai giống nhau cao hơn.
 
 ## 4. Ai làm việc gì
 
@@ -74,7 +90,9 @@ Hiện nay agent dừng lại sau khi báo lỗi. Đặc tả này thêm bước
 - Cùng số hóa đơn nhưng khác tiền thì không được đề xuất bỏ qua.
 - Agent dừng khi việc chưa xong thì được nhắc một lần. Vẫn không xong thì báo người duyệt.
 - Code từ chối đề xuất "thêm" khi vẫn còn lỗi chặn: cộng sai tổng tiền, trùng số, thiếu ngày, đã trả tiền.
-- Lý do phải dẫn được bằng chứng từ tài liệu hoặc từ kết quả công cụ.
+- Mỗi bằng chứng phải ghi nguồn, và nguồn đó phải đã được dùng thật. Số tiền hoặc ngày không có trong kết quả công cụ thì bị từ chối. Số chỉ có trên giấy mà code không biết thì ghi "chưa đối chiếu được".
+- Hai agent đọc khác nhau ở mục quan trọng thì đề xuất "thêm" hoặc "bỏ qua" bị rút lại.
+- Agent soát không chạy được thì hóa đơn bị đánh dấu là chưa soát, không coi là đạt.
 - AI chỉ nhận các khoản trong sổ mà nó tra, không nhận cả sổ. Trang phải nói rõ điều này.
 - Ứng dụng không lưu tài liệu. Dịch vụ AI có quy định lưu riêng, nên chỉ thử bằng hóa đơn mẫu khi dùng gói miễn phí.
 
@@ -120,10 +138,12 @@ Việc cần làm do agent tạo được gom vào trang **Việc cần làm** �
 
 | Loại | Lượt AI |
 |---|---|
-| Hóa đơn sạch | 1 |
-| Hóa đơn có lỗi | 3 đến 5 |
-| 5 hóa đơn mẫu | khoảng 11 đến 17 |
-| Bộ 30 hóa đơn, nếu một nửa có lỗi | khoảng 60 đến 90 |
+| Hóa đơn sạch | 2, gồm 1 lượt soát |
+| Hóa đơn có lỗi | 4 đến 6, gồm 1 lượt soát |
+| 5 hóa đơn mẫu | khoảng 16 đến 22 |
+| Bộ 30 hóa đơn, nếu một nửa có lỗi | khoảng 90 đến 120 |
+
+Agent soát tốn thêm 1 đến 2 lượt mỗi tài liệu nếu phải phóng to.
 
 Gói miễn phí hiện cho 20 lượt mỗi ngày ở model chính, nên bộ 30 hóa đơn cần khóa có bật thanh toán.
 
@@ -133,7 +153,7 @@ Gói miễn phí hiện cho 20 lượt mỗi ngày ở model chính, nên bộ 3
 2. Thêm `phong_to` cho ảnh và PDF.
 3. Đổi màn hình duyệt, đưa việc cần làm vào trang có sẵn.
 4. Chạy 5 hóa đơn mẫu bằng AI thật.
-5. Tạo bộ 30 hóa đơn và công cụ chấm điểm.
+5. Tạo bộ 30 hóa đơn và công cụ chấm điểm. Đo cả khi tắt agent soát (`soat=False`) để biết nó bắt thêm được bao nhiêu lỗi.
 
 **Ghi chú kỹ thuật:** phần chính nằm ở `web/doc_hoa_don.py`. Dự báo dùng lại hàm `du_bao` trong `dong_tien.py`. Ảnh dùng Pillow đã có; phóng to PDF cần thêm một thư viện.
 

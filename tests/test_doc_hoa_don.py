@@ -32,7 +32,7 @@ DAU_KY = {"start": "2026-12-21", "tong": 1_000_000_000, "han": 0, "du": 500_000_
 
 
 def ket(**doi):
-    return goi("ket_luan", {"stt": 1, "de_xuat": "cho_tra_loi", "ly_do": "Tổng tiền không khớp.", "bang_chung": ["Dòng tổng ghi 17.000"], "viec": ["Gọi bên bán"], "ngay_goi_y": "", **doi}, "k")
+    return goi("ket_luan", {"stt": 1, "de_xuat": "cho_tra_loi", "ly_do": "Tổng tiền không khớp.", "bang_chung": [{"nguon": "hoa_don", "noi_dung": "Dòng tổng ghi 17.000"}], "viec": ["Gọi bên bán"], "ngay_goi_y": "", **doi}, "k")
 
 
 def goi(ten, vao, i="t1"):
@@ -105,7 +105,7 @@ class QuyTac(unittest.TestCase):
 
 class Agent(unittest.TestCase):
     def bat(self):
-        return doc.bat_dau("a.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY, dau_ky=DAU_KY)
+        return doc.bat_dau("a.pdf", "application/pdf", b"%PDF-1", SO_CAI, "An Bình", NAY, dau_ky=DAU_KY, soat=False)
 
     def chay(self, p, k):
         while not p["xong"]:

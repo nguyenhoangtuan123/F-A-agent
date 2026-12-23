@@ -16,6 +16,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import doc_hoa_don as doc
+import nap_tep as nap
 
 GOC = Path(__file__).parent
 MOI_PHIEN, MOI_NGAY = 20, 100  # số tài liệu tối đa, để không ai dùng hết tiền API
@@ -71,16 +72,62 @@ def chon_ai() -> tuple[str, str]:
 
 def vi_sao_chua_doc() -> str:
     if not chon_ai()[0]:
-        return "Người quản trị chưa nhập khóa API nên phần đọc hóa đơn đang tắt."
+        return "Người quản trị chưa nhập khóa API nên phần dùng AI đang tắt."
     ma = bi_mat("MA_TRUY_CAP")
     if ma and not hmac.compare_digest(ma.encode(), str(st.query_params.get("ma", "")).encode()):
-        return "Phần đọc hóa đơn cần đường link có mã truy cập."
+        return "Phần dùng AI cần đường link có mã truy cập."
     return ""
+
+
+def dem_luot(nay) -> None:
+    """Chỉ đếm tài liệu phải dùng AI; quá mức thì báo lỗi."""
+    ss, dem = st.session_state, dem_ngay()
+    if ss.get("da_doc", 0) >= MOI_PHIEN:
+        raise doc.LoiDoc(f"Mỗi lần mở trang chỉ đọc được {MOI_PHIEN} tài liệu.")
+    if dem.get(nay, 0) >= MOI_NGAY:
+        raise doc.LoiDoc("Hôm nay đã hết lượt dùng AI. Vui lòng thử lại vào ngày mai.")
+    dem[nay] = dem.get(nay, 0) + 1
+    ss.da_doc = ss.get("da_doc", 0) + 1
+
+
+def xu_ly_nap(tin: dict, nay) -> None:
+    """Nạp danh sách thu chi từ file bất kỳ. File tự nhận ra cột thì không dùng tới AI."""
+    ss = st.session_state
+    if tin["viec"] == "nap":
+        ss.phien_id = str(tin.get("phien"))
+        for k in ("phien", "nap"):
+            ss.pop(k, None)
+        try:
+            tep = tin["tep"]
+            du_lieu = base64.b64decode(tep["data"], validate=True)
+        except (KeyError, TypeError, binascii.Error) as e:
+            raise doc.LoiDoc("File bị hỏng khi gửi. Hãy thử lại.") from e
+        p = nap.bat_dau(str(tep.get("ten", ""))[:120], du_lieu, nay, tin["nho"] if isinstance(tin.get("nho"), dict) else None)
+        if not p["xong"]:
+            try:
+                if chan := vi_sao_chua_doc():
+                    raise doc.LoiDoc(chan)
+                dem_luot(nay)
+            except doc.LoiDoc as e:
+                nap.khong_ai(p, str(e))
+        ss.nap = p
+    elif str(tin.get("phien")) == ss.get("phien_id") and "nap" in ss:
+        if tin["viec"] == "nap_cot":
+            nap.doi_cot(ss.nap, tin.get("trang"))
+        else:
+            nap.buoc_tiep(ss.nap, tao_ai(*chon_ai()))
+    else:
+        raise doc.LoiDoc("Phiên làm việc đã hết. Hãy nạp lại file.")
 
 
 def xu_ly(tin: dict) -> None:
     ss = st.session_state
     viec = tin.get("viec")
+    nay = (datetime.now(timezone.utc) + timedelta(hours=7)).date()
+    if viec in ("nap", "nap_cot", "nap_tiep"):
+        xu_ly_nap(tin, nay)
+        return
+    ss.pop("nap", None)
     if viec == "huy":
         ss.pop("phien", None)
         return
@@ -97,14 +144,7 @@ def xu_ly(tin: dict) -> None:
         except (KeyError, TypeError, binascii.Error) as e:
             raise doc.LoiDoc("File bị hỏng khi gửi. Hãy thử lại.") from e
         doc.kiem_tep(tep.get("mime"), du_lieu)
-        nay = (datetime.now(timezone.utc) + timedelta(hours=7)).date()
-        dem = dem_ngay()
-        if ss.get("da_doc", 0) >= MOI_PHIEN:
-            raise doc.LoiDoc(f"Mỗi lần mở trang chỉ đọc được {MOI_PHIEN} tài liệu.")
-        if dem.get(nay, 0) >= MOI_NGAY:
-            raise doc.LoiDoc("Hôm nay đã hết lượt đọc hóa đơn. Vui lòng thử lại vào ngày mai.")
-        dem[nay] = dem.get(nay, 0) + 1
-        ss.da_doc = ss.get("da_doc", 0) + 1
+        dem_luot(nay)
         ss.phien = doc.bat_dau(str(tep.get("ten", ""))[:120], tep["mime"], du_lieu, so_cai, str(tin.get("cong_ty", "")), nay, khac, tep.get("mau") is True, dau_ky if isinstance(dau_ky := tin.get("dau_ky"), dict) else None)
     elif viec == "tiep" and str(tin.get("phien")) == ss.get("phien_id") and "phien" in ss:
         doc.buoc_tiep(ss.phien, tao_ai(*chon_ai()))
@@ -114,6 +154,8 @@ def phien_cho_trang() -> dict | None:
     ss = st.session_state
     if ss.get("loi_doc"):
         return {"id": ss.get("phien_id"), "xong": True, "loi": ss.loi_doc, "buoc": [], "hoa_don": []}
+    if n := ss.get("nap"):
+        return {"id": ss.phien_id, "xong": n["xong"], "loi": "", "buoc": n["buoc"], "cho": n["cho"], "nap": nap.ket_qua(n) if n["xong"] else None}
     p = ss.get("phien")
     if not p:
         return None
@@ -130,7 +172,9 @@ if isinstance(tin, dict) and tin.get("so") != st.session_state.get("so_cuoi"):
     except doc.LoiDoc as e:
         st.session_state.loi_doc = str(e)
         st.session_state.pop("phien", None)
-        logging.getLogger(__name__).warning("Đọc hóa đơn: %s (%s)", e, type(e.__cause__).__name__)
+        if tin.get("viec") != "nap_cot":  # chọn cột sai thì vẫn giữ file để chọn lại
+            st.session_state.pop("nap", None)
+        logging.getLogger(__name__).warning("Đọc tài liệu: %s (%s)", e, type(e.__cause__).__name__)
 
 khung_trang((GOC / "index.html").stat().st_mtime)(
     chua_doc=vi_sao_chua_doc(), ai=getattr(getattr(doc, chon_ai()[0], None), "TEN", ""), phien=phien_cho_trang(), so=st.session_state.get("so_cuoi"), key="trang", default=None,

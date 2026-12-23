@@ -237,8 +237,9 @@ dong_tien_app.py       Vietnamese 13-week cash assistant for non-technical users
 dong_tien.py           Its forecast, what-if, allocation, and Excel logic
 web/index.html         Same cash assistant as one web page; open it directly, no Python needed
 web/streamlit_app.py   Serves that page on Streamlit Community Cloud and runs the invoice agent; writes no invoices to disk
-web/doc_hoa_don.py     Invoice agent: Gemini or Claude reads images/PDFs and, for flagged invoices, picks tools (zoom, ledger lookup, payment-date trial, draft letter) and proposes a next step; Python runs the rules and rejects invalid proposals
-web/mau/               Five fictional sample invoices (made by scripts/tao_hoa_don_mau.py)
+web/doc_hoa_don.py     Two invoice agents (preparer and independent reviewer): Gemini or Claude reads images/PDFs and, for flagged invoices, picks tools (zoom, ledger lookup, payment-date trial, draft letter) and proposes a next step; Python runs the rules and rejects invalid proposals
+web/nap_tep.py         Loads receivable/payable lists from any Excel, CSV, Word, PDF or photo: rules map the columns, AI only transcribes or names unknown columns, Python converts dates and amounts
+web/mau/               Five fictional sample invoices, a sample workbook, and thu-nap/ with lists in different layouts (made by scripts/tao_hoa_don_mau.py, tao_so_lieu_mau.py and tao_file_thu.py)
 tro-ly-dong-tien.bat   One-click launch of the cash assistant (port 8502)
 i18n.py                Vietnamese/English display layer
 locales/vi.txt         Vietnamese interface text (edit wording here)
