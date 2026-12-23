@@ -16,8 +16,8 @@
   --navy: #162237; --navy2: #25334a; --xanh: #60a5fa; --xanh2: #93c5fd; --xanh-nen: #17294a; --tren-xanh: #08142a; --tang: #34d399; --tang-nen: #0d2b26; --giam: #f87171; --giam-chu: #f87171; --giam-nen: #331a22; --canh: #fbbf24; --canh-nen: #2e2413; --vang: #d4af70;
   --cot: #60a5fa; --bong: none; --bong2: 0 12px 32px rgba(0,0,0,.5); }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 80px; scrollbar-color: var(--o-vien) transparent; }
-body { margin: 0; background: var(--nen); color: var(--chu); font: 400 15px/1.5 "IBM Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; padding-left: var(--ben); transition: padding .22s var(--em); overflow-x: clip; }
+/* Khung của Streamlit bị tắt cuộn, nên phần thân trang phải tự cuộn. */ html { height: 100%; overflow: hidden; scrollbar-color: var(--o-vien) transparent; }
+body { margin: 0; background: var(--nen); color: var(--chu); font: 400 15px/1.5 "IBM Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; padding-left: var(--ben); transition: padding .22s var(--em); box-sizing: border-box; height: 100%; overflow: hidden auto; scroll-padding-top: 80px; } @media print { html, body { height: auto; overflow: visible; } }
 body.gon { --ben: 68px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
@@ -523,7 +523,7 @@ function mo1(t,luu=true){if(!TRANG.includes(t)||(t==="hoadon"&&!CO_AI))t=CO_AI?"
   $("duong").innerHTML=(con?`<a href="#dubao">Dự báo</a><span aria-hidden="true">/</span>`:"")+`<b>${TEN_TRANG[t]}</b>`;document.title=TEN_TRANG[t]+" | Trợ lý dòng tiền";if($("khungbd").classList.contains("to"))phongTo();
   if(luu&&t!==cu)try{history.pushState({t},"","#"+t)}catch{try{history.pushState({t},"")}catch{}}
   if(t==="dubao"&&F)veCot(); // lúc ẩn không đo được chiều cao
-  scrollTo({top:0,behavior:"instant"})}
+  document.body.scrollTo({top:0,behavior:"instant"})}
 addEventListener("popstate",e=>mo1(e.state?.t||location.hash.slice(1),false));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();mo1(a.getAttribute("href").slice(1))}});
 $("nhapngay").onclick=()=>{mo1("solieu");$("dau-ky").open=true;$("d-tong").focus({preventScroll:true})};$("xemcach").onclick=()=>mo1("xoay");
