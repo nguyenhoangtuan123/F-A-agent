@@ -700,7 +700,7 @@ class Gemini:
             "timeout": 45_000, "retry_options": {"attempts": 3, "initial_delay": 1, "max_delay": 4, "http_status_codes": [500, 502, 503, 504]}})
 
     def luot(self, p: dict):
-        import httpx
+        import httpx2
         from google.genai import errors, types
 
         if not p["tin"]:
@@ -726,7 +726,7 @@ class Gemini:
             if e.code == 400:
                 raise LoiDoc("AI không nhận tài liệu này. File có thể bị khóa mật khẩu hoặc quá nhiều trang.") from e
             raise LoiDoc("Dịch vụ AI đang gặp sự cố. Hãy thử lại sau.") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             raise LoiDoc("Không kết nối được tới dịch vụ AI.") from e
         ung = (tra.candidates or [None])[0]
         if not ung or ung.finish_reason != types.FinishReason.STOP or not ung.content or not ung.content.parts:
