@@ -11,7 +11,7 @@ BUOC = dict(re.findall(r'^  (\w+):\["\w*",(".*?"|NAP),', DOAN, re.M))
 
 class HuongDanTest(unittest.TestCase):
     def test_moi_buoc_chi_vao_phan_tu_co_that(self):
-        self.assertEqual(len(BUOC), 12)
+        self.assertEqual(len(BUOC), 14)
         for ten, chon in BUOC.items():
             if chon != "NAP":
                 with self.subTest(ten):
@@ -20,7 +20,7 @@ class HuongDanTest(unittest.TestCase):
 
     def test_moi_viec_dung_buoc_da_khai_bao(self):
         ds = re.findall(r'^  \["[^"]+",\[([^\]]+)\],\[', DOAN, re.M)
-        self.assertEqual(len(ds), 6)
+        self.assertEqual(len(ds), 7)
         for v in ds + re.findall(r"batChi\(\[([^\]]+)\]", DOAN):
             for k in re.findall(r'"(\w+)"', v):
                 self.assertIn(k, BUOC)

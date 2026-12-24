@@ -21,12 +21,12 @@ import nap_tep as nap
 GOC = Path(__file__).parent
 MOI_PHIEN, MOI_NGAY = 20, 100  # số tài liệu tối đa, để không ai dùng hết tiền API
 
-st.set_page_config(page_title="Trợ lý dòng tiền", page_icon=":material/bar_chart:", layout="wide")
+st.set_page_config(page_title="Trợ lý dòng tiền", page_icon=str(GOC / "bieu-tuong.png"), layout="wide")
 
 # Khung trang phủ kín màn hình để thanh mục trên cùng đứng yên khi cuộn.
 st.html("""<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], .stSkillsNudge { display: none; }
-[data-testid="stAppViewContainer"], .stApp { background: #e3f5e6; }
+[data-testid="stAppViewContainer"], .stApp { background: #e9f5ee; }
 iframe { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important; border: 0; z-index: 10; opacity: 1 !important; }
 [data-testid="stElementContainer"], .stElementContainer { opacity: 1 !important; }
 </style>""")
