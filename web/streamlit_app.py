@@ -72,7 +72,7 @@ def chon_ai() -> tuple[str, str]:
 
 def vi_sao_chua_doc() -> str:
     if not chon_ai()[0]:
-        return "Người quản trị chưa nhập khóa API nên phần dùng AI đang tắt."
+        return "Bản này chưa gắn khóa AI."
     ma = bi_mat("MA_TRUY_CAP")
     if ma and not hmac.compare_digest(ma.encode(), str(st.query_params.get("ma", "")).encode()):
         return "Phần dùng AI cần đường link có mã truy cập."
