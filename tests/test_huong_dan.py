@@ -18,6 +18,12 @@ class HuongDanTest(unittest.TestCase):
                     self.assertIn(f'id="{chon.strip(chr(34))[1:]}"', CON_LAI)
         self.assertIn("data-nap>Nạp file</button>", CON_LAI)
 
+    def test_khong_co_hai_ham_trung_ten(self):
+        """Hàm khai báo sau đè hàm trước: trang vẫn tải bình thường nhưng nút bấm hỏng."""
+        ten = re.findall(r"(?:^|[;}]|\*/)\s*(?:async )?function (\w+)\(", TRANG, re.M)
+        self.assertGreater(len(ten), 30)
+        self.assertEqual(sorted({t for t in ten if ten.count(t) > 1}), [])
+
     def test_moi_viec_dung_buoc_da_khai_bao(self):
         ds = re.findall(r'^  \["[^"]+",\[([^\]]+)\],\[', DOAN, re.M)
         self.assertEqual(len(ds), 7)

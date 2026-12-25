@@ -918,7 +918,7 @@ async function veGoc(id){const o=document.querySelector(`#hd-ds [data-id="${CSS.
 const TEN_O={loai:"loại",ten:"đối tác",so:"số tiền",ngay:"ngày trả",ma:"số hóa đơn"},hienO=(k,v)=>k==="so"?hienDong(v)||"trống":k==="ngay"?hienNgay(v)||"trống":v||"trống";
 const daSua=h=>Object.entries(h.goc0||{}).filter(([k,v])=>v!==h[k]).map(([k,v])=>`${TEN_O[k]} (AI đọc: ${hienO(k,v)})`);
 const ghiNK=(ds,kq)=>{S.nk=[...ds.map(h=>({...h,kq,luc:Date.now(),khac:!!h.dx&&DX[h.dx.de_xuat][1]!==kq})),...(S.nk||[])].slice(0,500)};
-function veTK(){const nk=S.nk||[],tat=[...(S.hd||[]),...nk],n=tat.length,sach=tat.filter(h=>h.sach0??!h.xem.length).length,g=tat.filter(h=>h.giay>0),o=$("hd-tk"),l=$("hd-nk");o.hidden=!n;l.hidden=!nk.length;
+function veTongHD(){const nk=S.nk||[],tat=[...(S.hd||[]),...nk],n=tat.length,sach=tat.filter(h=>h.sach0??!h.xem.length).length,g=tat.filter(h=>h.giay>0),o=$("hd-tk"),l=$("hd-nk");o.hidden=!n;l.hidden=!nk.length;
   if(n)o.innerHTML=`Đã đọc ${n} hóa đơn: ${sach} hợp lệ, ${n-sach} cần xem${tat.some(h=>h.cho&&!h.kq)?`, trong đó ${tat.filter(h=>h.cho&&!h.kq).length} đang chờ trả lời`:""}.${g.length?` <span>Trung bình ${Math.max(1,Math.round(g.reduce((a,h)=>a+h.giay,0)/g.length))} giây mỗi tờ.</span>`:""}`;
   if(nk.length)l.innerHTML=`<summary>Nhật ký duyệt (${nk.length})</summary><div><ul>${nk.slice(0,50).map(h=>`<li>${esc([h.kq,h.ten,h.ma].filter(Boolean).join(", "))}, ${esc(new Date(h.luc).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}${daSua(h).length?`. Đã sửa ${esc(daSua(h).join(", "))}`:""}${h.khac?`. Khác với AI (${esc(DX[h.dx.de_xuat][0].toLowerCase())})`:""}</li>`).join("")}</ul></div>`}
 async function excelHD(){await thuVien();const wb=new ExcelJS.Workbook,a=wb.addWorksheet("Hóa đơn",{views:[{state:"frozen",ySplit:1}]}),D=s=>sang(s)==null?null:new Date(sang(s)*864e5);
@@ -936,7 +936,7 @@ const nutHD=h=>{const th=hdThieu(h),d=h.dx?.de_xuat,lap=h.xem.some(x=>["trung","
   const ngay=h.dx?.ngay_goi_y&&h.ngay!==h.dx.ngay_goi_y?`<button data-ngaygy>Dùng ngày gợi ý ${esc(hienNgay(h.dx.ngay_goi_y))}</button>`:"";
   return`<div class="hang">${cho+(chinh==="bo_qua"?bo+them:them+bo)+ngay}</div>`};
 const veCT=()=>{$("hd-ctten").textContent=S.ct||"chưa điền"};
-function veHD(){veTK();veCT();const ds=S.hd||[],sach=ds.filter(h=>!h.xem.length&&!hdThieu(h).length);
+function veHD(){veTongHD();veCT();const ds=S.hd||[],sach=ds.filter(h=>!h.xem.length&&!hdThieu(h).length);
   $("hd-ds").innerHTML=(ds.length||S.nk?.length?`<div class="hang" style="margin-bottom:16px">${sach.length>1?`<button class="c" id="hd-tatca">Thêm ${sach.length} hóa đơn không có lỗi</button>`:""}<button id="hd-excel">Tải kết quả ra Excel</button></div>`:"")+ds.map(h=>{const n=h.xem.length;
     return`<details data-id="${h.id}" ${moHD===h.id?"open":""}><summary>${esc(h.ten)||"Chưa rõ đối tác"}, ${soDong(h.so)?tien(soDong(h.so)):"chưa rõ số tiền"} <span class="nhan ${n?"can":""}">${n?h.cho?"Đang chờ trả lời":h.dx?DX[h.dx.de_xuat][0]:`Cần xem ${n} điểm`:"Đạt mọi kiểm tra"}</span></summary><div><div class="duyet"><div class="goc"></div><div class="phai">
 ${theDX(h)}${n?`<ul class="xem">${h.xem.map(x=>`<li class="${x.chan?"chan":""}">${esc(x.noi_dung)}</li>`).join("")}</ul>`:""}${h.dx?nutHD(h):""}
@@ -1061,7 +1061,7 @@ const khongDau=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""
 function timCau(s){const k=khongDau(s);let hay=null,diem=0;for(const c of CAU){const d=khongDau(c[0])===k?999:c[1].split("|").reduce((a,x)=>a+(RegExp("\\b"+x+"\\b").test(k)?x.length:0),0);if(d>diem){diem=d;hay=c}}return hay}
 let chuDe="Nhắn từ trang web",daHoi=new Set,luotChat=0;var chatCua;
 const cuonChat=()=>{$("nhan-ds").scrollTop=1e6},bongBong=(l,s)=>{const p=document.createElement("p");p.className=l;p.textContent=s;$("nhan-ds").append(p);cuonChat();return p};
-function goiY(het){$("nhan-ds").querySelector(".nhan-goi")?.remove();const o=document.createElement("div");o.className="nhan-goi";let ds=CAU.filter(c=>!daHoi.has(c[0]));if(!ds.length){daHoi.clear();ds=CAU}const n=daHoi.size?3:5;
+function goiCau(het){$("nhan-ds").querySelector(".nhan-goi")?.remove();const o=document.createElement("div");o.className="nhan-goi";let ds=CAU.filter(c=>!daHoi.has(c[0]));if(!ds.length){daHoi.clear();ds=CAU}const n=daHoi.size?3:5;
   o.innerHTML=(het?ds:ds.slice(0,n)).map(c=>`<button data-cau="${esc(c[0])}">${esc(c[0])}</button>`).join("")+(!het&&ds.length>n?`<button data-them>Câu khác</button>`:"")+`<button data-nhom>Nhắn cho nhóm</button>`;$("nhan-ds").append(o);if(!het)cuonChat()}
 function traLoi(hoi,c){const luot=++luotChat;$("nhan-ds").querySelectorAll(".nhan-goi,.cho-go").forEach(e=>e.remove());bongBong("b-di",hoi);if(c)daHoi.add(c[0]);const cho=bongBong("b-den cho-go","");cho.innerHTML="<i></i><i></i><i></i>";
   setTimeout(()=>{if(luot!==luotChat)return;cho.remove();const k=khongDau(hoi);
@@ -1069,21 +1069,21 @@ function traLoi(hoi,c){const luot=++luotChat;$("nhan-ds").querySelectorAll(".nha
     else if(/^(xin )?(chao|hello|hi|alo)\b/.test(k))bongBong("b-den","Chào bạn! Chọn một câu bên dưới nhé.");
     else if(/\b(cam on|thanks|thank you)\b/.test(k))bongBong("b-den","Không có gì. Bạn cần hỏi thêm gì không?");
     else{bongBong("b-den","Mình chưa có sẵn câu trả lời cho câu này. Bạn chọn một câu bên dưới, hoặc nhắn cho nhóm.");$("nhan-o").value=hoi}
-    goiY()},itDong.matches?0:550)}
+    goiCau()},itDong.matches?0:550)}
 /* Đổi tài khoản hoặc đổi bộ số liệu thì xóa đoạn chat, để số của người này không hiện cho người khác. */
-function moiChat(){const k=(TK?.id||"")+"|"+!!S.vidu;if(chatCua===undefined||chatCua===k)return;chatCua=k;luotChat++;daHoi.clear();$("nhan-o").value=$("nhan-cau").value="";$("nhan-ds").innerHTML="";bongBong("b-den","Chào bạn! Bạn muốn hỏi gì? Chọn một câu mẫu bên dưới.");goiY()}
+function moiChat(){const k=(TK?.id||"")+"|"+!!S.vidu;if(chatCua===undefined||chatCua===k)return;chatCua=k;luotChat++;daHoi.clear();$("nhan-o").value=$("nhan-cau").value="";$("nhan-ds").innerHTML="";bongBong("b-den","Chào bạn! Bạn muốn hỏi gì? Chọn một câu mẫu bên dưới.");goiCau()}
 function cheDoNhom(b){$("nhan-form").hidden=!b;$("nhan-hoi").hidden=b;$("nhan-phu").textContent=b?"Nhắn cho nhóm qua email":"Chọn câu mẫu hoặc tự nhập";cuonChat()}
 function moNhan(mo,nhom=false){$("nhan").hidden=!mo;$("nhan-mo").setAttribute("aria-expanded",mo);if(mo)cheDoNhom(nhom);const o=!mo?$("nhan-mo"):matchMedia("(pointer: coarse)").matches?$("nhan-dong"):$(nhom?"nhan-o":"nhan-cau");o.focus({preventScroll:true})}
 document.querySelectorAll("[data-nhan]").forEach(b=>b.onclick=()=>b.id==="nhan-mo"?moNhan($("nhan").hidden):moNhan(true,true));$("nhan-dong").onclick=()=>moNhan(false);
 $("nhan").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();moNhan(false)}});
-bam("nhan-ds","[data-cau]",b=>traLoi(b.dataset.cau,CAU.find(c=>c[0]===b.dataset.cau)));bam("nhan-ds","[data-them]",()=>goiY(true));bam("nhan-ds","[data-nhom]",()=>{cheDoNhom(true);$("nhan-o").focus()});
+bam("nhan-ds","[data-cau]",b=>traLoi(b.dataset.cau,CAU.find(c=>c[0]===b.dataset.cau)));bam("nhan-ds","[data-them]",()=>goiCau(true));bam("nhan-ds","[data-nhom]",()=>{cheDoNhom(true);$("nhan-o").focus()});
 bam("nhan-ds","[data-di]",(a,e)=>{e.preventDefault();if(matchMedia("(max-width: 767px)").matches||a.dataset.di==="@sach")moNhan(false);if(a.dataset.di==="@sach")moSach();else mo1(a.dataset.di)});
 $("nhan-hoi").onsubmit=e=>{e.preventDefault();const s=$("nhan-cau").value.trim();if(!s)return $("nhan-cau").focus();$("nhan-cau").value="";traLoi(s,timCau(s))};$("nhan-ve").onclick=()=>{cheDoNhom(false);$("nhan-cau").focus()};
 chatCua="";moiChat();cheDoNhom(false);
 /* Trang không có máy chủ nhận tin: mở email soạn sẵn, người dùng tự bấm gửi. Không kèm số liệu của họ. */
 function guiNhan(gmail){const s=$("nhan-o").value.trim();if(!s){bao("Hãy viết tin nhắn trước");$("nhan-o").focus();return}
   const E=encodeURIComponent,td=E(`[Trợ lý dòng tiền] ${chuDe}`),nd=E(s),a=document.createElement("a");a.target="_blank";a.rel="noopener";a.href=gmail?`https://mail.google.com/mail/?view=cm&fs=1&to=${E(LIEN_HE.email)}&su=${td}&body=${nd}`:`mailto:${LIEN_HE.email}?subject=${td}&body=${nd}`;a.click();
-  bongBong("b-di",s);bongBong("b-den",`Đã mở ${gmail?"Gmail":"ứng dụng email"}. Tin chỉ được gửi khi bạn bấm Gửi ở đó. Nếu không thấy mở, hãy viết tới ${LIEN_HE.email}.`);$("nhan-o").value="";cheDoNhom(false);goiY()}
+  bongBong("b-di",s);bongBong("b-den",`Đã mở ${gmail?"Gmail":"ứng dụng email"}. Tin chỉ được gửi khi bạn bấm Gửi ở đó. Nếu không thấy mở, hãy viết tới ${LIEN_HE.email}.`);$("nhan-o").value="";cheDoNhom(false);goiCau()}
 $("nhan-form").onsubmit=e=>{e.preventDefault();guiNhan(true)};$("nhan-khac").onclick=()=>guiNhan(false);
 /* ---- xuất báo cáo ---- */
 const tr6=x=>Math.round(x/1e5)/10,ngayX=n=>new Date(n*864e5);
