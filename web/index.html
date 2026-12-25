@@ -528,6 +528,8 @@ function huyPhieu(s,id){const i=(s.phieu||[]).findIndex(p=>p.id===id);if(i<0)ret
   s.phieu.splice(i,1);const r=s.rows.find(r=>r.id===p.khoan);if(r)r.da=Math.max(0,congSo(r.da,-x))||"";if(p.cong&&so(s.tong)!=null)s.tong=congSo(s.tong,p.loai==="Chi"?x:-x);return{p}}
 /* Khi người dùng tự sửa số tiền đang có thì số mới đã gồm mọi phiếu cũ. */
 const chotPhieu=s=>(s.phieu||[]).forEach(p=>p.cong=false);
+/* Hoàn tác trả lại cả bộ số liệu, nên chỉ dùng được khi số liệu chưa đổi tiếp. Cách xem và tên công ty thì giữ như đang có. */
+const XEM=["tuan","ky","kb","uu","ct"],phanSo=s=>JSON.stringify(s,(k,v)=>XEM.includes(k)?undefined:v),luiVe=(cu,s)=>({...JSON.parse(cu),...Object.fromEntries(XEM.map(k=>[k,s[k]]))});
 const daCoPhieu=(phieu,id)=>(phieu||[]).reduce((t,p)=>p.khoan===id?t+Math.round(p.tien*TR):t,0);
 </script>
 <script>const svGoc=sv;</script>
@@ -543,7 +545,7 @@ const homNay=()=>{const d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),
 const macDinh=()=>{const v=viDu(homNay()),r=v.rows[1];v.rows[3].duyet="duyet";return{...v,vidu:true,kb:"thuong",chon:{},ky:4,uu:[...NHOM],ct:"",tuan:0,nkd:[],phieu:[{id:"pv1",so:"PT-001",loai:"Thu",ngay:iso(sang(v.start)-3),tien:30,cach:"Chuyển khoản",khoan:r.id,ten:r.ten,ma:r.ma,nhom:"",cong:false}]}};
 const hop=x=>x&&Array.isArray(x.rows)&&typeof x.chon==="object";
 let moTuan=false,moCach=false,sapXep=false,xemHet=false,dangSua=null;
-let xep={k:"",h:1};let S=macDinh(),dl=null,F=null,G=null,cach=[],pa=[],loc="",cu=null,daThu=0,thuSua={};
+let xep={k:"",h:1};let S=macDinh(),dl=null,F=null,G=null,cach=[],pa=[],loc="",cu=null,cuSau="",daThu=0,thuSua={};
 /* ---- tài khoản demo: chỉ nằm trong trình duyệt này, không gửi đi đâu. Mật khẩu chỉ lưu dạng băm. ---- */
 const KHOA_TK="tro-ly-tai-khoan",PHIEN_TK="tro-ly-phien";let boNhoTK={ds:[]};
 const docTK=()=>{try{const x=JSON.parse(localStorage.getItem(KHOA_TK));if(x&&Array.isArray(x.ds))boNhoTK=x}catch{}return boNhoTK},ghiTK=()=>{try{localStorage.setItem(KHOA_TK,JSON.stringify(boNhoTK))}catch{}};
@@ -552,7 +554,7 @@ let TK=null,sauDN=null;try{const i=sessionStorage.getItem(PHIEN_TK);TK=docTK().d
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 async function bamMK(mk,muoi){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(mk),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(muoi),iterations:210000},k,256))}
 /* Hai bộ số liệu tách riêng: ví dụ và của người dùng. Nạp file chỉ ghi vào bộ của người dùng. */
-const KHO={},khoaBo=v=>KHOA+(v?"-vidu":"-toi"+(TK?"-"+TK.id:"")),luu=()=>{const k=khoaBo(S.vidu),j=KHO[k]=JSON.stringify(S);try{localStorage.setItem(k,j)}catch{}};
+const KHO={},khoaBo=v=>KHOA+(v?"-vidu":"-toi"+(TK?"-"+TK.id:"")),luu=()=>{if(cu&&phanSo(S)!==cuSau){cu=null;$("bao").lastElementChild.hidden=true}const k=khoaBo(S.vidu),j=KHO[k]=JSON.stringify(S);try{localStorage.setItem(k,j)}catch{}};
 const boTrong=()=>{const h=homNay();return{...macDinh(),start:iso(h-((h+3)%7)),tong:"",han:"",du:"",rows:[],phieu:[],nkd:[],vidu:false}};
 const layBo=v=>{const k=khoaBo(v);let x=null;try{x=JSON.parse(KHO[k]??localStorage.getItem(k))}catch{}if(!hop(x))return v?macDinh():boTrong();
   const m=macDinh();return v&&x.start!==m.start?{...m,ct:x.ct||"",hd:x.hd,nk:x.nk}:{...(v?m:boTrong()),...x,vidu:v}};/* sang tuần mới thì dựng lại ví dụ, giữ hóa đơn đã đọc */
@@ -757,7 +759,7 @@ function bang(){
     const o=(k,l,x="",c="")=>`<label class="${c}">${l}<input data-k="${k}" value="${esc(k==="ngay"?hienNgay(r[k]):["so","da"].includes(k)?nhap(r[k]):r[k])}" ${x}></label>`,ch=(k,l,a,v)=>`<label>${l}<select data-k="${k}">${a.map(n=>`<option ${n===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
     return`<tr data-id="${esc(r.id)}"><td><div class="sua">${o("ten",r.loai==="Thu"?"Khách hàng":"Bên nhận tiền hoặc nội dung chi","","r2")}${o("so","Số tiền (triệu)",'inputmode="decimal" placeholder="230"')}${o("ngay","Ngày",'placeholder="25/12/2026"')}${ch("loai","Loại",["Thu","Chi"],r.loai)}${o("da",r.loai==="Thu"?"Đã thu (triệu)":"Đã trả (triệu)",'inputmode="decimal" placeholder="0"')}${o("ma","Số hóa đơn",'placeholder="Không bắt buộc"')}${r.loai==="Thu"?o("tre","Số ngày thường trả trễ",'inputmode="numeric" placeholder="0"'):ch("nhom","Nhóm chi",NHOM,r.nhom||doanNhom(r.ten||""))+`<label class="tick r2"><input type="checkbox" data-k="hoan" ${r.hoan?"checked":""}>Có thể xin hoãn</label>`}<div class="ca"><button class="c xong">Xong</button><button class="xoa">Xóa khoản này</button></div></div></td></tr>`}).join("")||`<tr><td><div class="rong">${S.rows.length?"Không có khoản nào khớp.":"Chưa có khoản nào. Bấm “Thêm khoản thu” hoặc “Thêm khoản chi”."}</div></td></tr>`}
 const suaDong=id=>{dangSua=id;bang();tinh();document.querySelector("#bang .sua input")?.focus()};
-let hBao=0;function bao(t,lui){const o=$("bao");o.firstChild.textContent=t;o.lastElementChild.hidden=!lui;cu=lui||null;o.hidden=false;clearTimeout(hBao);hBao=setTimeout(()=>o.hidden=true,lui?9000:4500)}
+let hBao=0;function bao(t,lui){const o=$("bao");o.firstChild.textContent=t;o.lastElementChild.hidden=!lui;cu=lui||null;cuSau=lui?phanSo(S):"";o.hidden=false;clearTimeout(hBao);if(!t.endsWith("…"))hBao=setTimeout(()=>o.hidden=true,lui?9000:4500)}
 function thay(moi,t){const truoc=JSON.stringify(S);moi.hd??=S.hd;moi.nk??=S.nk;S=moi;loc="";$("tim").value="";thuSua={};daThu=0;dangSua=null;moTuan=xemHet=moCach=false;bang();tinh();bao(t,truoc)}
 const them=loai=>{const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ngay:"",loai,ten:"",ma:"",so:"",da:"",tre:"",hoan:false,nhom:""};S.rows.unshift(r);loc="";$("tim").value="";suaDong(r.id)};
 const trong=()=>{thay({...boTrong(),ct:S.ct},"Đã xóa số liệu của bạn");mo1("solieu")};
@@ -825,7 +827,7 @@ document.querySelector("#bang").addEventListener("change",e=>{const k=e.target.d
   if(k==="ten"&&r.loai==="Chi"&&!r.nhom){const s=e.target.closest("tr").querySelector("[data-k=nhom]");if(s)s.value=doanNhom(v)}
   if(k==="loai"){r.nhom="";bang();document.querySelector(`tr[data-id="${CSS.escape(r.id)}"] [data-k=loai]`)?.focus()}tinh()});
 bam("bang",".xoa",b=>{const i=S.rows.findIndex(r=>r.id===b.closest("tr").dataset.id),truoc=JSON.stringify(S),[r]=S.rows.splice(i,1);delete S.chon[r.id];dangSua=null;bang();tinh();bao(`Đã xóa ${r.ten||"một dòng"}`,truoc)});
-$("bao").lastElementChild.onclick=()=>{if(cu){S=JSON.parse(cu);cu=null;bang();tinh();veHD()}$("bao").hidden=true};
+$("bao").lastElementChild.onclick=()=>{if(cu){S=luiVe(cu,S);cu=null;bang();tinh();veHD()}$("bao").hidden=true};
 bam("loc","button",b=>{loc=b.dataset.v;bang();tinh();document.querySelector(`#loc [data-v="${loc}"]`).focus()});$("tim").oninput=()=>{bang();tinh()};
 $("themthu").onclick=()=>them("Thu");$("themchi").onclick=()=>them("Chi");$("trong").onclick=trong;
 document.querySelectorAll("[data-nap]").forEach(b=>b.onclick=()=>TK?$("tep").click():moDN("dk",null));

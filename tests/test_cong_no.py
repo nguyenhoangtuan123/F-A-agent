@@ -38,6 +38,13 @@ class CongNoTest(unittest.TestCase):
         self.assertEqual((k["tong"], k["qua"]), (95e6, 85e6))
         self.assertEqual([(d["ten"], d["tong"], d["tre"]) for d in k["doi"]], [("Bên B", 70e6, 31), ("Bên A", 25e6, 1)])
 
+    def test_hoan_tac_chi_khi_so_lieu_chua_doi_tiep(self):
+        k = chay("const cu=JSON.stringify(s),sau={...s,rows:[]},xem={...sau,tuan:5,kb:'xau',ct:'Cty'};"
+                 "return{xem:phanSo(xem)===phanSo(sau),sua:phanSo({...sau,du:350})===phanSo(sau),them:phanSo(s)===phanSo(sau),ve:luiVe(cu,xem)}",
+                 s={**bo(dong("a", "2026-12-28", "Chi", 100)), "tuan": 0, "kb": "thuong", "ky": 4, "uu": [], "ct": ""})
+        self.assertEqual((k["xem"], k["sua"], k["them"]), (True, False, False))
+        self.assertEqual((len(k["ve"]["rows"]), k["ve"]["tuan"], k["ve"]["kb"], k["ve"]["ct"]), (1, 5, "xau", "Cty"))
+
     def test_khoan_tu_choi_khong_con_phai_tra(self):
         k = chay("const d=kiemTra({...s,rows:hieuLuc(s.rows)}).dl;return{no:congNo(s.rows,'Chi',nay).tong,con:d.khoan.map(x=>x.con),quy:congKhoan(khoanQuy(hieuLuc(s.rows)).ds)}",
                  s=bo(dong("a", "2026-12-28", "Chi", 100, 30, duyet="tuchoi"), dong("b", "2026-12-28", "Chi", 50)))
