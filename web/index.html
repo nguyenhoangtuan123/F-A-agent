@@ -244,6 +244,11 @@ body[data-trang=chao], body.gon[data-trang=chao] { --ben: 0px; } body[data-trang
 @media (max-width: 1100px) { #thugon { display: none !important; } }
 @media (max-width: 1023px) { #tuan button small { display: none; } #xep, #bang .dong { grid-template-columns: 6em minmax(0, 1fr) 7em; } #xep .an-nho, #bang .dong :is(.ma, .nh) { display: none; } }
 #hd-tat { padding: 24px; margin-top: 18px; display: grid; gap: 6px; justify-items: start; } #hd-tat[hidden] { display: none; } #hd-tat b { font-size: 19px; font-weight: 600; } #hd-tat span { color: var(--chu2); } #hd-tat a { margin-top: 10px; }
+/* Nút đổi ngôn ngữ */
+#ngu { display: flex; gap: 2px; padding: 3px; min-height: 36px; border-radius: 18px; border: 1px solid var(--vien); background: var(--mat); box-shadow: none; font-size: 13.5px; font-weight: 600; color: var(--chu2); } #ngu span { padding: 5px 9px; border-radius: 14px; line-height: 18px; } #ngu .chon { background: var(--xanh); color: var(--tren-xanh); }
+@media (max-width: 899px) { #dau #ngu { min-height: 40px; padding: 2px; border-color: transparent; background: none; } #ngu .chon { display: none; } #ngu span { padding: 8px; color: var(--xanh2); font-size: 15px; } }
+@media (min-width: 768px) and (max-width: 899px) { #dau { gap: 8px; } }
+@media (max-width: 379px) { body[data-trang=chao] #tk > [data-dn=dk] { display: none; } }
 /* 9. Màn hình nhỏ */
 @media (max-width: 349px) { #dau { padding-inline: 8px 4px !important; } #dau #mau { display: none; } #chuy a { white-space: normal; } #thuchi .tc { font-size: 12px; } #thuchi .tc li { font-size: 13px; grid-template-columns: 3.6em minmax(0, 1fr) minmax(0, 1fr) 3.6em; } }
 @media (min-width: 1101px) and (max-width: 1360px) { #kpi dt { min-height: 48px; } }
@@ -309,7 +314,7 @@ body[data-trang=chao], body.gon[data-trang=chao] { --ben: 0px; } body[data-trang
 <p class="nhom"></p><a href="#dubao" data-ten="Dự báo"><svg class="ic"><use href="#i-du"/></svg><span>Dự báo</span></a><a href="#xoay" class="con" data-ten="Cân đối dòng tiền"><svg class="ic"><use href="#i-xoay"/></svg><span>Cân đối dòng tiền</span></a><a href="#chia" class="con" data-ten="Phân bổ tiền"><svg class="ic"><use href="#i-chia"/></svg><span>Phân bổ tiền</span></a><a href="#viec" class="con" data-ten="Việc cần làm"><svg class="ic"><use href="#i-viec"/></svg><span>Việc cần làm</span></a><a href="#quy" data-ten="Tổng kết quý"><svg class="ic"><use href="#i-quy"/></svg><span>Tổng kết quý</span></a>
 <p class="nhom"></p><a href="#solieu" data-ten="Số liệu"><svg class="ic"><use href="#i-so"/></svg><span>Số liệu</span></a></nav>
 <div class="day"><button class="thu" id="thugon"><svg class="ic"><use href="#i-ben"/></svg><span>Thu gọn</span></button></div></aside>
-<div id="dau"><button id="gt-ten" data-cuon="chao"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="url(#g-logo)"/><g transform="translate(17 15)"><path d="M11.8 47V38C11.8 21 23 10 40 10H78.2C78.2 21 71 29.5 60 29.5H40C27 29.5 17 36 11.8 47Z M12.3 81V60C12.3 46 23 37.7 39 37.7H69.3C69 48 62 55.5 52 55.5H38C23 57 15 66 12.3 81Z" fill="#f4f8ec"/><path d="M13 80.7C15 66 24 56.7 39 56.2C39.5 66 35 72 27 75.5C22 77.6 18 78.7 13 80.7Z" fill="#b9db72"/></g></svg><span>Trợ lý dòng tiền</span></button><nav id="gt-menu" aria-label="Các phần của trang giới thiệu"><button data-cuon="gt-cn">Chức năng</button><button data-cuon="gt-cd">Cách dùng</button><button data-cuon="gt-nt">Nguyên tắc</button><button data-cuon="gt-lh">Liên hệ</button></nav><details id="gt-mo"><summary>Menu</summary><div class="bang"><button data-cuon="gt-cn">Chức năng</button><button data-cuon="gt-cd">Cách dùng</button><button data-cuon="gt-nt">Nguyên tắc</button><button data-cuon="gt-lh">Liên hệ</button></div></details><div id="duong" role="navigation" aria-label="Vị trí"></div><span id="luc"></span><div id="tk"><button data-dn="dn">Đăng nhập</button><button class="c" data-dn="dk">Đăng ký</button><details id="tk-menu"><summary aria-label="Tài khoản"><svg class="ic"><use href="#i-khach"/></svg><span id="tk-ten"></span></summary><div class="bang"><p><b id="tk-ct"></b><span id="tk-email"></span></p><button id="tk-bo"><svg class="ic"><use href="#i-xoay"/></svg><span></span></button><a href="#chao"><svg class="ic"><use href="#i-nha"/></svg><span>Trang giới thiệu</span></a><button id="tk-ra"><svg class="ic"><use href="#i-ra"/></svg><span>Đăng xuất</span></button></div></details></div><button id="mo-tim" aria-label="Tìm nhanh, Ctrl K"><svg class="ic n"><use href="#i-tim"/></svg><span>Tìm nhanh</span><kbd>Ctrl K</kbd></button><i class="ngan"></i><button class="nut-ic" id="mo-hd" data-ten="Hướng dẫn" aria-label="Hướng dẫn sử dụng"><svg class="ic"><use href="#i-hoi"/></svg></button><button class="nut-ic" id="che"></button><button class="nut-ic" id="mau"></button></div>
+<div id="dau"><button id="gt-ten" data-cuon="chao"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="url(#g-logo)"/><g transform="translate(17 15)"><path d="M11.8 47V38C11.8 21 23 10 40 10H78.2C78.2 21 71 29.5 60 29.5H40C27 29.5 17 36 11.8 47Z M12.3 81V60C12.3 46 23 37.7 39 37.7H69.3C69 48 62 55.5 52 55.5H38C23 57 15 66 12.3 81Z" fill="#f4f8ec"/><path d="M13 80.7C15 66 24 56.7 39 56.2C39.5 66 35 72 27 75.5C22 77.6 18 78.7 13 80.7Z" fill="#b9db72"/></g></svg><span>Trợ lý dòng tiền</span></button><nav id="gt-menu" aria-label="Các phần của trang giới thiệu"><button data-cuon="gt-cn">Chức năng</button><button data-cuon="gt-cd">Cách dùng</button><button data-cuon="gt-nt">Nguyên tắc</button><button data-cuon="gt-lh">Liên hệ</button></nav><details id="gt-mo"><summary>Menu</summary><div class="bang"><button data-cuon="gt-cn">Chức năng</button><button data-cuon="gt-cd">Cách dùng</button><button data-cuon="gt-nt">Nguyên tắc</button><button data-cuon="gt-lh">Liên hệ</button></div></details><div id="duong" role="navigation" aria-label="Vị trí"></div><span id="luc"></span><div id="tk"><button data-dn="dn">Đăng nhập</button><button class="c" data-dn="dk">Đăng ký</button><details id="tk-menu"><summary aria-label="Tài khoản"><svg class="ic"><use href="#i-khach"/></svg><span id="tk-ten"></span></summary><div class="bang"><p><b id="tk-ct"></b><span id="tk-email"></span></p><button id="tk-bo"><svg class="ic"><use href="#i-xoay"/></svg><span></span></button><a href="#chao"><svg class="ic"><use href="#i-nha"/></svg><span>Trang giới thiệu</span></a><button id="tk-ra"><svg class="ic"><use href="#i-ra"/></svg><span>Đăng xuất</span></button></div></details></div><button id="mo-tim" aria-label="Tìm nhanh, Ctrl K"><svg class="ic n"><use href="#i-tim"/></svg><span>Tìm nhanh</span><kbd>Ctrl K</kbd></button><i class="ngan"></i><button class="nut-ic" id="mo-hd" data-ten="Hướng dẫn" aria-label="Hướng dẫn sử dụng"><svg class="ic"><use href="#i-hoi"/></svg></button><button id="ngu"></button><button class="nut-ic" id="che"></button><button class="nut-ic" id="mau"></button></div>
 
 <main><div id="in-dau"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="url(#g-logo)"/><g transform="translate(17 15)"><path d="M11.8 47V38C11.8 21 23 10 40 10H78.2C78.2 21 71 29.5 60 29.5H40C27 29.5 17 36 11.8 47Z M12.3 81V60C12.3 46 23 37.7 39 37.7H69.3C69 48 62 55.5 52 55.5H38C23 57 15 66 12.3 81Z" fill="#f4f8ec"/><path d="M13 80.7C15 66 24 56.7 39 56.2C39.5 66 35 72 27 75.5C22 77.6 18 78.7 13 80.7Z" fill="#b9db72"/></g></svg><b>Trợ lý dòng tiền</b><span id="in-nguon"></span></div>
 <div id="moi" hidden><p><b>Lần đầu dùng?</b> Xem hướng dẫn 1 phút.</p><div class="hang"><button id="moi-bo">Để sau</button><button class="c" id="moi-xem">Bắt đầu</button></div></div>
@@ -402,6 +407,7 @@ body[data-trang=chao], body.gon[data-trang=chao] { --ben: 0px; } body[data-trang
 
 <script id="tinh">
 /* Phần tính: không đụng tới giao diện. Tiền tính bằng đồng (số nguyên), ngày là số ngày kể từ 1970. */
+let NN="vi"; // ngôn ngữ đang hiện: vi hoặc en
 const TR=1e6,NHOM=["Lương","Thuế, bảo hiểm","Trả nợ vay","Nhập hàng","Vận hành","Khác"];
 const KB={tot:"Khách trả đúng hạn",thuong:"Khách trả như thường lệ",xau:"Khách trả trễ thêm 15 ngày"};
 const TU={"Lương":["lương","thưởng"],"Thuế, bảo hiểm":["thuế","bảo hiểm","bhxh"],"Trả nợ vay":["vay","lãi","trả nợ"],"Vận hành":["thuê","điện","nước","vận hành","xăng","internet"],"Nhập hàng":["nhà cung cấp","ncc","nhập","vật tư","mua hàng","xi măng","thép","cát","gạch"]};
@@ -411,8 +417,10 @@ const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
 const nv=n=>iso(n).split("-").reverse().join("/"),ng=n=>nv(n).slice(0,5);
 /* "1.200" là một nghìn hai trăm; "1,5" và "1.5" là một rưỡi. */
 const so=v=>{if(typeof v==="number")return isFinite(v)&&v>=0?v:null;v=String(v??"").replace(/\s/g,"").replace(/^\+/,"");if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");v=v.replace(",",".");return /^\d+(\.\d+)?$/.test(v)?+v:null};
-const sv=x=>{const a=Math.round(Math.abs(x)/1e5)/10,[n,l]=String(a).split(".");return(x<0&&a?"-":"")+n.replace(/\B(?=(\d{3})+$)/g,".")+(l?","+l:"")};
-const tien=x=>sv(x)+" triệu";
+const sv=x=>{const a=Math.round(Math.abs(x)/1e5)/10,[n,l]=String(a).split("."),[ng,le]=NN==="en"?[",","."]:[".",","];return(x<0&&a?"-":"")+n.replace(/\B(?=(\d{3})+$)/g,ng)+(l?le+l:"")};
+const tien=x=>sv(x)+(NN==="en"?" million":" triệu");
+/* Số người dùng gõ: tiếng Anh ghi 1,200.5, tiếng Việt ghi 1.200,5. Số đã lưu luôn đọc bằng so(). */
+const soGo=v=>{if(NN!=="en"||typeof v==="number")return so(v);v=String(v??"").replace(/\s/g,"").replace(/^\+/,"");if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,"");v=v.replace(",",".");return/^\d+(\.\d+)?$/.test(v)?+v:null};
 
 function kiemTra(d){
   const loi={},chung=[],bd=sang(d.start),t=so(d.tong),h=d.han===""||d.han==null?0:so(d.han),p=so(d.du);
@@ -459,7 +467,12 @@ function phanBo(dl,n,thuTu,kb,pa){const f=duBao(dl,kb,pa),w=f.tuan.slice(0,n),to
   const giu=Math.min(dl.du,con);ds.push({g:"Giữ dự phòng",can:dl.du,co:giu});con-=giu;
   /* Tiền dư kỳ này có thể đã cần cho tuần sau. */
   return{tong,ds,con,them:Math.max(0,Math.min(con,f.day.thap-dl.du)),day:w.reduce((a,b)=>b.thap<a.thap?b:a)}}
-function thuNhac(dl,k,ct){const tre=dl.bd-k.ngay,ma=k.ma?` theo hóa đơn ${k.ma}`:"",x=tien(k.con)+" đồng";
+function thuAnh(dl,k,ct){const tre=dl.bd-k.ngay,ma=k.ma?` for invoice ${k.ma}`:"",x="VND "+tien(k.con);
+  const[muc,y]=tre<=0?["Đề nghị trả sớm",`The amount of ${x}${ma} is due on ${nv(k.ngay)}. If convenient, we would be grateful if you could pay earlier and tell us the date you expect to transfer it.`]
+  :tre<=30?["Nhắc thanh toán",`The amount of ${x}${ma} was due on ${nv(k.ngay)}. Please check and let us know when you expect to transfer it.`]
+  :[tre<=60?"Đề nghị lịch trả":"Nên gọi điện trước",`The amount of ${x}${ma} is ${tre} days overdue (due ${nv(k.ngay)}). Please confirm a payment date, or suggest a plan to pay in instalments.`];
+  return[muc,`Dear ${L(k.ten)},\n\n${y}\n\nIf you have already paid, please ignore this letter.\n\nKind regards,\n\n${ct||"(your company name)"}`]}
+function thuNhac(dl,k,ct){if(NN==="en")return thuAnh(dl,k,ct);const tre=dl.bd-k.ngay,ma=k.ma?` theo hóa đơn ${k.ma}`:"",x=tien(k.con)+" đồng";
   const[muc,y]=tre<=0?["Đề nghị trả sớm",`Khoản ${x}${ma} đến hạn ngày ${nv(k.ngay)}. Nếu thuận tiện, kính đề nghị Quý khách thu xếp thanh toán sớm hơn và cho chúng tôi biết ngày dự kiến chuyển khoản.`]
   :tre<=30?["Nhắc thanh toán",`Khoản ${x}${ma} đã đến hạn ngày ${nv(k.ngay)}. Kính đề nghị Quý khách kiểm tra và cho chúng tôi biết ngày dự kiến chuyển khoản.`]
   :[tre<=60?"Đề nghị lịch trả":"Nên gọi điện trước",`Khoản ${x}${ma} đã quá hạn ${tre} ngày (hạn ${nv(k.ngay)}). Kính đề nghị Quý khách xác nhận ngày thanh toán, hoặc đề xuất lịch trả theo từng đợt.`];
@@ -514,14 +527,14 @@ const soPhieu=(phieu,loai)=>{const d=loai==="Thu"?"PT-":"PC-";return d+String(1+
 const congSo=(a,x)=>(Math.round((so(a)||0)*TR)+x)/TR;
 const dungDuoc=s=>so(s.tong)==null?null:Math.round(so(s.tong)*TR)-Math.round((so(s.han)||0)*TR);
 /* Ghi tiền thật. Tiền trước ngày bắt đầu đã nằm trong số tiền đang có nên không cộng trừ lại. */
-function ghiPhieu(s,{id,tien,ngay,cach},nay){const r=s.rows.find(x=>x.id===id),con=r?conLai(r):null,n=sang(ngay),g=so(tien),x=g==null?0:Math.round(g*TR),chi=r?.loai==="Chi";
+function ghiPhieu(s,{id,tien,ngay,cach},nay){const r=s.rows.find(x=>x.id===id),con=r?conLai(r):null,n=sang(ngay),g=soGo(tien),x=g==null?0:Math.round(g*TR),chi=r?.loai==="Chi";
   if(!con)return{loi:"Khoản này không còn tiền phải ghi."};if(chi&&r.duyet!=="duyet")return{loi:"Khoản chi cần được duyệt trước."};
   if(!x)return{o:"tien",loi:"Điền số tiền lớn hơn 0."};if(x>con)return{o:"tien",loi:`Chỉ còn ${tien1(con)} phải ${chi?"trả":"thu"}.`};
   if(n==null)return{o:"ngay",loi:"Ghi ngày như 25/12/2026."};if(n>nay)return{o:"ngay",loi:"Phiếu ghi tiền đã vào hoặc ra, nên ngày không thể sau hôm nay."};
   const co=dungDuoc(s),cong=co!=null&&sang(s.start)!=null&&n>=sang(s.start);if(chi&&cong&&x>co)return{o:"tien",loi:`Tiền dùng được chỉ còn ${tien1(co)}. Nếu số này đã cũ, hãy sửa ở trang Số liệu.`};
   s.phieu??=[];const p={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),so:soPhieu(s.phieu,r.loai),loai:r.loai,ngay,tien:x/TR,cach:cach||"Chuyển khoản",khoan:id,ten:String(r.ten).trim(),ma:r.ma||"",nhom:chi?(NHOM.includes(r.nhom)?r.nhom:doanNhom(r.ten)):"",cong};
   s.phieu.unshift(p);r.da=congSo(r.da,x);if(cong)s.tong=congSo(s.tong,chi?-x:x);return{p}}
-const tien1=x=>sv(x)+" triệu";
+const tien1=tien;
 /* Hủy phiếu ghi nhầm: trả lại số còn nợ, và trả lại số tiền đang có nếu phiếu đã cộng trừ vào đó. */
 function huyPhieu(s,id){const i=(s.phieu||[]).findIndex(p=>p.id===id);if(i<0)return{loi:"Không tìm thấy phiếu."};const p=s.phieu[i],x=Math.round(p.tien*TR),co=dungDuoc(s);
   if(p.cong&&p.loai==="Thu"&&co!=null&&x>co)return{loi:"Số tiền thu này đã được chi. Hãy hủy phiếu chi trước."};
@@ -532,6 +545,1192 @@ const chotPhieu=s=>(s.phieu||[]).forEach(p=>p.cong=false);
 const XEM=["tuan","ky","kb","uu","ct"],phanSo=s=>JSON.stringify(s,(k,v)=>XEM.includes(k)?undefined:v),luiVe=(cu,s)=>({...JSON.parse(cu),...Object.fromEntries(XEM.map(k=>[k,s[k]]))});
 const daCoPhieu=(phieu,id)=>(phieu||[]).reduce((t,p)=>p.khoan===id?t+Math.round(p.tien*TR):t,0);
 </script>
+<script id="tieng-anh">
+/* ---- tiếng Anh: chữ trên trang được viết bằng tiếng Việt, lớp này đổi sang tiếng Anh ngay sau khi vẽ. ----
+   Mỗi dòng “tiếng Việt => tiếng Anh”. {0} là phần thay đổi, dấu ~ thành “s” khi số đứng trước khác 1.
+   Tên trong TEN_MAU chỉ dịch khi đang xem bộ ví dụ hoặc số liệu mẫu, để không đụng tới tên khách thật. */
+const TEN_MAU=new Map([["Công ty Hòa Bình","Hoa Binh Company"],["Cửa hàng Minh Phát","Minh Phat Store"],["Lương nhân viên","Staff salaries"],["Lương và thưởng nhân viên","Staff salaries and bonuses"],["Nhà cung cấp thép","Steel supplier"],["Nhà cung cấp thép, đợt 1","Steel supplier, instalment 1"],["Nhà cung cấp thép, đợt 2","Steel supplier, instalment 2"],["Nhà cung cấp xi măng","Cement supplier"],["Nhà thầu Hưng Thịnh","Hung Thinh Contractor"],["Thuế GTGT","VAT"],["Tiền thuê kho","Warehouse rent"],["Trả nợ vay ngân hàng","Bank loan repayment"],["Điện, nước, xăng xe","Utilities and fuel"],["Đại lý Phú Quý","Phu Quy Dealer"],["Đại lý Tân Thành","Tan Thanh Dealer"]]),TU_DIEN=`
+Trợ lý dòng tiền => Cash Flow Assistant
+Trang giới thiệu => Intro page
+Giới thiệu => Intro
+Mục chính => Main menu
+Tổng quan => Overview
+Trang của tôi => My page
+Hóa đơn => Invoices
+Công nợ => Debts
+Duyệt chi => Approvals
+Thu chi => Cash book
+Dự báo => Forecast
+Cân đối dòng tiền => Balance cash flow
+Phân bổ tiền => Allocate cash
+Việc cần làm => To do
+Tổng kết quý => Quarter review
+Tổng kết => Quarter
+Số liệu => Data
+Thu gọn => Collapse
+Mở rộng => Expand
+Thu gọn thanh bên => Collapse the sidebar
+Mở rộng thanh bên => Expand the sidebar
+Các phần của trang giới thiệu => Intro page sections
+Chức năng => Features
+Cách dùng => How to use
+Nguyên tắc => Principles
+Liên hệ => Contact
+Vị trí => Location
+Đăng nhập => Sign in
+Đăng ký => Sign up
+Đăng xuất => Sign out
+Tài khoản => Account
+Tìm nhanh => Quick search
+Tìm nhanh, Ctrl K => Quick search, Ctrl K
+Hướng dẫn => Guide
+Hướng dẫn sử dụng => User guide
+Lần đầu dùng? => First time here?
+Xem hướng dẫn 1 phút. => Take the 1-minute tour.
+Để sau => Later
+Bắt đầu => Start
+Bạn đang xem công ty ví dụ => You are viewing the example company
+Về số liệu của tôi => Back to my data
+Về trang giới thiệu => Back to the intro page
+Xem công ty ví dụ => View the example company
+Trợ lý dòng tiền mang đến một cách tiếp cận mới trong quản trị tài chính doanh nghiệp. Ứng dụng AI giúp doanh nghiệp hoạch định tài chính, dự báo dòng tiền và tối ưu nguồn lực, biến dữ liệu thành quyết định thông minh. Doanh nghiệp không chỉ hiểu tình hình tài chính hiện tại mà còn chủ động kiến tạo tương lai. => Cash Flow Assistant brings a new approach to business finance. Its AI helps companies plan their finances, forecast cash flow and make the most of their resources, turning data into smart decisions. Businesses not only understand where they stand today, but also take charge of shaping their future.
+Dùng thử ví dụ => Try the example
+Vào Trang của tôi => Go to My page
+Linh vật cáo đeo tai nghe, cầm máy tính bảng => Fox mascot wearing headphones and holding a tablet
+AI đọc, bạn duyệt => AI reads, you approve
+Ai nợ, quá hạn bao lâu => Who owes you, and how overdue
+Trả lúc nào thì đủ tiền => When you can afford to pay
+Ghi tiền thật vào, ra => Record actual cash in and out
+Tuần nào thiếu tiền => Which week runs short
+Quý vừa rồi thu chi ra sao => How last quarter went
+Đưa số liệu vào => Add your data
+Duyệt khoản chi => Approve payments
+Ghi tiền thu, chi => Record cash in and out
+Xem dự báo, báo cáo => See forecasts and reports
+An toàn => Safe
+Tài khoản và số liệu nằm trong trình duyệt của bạn. => Your account and data stay in your browser.
+Minh bạch => Transparent
+Con số chính có kèm cách tính. => Key figures show how they are calculated.
+Có đạo đức => Ethical
+AI đề xuất, bạn quyết định. => AI suggests, you decide.
+Điện thoại: => Phone:
+Nhắn tin cho nhóm => Message the team
+Quy trình => Workflow
+Việc hôm nay => Today
+Tải dữ liệu lên => Upload data
+Tải file mẫu => Download template
+Nhập tay => Enter manually
+Dùng số liệu mẫu => Use sample data
+Ảnh, PDF, Word và vài dòng đầu của bảng có cột lạ sẽ được gửi tới AI để đọc. => Images, PDFs, Word files and the first few rows of tables with unfamiliar columns are sent to an AI service to be read.
+Xuất Excel => Export Excel
+Xuất PDF => Export PDF
+Xem phương án đang thử => View options being tested
+Đề xuất phương án => Suggest options
+Bỏ phương án đang thử => Clear tested options
+Đang tính: => Assuming:
+Khách trả nhanh hay chậm => How quickly customers pay
+Khách trả đúng hạn => Customers pay on time
+Khách trả như thường lệ => Customers pay as usual
+Khách trả trễ thêm 15 ngày => Customers pay 15 days later
+Thấp nhất {0} => Lowest {0}
+Số dư 13 tuần tới => Balance over the next 13 weeks
+Kiểu biểu đồ => Chart type
+Khoảng thời gian => Time range
+Tuần trước => Previous week
+Tuần sau => Next week
+Lùi một tuần => Back one week
+Tới một tuần => Forward one week
+Tải ảnh => Download image
+Tải ảnh biểu đồ => Download chart image
+Phóng to => Enlarge
+Phóng to biểu đồ => Enlarge chart
+Thu nhỏ => Shrink
+Thu nhỏ biểu đồ => Shrink chart
+Chọn một tuần để xem chi tiết => Choose a week for details
+Điểm cần chú ý => Points to watch
+Cơ cấu chi => Spending breakdown
+Cách xem thu chi => Cash view
+Tải CSV => Download CSV
+Bảng 13 tuần, cuộn ngang được => 13-week table, scrolls sideways
+Bước tiếp theo => Next steps
+Phải thu hay phải trả => Receivable or payable
+Phải thu => Receivable
+Phải trả => Payable
+Lọc khoản chi => Filter payments
+Mỗi mốc cho biết số dư thấp nhất từ nay tới 14 ngày sau hạn, triệu đồng. => Each date shows the lowest balance from now until 14 days after the due date, in VND million.
+Lịch sử duyệt => Approval history
+Chờ thu, chờ chi hay sổ quỹ => To collect, to pay or cash log
+Bật thử từng phương án. => Try each option.
+Hệ thống không gửi gì cho đối tác. => Nothing is sent to your partners.
+Thu sớm hơn => Collect earlier
+Trả chậm hơn => Pay later
+Tính cho bao lâu => Period
+Khoản xếp trên được ưu tiên trước. => Items higher up come first.
+Bấm mũi tên để đổi thứ tự. => Use the arrows to reorder.
+Đổi thứ tự ưu tiên => Change priorities
+Bấm để xem thư mẫu. => Click to see a draft letter.
+Hệ thống không tự gửi thư. => Letters are never sent automatically.
+Tóm tắt để gửi Zalo => Summary to share on Zalo
+Chép tóm tắt => Copy summary
+Tên công ty ký cuối thư => Company name for letter signatures
+Chọn quý => Choose quarter
+Nạp file => Load file
+Thêm khoản thu => Add money in
+Thêm khoản chi => Add money out
+Tính từ ngày => Start date
+Thường là thứ Hai tuần này => Usually this Monday
+Tổng tiền đang có => Total cash on hand
+Triệu đồng. Ví dụ 1,2 tỷ ghi 1.200 => VND million. For 1.2 billion, enter 1,200
+Tiền không được dùng => Restricted cash
+Ví dụ tiền ký quỹ => For example, deposits held as security
+Mức dự phòng => Cash reserve
+Số dư tối thiểu cần duy trì => Minimum balance to maintain
+Số dư tối thiểu cần giữ => Minimum balance to keep
+Tải về hoặc làm lại từ đầu => Download or start over
+Tải số liệu này ra Excel => Download this data as Excel
+Xóa hết số liệu của tôi => Delete all my data
+Khôi phục ví dụ ban đầu => Restore the original example
+Số liệu chỉ lưu trong trình duyệt này, hãy tải file Excel để lưu giữ lâu dài. => Data is saved only in this browser. Download the Excel file to keep it long term.
+Lọc khoản => Filter items
+Tìm tên hoặc số hóa đơn => Search name or invoice number
+Tìm khoản => Search items
+Sắp xếp => Sort
+Ngày => Date
+Nội dung => Description
+Chứng từ => Document
+Nhóm => Category
+Còn lại => Remaining
+AI đọc và đánh dấu điểm bất thường. => AI reads each invoice and flags anything unusual.
+Bạn duyệt rồi mới vào dự báo. => Nothing enters the forecast until you approve it.
+Chọn ảnh hoặc PDF => Choose images or PDFs
+Thử 5 hóa đơn mẫu => Try 5 sample invoices
+Tài liệu được gửi tới => Documents are sent to
+dịch vụ AI bên ngoài => an external AI service
+để đọc, kèm vài khoản liên quan nếu hóa đơn có lỗi. Không tải lên hóa đơn mật. => to be read, with a few related items if an invoice has errors. Do not upload confidential invoices.
+Công ty của bạn: => Your company:
+Tên công ty của bạn => Your company name
+Để AI biết hóa đơn là khoản thu hay khoản chi. => So the AI knows whether an invoice is money in or money out.
+Hủy => Cancel
+Đóng => Close
+Bản demo: tài khoản chỉ nằm trong trình duyệt này. => Demo: your account exists only in this browser.
+Đừng dùng mật khẩu thật. => Do not use a real password.
+Tên công ty => Company name
+Mật khẩu => Password
+Số tiền (triệu) => Amount (million)
+Hình thức => Method
+Chuyển khoản => Bank transfer
+Tiền mặt => Cash
+Thư nhắc => Reminder letter
+Công ty ký cuối thư => Company signing the letter
+Nội dung thư => Letter text
+Chép thư => Copy letter
+Xem nhanh cả trang, hoặc chọn việc bạn muốn làm. => Take a quick tour, or pick what you want to do.
+Xem hướng dẫn nhanh => Take the quick tour
+Đóng hướng dẫn => Close guide
+Quay lại => Back
+Tiếp => Next
+Xong => Done
+Tìm trang, tuần, khách, số hóa đơn => Search pages, weeks, customers, invoice numbers
+Kết quả => Results
+Hỏi trợ lý => Ask the assistant
+Trợ lý trả lời tự động => Automatic assistant
+Đóng cửa sổ chat => Close chat
+Nhập câu hỏi => Type a question
+Câu hỏi => Question
+Gửi câu hỏi => Send question
+Nội dung tin nhắn => Message text
+Viết tin cho nhóm => Write to the team
+Đừng ghi mật khẩu hoặc số tài khoản. => Do not include passwords or account numbers.
+Email khác => Other email
+Gửi bằng Gmail => Send with Gmail
+Hoàn tác => Undo
+Lương => Salaries
+Thuế, bảo hiểm => Tax and insurance
+Thuế => Tax
+Bảo hiểm => Insurance
+Trả nợ vay => Loan repayment
+Nhập hàng => Stock purchases
+Vận hành => Operations
+Khác => Other
+Thu => Money in
+Chi => Money out
+Chưa chọn ngày bắt đầu => No start date
+Chưa có tổng tiền đang có => Total cash on hand is missing
+Tiền không được dùng phải là số => Restricted cash must be a number
+Chưa có mức dự phòng => Cash reserve is missing
+Tiền không được dùng đang lớn hơn tổng tiền => Restricted cash is larger than total cash
+thiếu tiền => short of cash
+dưới dự phòng => below reserve
+đủ tiền => enough cash
+Thiếu tiền => Short of cash
+Dưới dự phòng => Below reserve
+Đủ tiền => Enough cash
+Nhắc {0} trả khoản quá hạn => Remind {0} to pay the overdue amount
+Đề nghị {0} trả sớm => Ask {0} to pay early
+Xin hoãn: {0} => Ask to postpone: {0}
+Chia 2 đợt: {0} => Split in two: {0}
+Giữ dự phòng => Keep reserve
+Đề nghị trả sớm => Ask for early payment
+Nhắc thanh toán => Payment reminder
+Đề nghị lịch trả => Ask for a payment plan
+Nên gọi điện trước => Call first
+Chưa đến hạn => Not yet due
+Quá hạn 1–30 ngày => 1–30 days overdue
+Quá hạn trên 30 ngày => Over 30 days overdue
+Trả hôm nay => Pay today
+Trả đúng hạn => Pay on time
+Hoãn 14 ngày => Postpone 14 days
+Khoản này không còn tiền phải ghi. => There is nothing left to record for this item.
+Khoản chi cần được duyệt trước. => This payment must be approved first.
+Điền số tiền lớn hơn 0. => Enter an amount greater than 0.
+Chỉ còn {0} phải trả. => Only {0} left to pay.
+Chỉ còn {0} phải thu. => Only {0} left to collect.
+Ghi ngày như 25/12/2026. => Enter the date as 25/12/2026.
+Phiếu ghi tiền đã vào hoặc ra, nên ngày không thể sau hôm nay. => A receipt records money that has already moved, so the date cannot be in the future.
+Tiền dùng được chỉ còn {0}. => Only {0} is available.
+Nếu số này đã cũ, hãy sửa ở trang Số liệu. => If this is out of date, change it on the Data page.
+Không tìm thấy phiếu. => Receipt not found.
+Số tiền thu này đã được chi. => This money has already been spent.
+Hãy hủy phiếu chi trước. => Cancel the payment receipt first.
+Đang đọc hóa đơn. => Still reading invoices.
+Hãy chờ xong rồi chuyển. => Wait until that finishes, then switch.
+Hãy chờ xong rồi nạp file. => Wait until that finishes, then load the file.
+Điền tên => Enter a name
+Ghi như 25/12/2026 => Use the format 25/12/2026
+Chọn ngày => Choose a date
+Số ngày, từ 0 đến 365 => Number of days, 0 to 365
+Điền số tiền => Enter an amount
+Chỉ ghi số, ví dụ 230 => Numbers only, for example 230
+Đang lớn hơn số tiền => Larger than the amount
+{0} khoản cần điền lại, chưa được tính vào dự báo => {0} item~ need fixing and are not in the forecast
+Điền tiền đang có và mức dự phòng => Enter cash on hand and cash reserve
+Đang có => On hand:
+, giữ dự phòng => , reserve:
+Số liệu ví dụ => Example data
+Số liệu của tôi => My data
+Công ty hư cấu, đơn vị triệu đồng. => Fictional company, in VND million.
+Đơn vị triệu đồng. => In VND million.
+Bấm vào một dòng để sửa. => Click a row to edit it.
+Còn thiếu thông tin để tính => More information needed
+Chưa có khoản thu chi nào => No money in or out yet
+Các khoản đã nhập đều cần sửa lại => Every item entered needs fixing
+Hãy bổ sung ở trang Số liệu. => Add it on the Data page.
+Vào trang Số liệu, mở “Tải về hoặc làm lại từ đầu” rồi bấm “Khôi phục ví dụ ban đầu”. => Go to Data, open “Download or start over”, then click “Restore the original example”.
+Tính lúc {0} => Calculated at {0}
+Nhập số liệu để xem tuần nào thiếu tiền => Enter data to see which week runs short
+Thêm ít nhất một khoản thu hoặc chi ở trang Số liệu. => Add at least one item on the Data page.
+Còn {0} khoản chưa điền đủ nên chưa được tính. => {0} item~ are incomplete and not counted.
+Đủ tiền cả 13 tuần, nếu mọi bên đồng ý => Enough cash for all 13 weeks, if everyone agrees
+13 tuần tới đủ tiền => Enough cash for the next 13 weeks
+Tuần {0} thiếu {1} để chi trả => Week {0} is {1} short of what must be paid
+Tuần {0} thấp hơn mức dự phòng {1} => Week {0} is {1} below the reserve
+Tuần {0} thiếu tiền => Week {0} short of cash
+Tuần {0} dưới dự phòng => Week {0} below reserve
+Tuần {0} đủ tiền => Week {0} has enough cash
+Tuần {0} dưới dự phòng {1} => Week {0} is {1} below the reserve
+Tuần {0} => Week {0}
+Tuần {0}, ngày {1} => Week {0}, {1}
+Tuần {0}, từ {1} => Week {0}, from {1}
+Tuần {0}, {1} đến {2} => Week {0}, {1} to {2}
+Tuần {0}, từ {1}, {2}, thấp nhất {3} => Week {0}, from {1}, {2}, lowest {3}
+Tuần => Week
+T => W
+Từ {0} đến {1}. => {0} to {1}.
+Từ {0} đến {1} => {0} to {1}
+Số dư thấp nhất {0}, ngày {1}. => Lowest balance {0}, on {1}.
+Đầu tuần => Opening
+Cuối tuần => Closing
+Thu vào => Money in
+Chi ra => Money out
+Tuần này không có khoản thu hoặc chi nào. => No money in or out this week.
+triệu => million
+triệu đồng => VND million
+Tiền dùng được => Available cash
+Tổng tiền đang có trừ phần không được dùng. => Total cash on hand minus restricted cash.
+Đã tính phiếu thu, chi => Includes recorded receipts
+Ngày {0} => On {0}
+Thấp nhất 13 tuần => 13-week low
+Số dư nhỏ nhất tại một thời điểm trong 13 tuần, khoản chi được tính trước khoản thu cùng ngày. => The smallest balance at any point in 13 weeks. On the same day, money out is counted before money in.
+Trước phương án: {0} => Before options: {0}
+Thiếu so với dự phòng => Below reserve by
+Dư trên dự phòng => Above reserve by
+Số dư thấp nhất trừ mức dự phòng bạn đặt. => Lowest balance minus the reserve you set.
+Mức dự phòng {0} => Reserve {0}
+Dòng tiền ròng => Net cash flow
+Tổng dự kiến thu trừ tổng dự kiến chi trong 13 tuần. => Expected money in minus expected money out over 13 weeks.
+Thu {0}, chi {1} => In {0}, out {1}
+Biểu đồ số dư từ tuần {0} đến tuần {1}. => Balance chart from week {0} to week {1}.
+Thấp nhất {0} ở tuần {1}. => Lowest {0} in week {1}.
+Số đầy đủ có trong bảng bên dưới. => Full figures are in the table below.
+Số dư thấp nhất mỗi tuần, triệu đồng => Lowest balance each week, VND million
+Số dư thấp nhất mỗi ngày, triệu đồng => Lowest balance each day, VND million
+Phần còn thiếu => Shortfall
+Tăng thêm nhờ phương án đang thử => Gain from tested options
+Khi không áp dụng phương án => Without the options
+Bấm vào một tuần để xem chi tiết => Click a week for details
+Theo tuần => By week
+Theo ngày => By day
+{0} tuần => {0} weeks
+Thấp nhất => Lowest
+Thấp nhất trong ngày => Lowest that day
+Không có phương án => Without options
+và {0} khoản khác => and {0} more
+Thu và chi => In and out
+Thu chi từng tuần => Cash in and out by week
+Đơn vị: triệu đồng. => In VND million.
+Đơn vị: triệu đồng => In VND million
+Cột trái là tiền chi ra, cột phải là tiền thu vào. => Left bars show money out, right bars show money in.
+Có và phải trả => Have and owe
+Tiền có, sẽ thu và phải trả => Cash held, to collect and to pay
+Bảng số => Table
+Bảng 13 tuần => 13-week table
+Tính đến {0}, gồm mọi khoản đã nhập. => As of {0}, including every item entered.
+Chênh lệch => Difference
+Cả 13 tuần => All 13 weeks
+Đang có và sẽ thu => Held and to collect
+Khách sẽ trả => Customers will pay
+Khách trả quá hạn => Overdue from customers
+Tổng => Total
+Có trừ phải trả: => Held minus owed:
+{0} triệu => {0} million
+Đây chưa phải bảng cân đối kế toán. => This is not a balance sheet.
+Hàng tồn kho, tài sản cố định, dư nợ vay và vốn góp chưa có trong số liệu. => Inventory, fixed assets, loan balances and equity are not included.
+{0} trong 13 tuần dưới mức dự phòng => {0} of 13 weeks are below the reserve
+Bắt đầu từ tuần {0}, ngày {1} => Starting in week {0}, on {1}
+Xem phương án => View options
+{0} khoản khách trả quá hạn từ trước {1}, tổng {2} => {0} customer payment~ overdue since before {1}, total {2}
+Dự báo chưa tính số tiền này cho tới khi có ngày thu mới => Not in the forecast until there is a new payment date
+Xem công nợ => View debts
+{0} hóa đơn đang chờ duyệt => {0} invoice~ awaiting approval
+Chưa được tính vào dự báo => Not yet in the forecast
+Duyệt => Approve
+Tuần 1 phải chi {0}, dự kiến thu {1} => Week 1: {0} to pay, {1} expected in
+{0} chiếm {1} tiền dự kiến thu => {0} makes up {1} of expected income
+{0} trên tổng {1} => {0} of {1} in total
+Chưa có khoản chi nào trong 13 tuần. => No payments in the 13 weeks.
+Tổng {0} trong 13 tuần => {0} in total over 13 weeks
+Thay đổi => Change
+Tình trạng => Status
+Dòng tiền đang cân đối => Cash flow is balanced
+Cả 13 tuần đều trên mức dự phòng. => All 13 weeks stay above the reserve.
+Chưa có phương án phù hợp => No suitable option yet
+Đánh dấu “Hoãn được” cho khoản chi có thể trả chậm ở trang Số liệu, hoặc cân nhắc vay hay góp thêm vốn. => On the Data page, mark payments you could postpone, or consider a loan or extra capital.
+Còn thiếu {0} => Still short by {0}
+Đủ tiền cả 13 tuần => Enough cash for all 13 weeks
+Đang thử {0} phương án. => Testing {0} option~.
+Nếu không áp dụng, thiếu {0}. => Without them, the shortfall is {0}.
+Chọn từng phương án bên dưới, hoặc xem đề xuất. => Choose options below, or see our suggestion.
+Bỏ chọn => Clear
+Đề xuất => Suggest
+Xem thêm {0} phương án => Show {0} more option~
+{0} trả khoản quá hạn => {0} to pay the overdue amount
+Giảm thiếu {0} => Cuts the shortfall by {0}
+Đã trễ {0} ngày, nên liên hệ sớm. => {0} day~ late, contact them soon.
+Khách có thể xin giảm giá để trả sớm. => They may ask for a discount to pay early.
+Giả định thu được ngày {0}. => Assumes payment on {0}.
+Không có khoản thu nào cần đề nghị trả sớm. => No customer needs to be asked to pay early.
+Giảm thiếu {0} nếu chia 2 đợt, {1} nếu hoãn toàn bộ => Cuts the shortfall by {0} if split in two, {1} if fully postponed
+Chia 2 đợt => Split in two
+Hoãn toàn bộ => Postpone all
+Phần trả sau dời tới {0}. => The later part moves to {0}.
+Cần được bên nhận tiền đồng ý. => The payee must agree.
+Chưa có khoản chi nào được đánh dấu “Hoãn được” trước lúc thiếu tiền. => No payment before the shortfall is marked as postponable.
+tuần này => this week
+{0} tuần tới => the next {0} weeks
+cả quý => the whole quarter
+Tuần này => This week
+Cả quý => Whole quarter
+Tiền {0} chưa đủ cho {1} => Cash for {0} does not cover: {1}
+Có thể dư {0}, nhưng chưa chắc chắn => Possibly {0} spare, but not certain
+Có thể dùng thêm {0} => You can spend {0} more
+Đủ cho {0}, nhưng chưa nên chi thêm => Enough for {0}, but do not spend more yet
+Tổng tiền có thể dùng là {0}, đã gồm tiền khách dự kiến trả. => Total usable cash is {0}, including expected customer payments.
+Chỉ đúng khi các bên đồng ý với phương án đang thử. => Only true if everyone agrees to the options being tested.
+Nên chờ xác nhận trước khi chi. => Wait for confirmation before spending.
+Sau khi trả đủ mọi khoản đến hạn và mức dự phòng của cả 13 tuần, nếu khách trả như dự kiến. => After covering everything due and the reserve for all 13 weeks, if customers pay as expected.
+Cuối kỳ còn dư {0}, nhưng số này cần cho các tuần sau. => {0} is left at the end of the period, but later weeks need it.
+Tiền vừa đủ, không còn dư. => Just enough, nothing to spare.
+Lưu ý ngày {0} vẫn thiếu {1} vì tiền khách về sau ngày phải chi. => Note: on {0} you are still {1} short, because customer money arrives after payments are due.
+Đưa {0} lên trước => Move {0} up
+Đưa {0} xuống sau => Move {0} down
+Không có => None
+thiếu {0} => short {0}
+đủ => covered
+DÒNG TIỀN 13 TUẦN, từ {0} => 13-WEEK CASH FLOW, from {0}
+Tiền dùng được hôm đó: {0} => Available cash that day: {0}
+Thấp nhất: {0}, ngày {1} (tuần {2}) => Lowest: {0}, on {1} (week {2})
+Thiếu so với mức dự phòng {0}: {1} => Shortfall against the {0} reserve: {1}
+Luôn trên mức dự phòng {0} => Always above the {0} reserve
+Với giả định, chưa bên nào xác nhận: => Assuming the following, not yet confirmed by anyone:
+- {0} ({1}), ngày mới {2} => - {0} ({1}), new date {2}
+Khách đang quá hạn: {0} => Overdue from customers: {0}
+Tính theo: {0}. => Basis: {0}.
+Nhắc khách quá hạn => Remind overdue customers
+{0} khách, tổng {1} => {0} customer~, total {1}
+Mở Công nợ => Open Debts
+{0}, hóa đơn {1} => {0}, invoice {1}
+chưa rõ số => number unknown
+Chờ bên kia trả lời => Waiting for a reply
+Thư gửi {0} => Letter to {0}
+Mở trang Hóa đơn => Open Invoices
+Đề nghị bên nhận tiền dời {0} tới ngày {1} => Ask the payee to move {0} to {1}
+Đề nghị bên nhận tiền dời một nửa của {0} tới ngày {1} => Ask the payee to move half of {0} to {1}
+Hiện không có việc nào cần làm ngay. => Nothing to do right now.
+Đã chép. => Copied.
+Bạn có thể dán vào Zalo hoặc email => You can paste it into Zalo or an email
+Trình duyệt chặn chép tự động. => Your browser blocked automatic copying.
+Nội dung đã được chọn sẵn, hãy bấm Ctrl+C => The text is selected, press Ctrl+C
+Quá hạn {0} ngày => {0} day~ overdue
+Đến hạn hôm nay => Due today
+Hạn {0} => Due {0}
+Xem tất cả {0} khoản => Show all {0} items
+Chưa có số liệu. => No data yet.
+Tải lên hoặc nhập tay => Upload or enter manually
+Không còn khoản phải thu => Nothing left to collect
+Không còn khoản phải trả => Nothing left to pay
+Khách còn nợ {0} => Customers owe {0}
+Còn phải trả {0} => You owe {0}
+{0} khách quá hạn, tổng {1}. => {0} customer~ overdue, total {1}.
+{0} bên quá hạn, tổng {1}. => {0} payee~ overdue, total {1}.
+Chưa có khoản nào quá hạn. => Nothing is overdue.
+{0} khoản => {0} item~
+Không có số hóa đơn => No invoice number
+Không có số chứng từ => No document number
+Soạn thư => Write letter
+Ghi thu => Record receipt
+Ghi chi => Record payment
+Chờ duyệt => Awaiting approval
+Chưa có khoản nào. => No items yet.
+Điền => Enter
+tiền đang có => cash on hand
+để xem ảnh hưởng tới số dư. => to see the effect on your balance.
+Trả hôm nay vẫn trên mức dự phòng => Paying today keeps you above the reserve
+{0} thì vẫn trên mức dự phòng => {0}: stays above the reserve
+{0} đỡ thiếu {1} so với trả hôm nay => {0}: shortfall {1} smaller than paying today
+Đổi ngày trả không đỡ, vẫn dưới dự phòng {0} => Changing the date does not help, still {0} below reserve
+ngày {0} => on {0}
+{0} khoản chi chờ bạn duyệt => {0} payment~ awaiting your approval
+Không có khoản chi nào chờ duyệt => No payments awaiting approval
+Tổng {0}, đến hạn trong 30 ngày tới. => {0} in total, due in the next 30 days.
+{0} khoản khác đến hạn sau 30 ngày. => {0} more item~ due after 30 days.
+Chờ duyệt ({0}) => Pending ({0})
+Đã duyệt ({0}) => Approved ({0})
+Từ chối ({0}) => Rejected ({0})
+Dời ngày => Reschedule
+Từ chối => Reject
+Chỉ xem 30 ngày tới => Next 30 days only
+Xem thêm {0} khoản đến hạn sau => Show {0} more item~ due later
+Đã duyệt xong. => All done.
+Khoản chi mới sẽ hiện ở đây trước hạn 30 ngày. => New payments appear here 30 days before they are due.
+Bỏ duyệt => Undo approval
+Xem xét lại => Reconsider
+Chưa có khoản nào được duyệt. => Nothing approved yet.
+Chưa từ chối khoản nào. => Nothing rejected yet.
+Tiền dùng được {0} => Available cash {0}
+Tháng này đã ghi thu {0}, chi {1}. => Recorded this month: {0} in, {1} out.
+Chờ thu ({0}) => To collect ({0})
+Chờ chi ({0}) => To pay ({0})
+Sổ quỹ ({0}) => Cash log ({0})
+Hủy phiếu => Cancel receipt
+Chưa có phiếu nào. => No receipts yet.
+Mở “Chờ thu” hoặc “Chờ chi” để ghi phiếu đầu tiên. => Open “To collect” or “To pay” to record the first one.
+Không còn khoản nào chờ thu. => Nothing left to collect.
+Chưa có khoản chi nào được duyệt. => No payments approved yet.
+Duyệt {0} khoản đang chờ => Approve {0} pending item~
+Không còn khoản nào chờ chi. => Nothing left to pay.
+{0} chờ duyệt => {0} to approve
+{0} khách quá hạn => {0} overdue customer~
+{0} chờ chi => {0} to pay
+Không có việc => Nothing to do
+Chưa có số liệu => No data yet
+Đã duyệt => Approved
+Đã từ chối => Rejected
+Đã bỏ duyệt => Approval undone
+Đã mở lại => Reopened
+Đã duyệt: {0} => Approved: {0}
+Đã từ chối: {0} => Rejected: {0}
+Đã bỏ duyệt: {0} => Approval undone: {0}
+Đã mở lại: {0} => Reopened: {0}
+Dời từ {0} sang {1} => Moved from {0} to {1}
+Dời từ {0} sang {1}: {2} => Moved from {0} to {1}: {2}
+Dời ngày trả => Reschedule payment
+Ghi phiếu thu => Record money received
+Ghi phiếu chi => Record money paid
+{0}, còn {1} => {0}, {1} remaining
+Ngày trả mới => New payment date
+Ngày nhận tiền => Date received
+Ngày trả tiền => Date paid
+Ngày mới phải sau hôm nay. => The new date must be after today.
+Đã dời {0} sang {1}. => Moved {0} to {1}.
+Hãy báo cho bên nhận tiền => Remember to tell the payee
+Đã ghi {0}, {1} => Recorded {0}, {1}
+Đã ghi {0}, {1}. => Recorded {0}, {1}.
+Tiền đang có không đổi vì phiếu trước ngày bắt đầu => Cash on hand is unchanged because the receipt is dated before the start date
+Đã hủy {0} => Cancelled {0}
+Tất cả => All
+{0}, đang xếp tăng dần => {0}, sorted ascending
+{0}, đang xếp giảm dần => {0}, sorted descending
+{0}, bấm để xếp => {0}, click to sort
+Chưa có ngày => No date
+Chưa có tên => No name
+Cần bổ sung => Incomplete
+Từ chối chi => Payment rejected
+Khách trả => Customer
+Khách hàng => Customer
+Bên nhận tiền hoặc nội dung chi => Payee or purpose
+Loại => Type
+Đã thu (triệu) => Received (million)
+Đã trả (triệu) => Paid (million)
+Số hóa đơn => Invoice number
+Không bắt buộc => Optional
+Số ngày thường trả trễ => Days usually late
+Nhóm chi => Spending category
+Có thể xin hoãn => Can be postponed
+Xóa khoản này => Delete this item
+Không có khoản nào khớp. => No matching items.
+Bấm “Thêm khoản thu” hoặc “Thêm khoản chi”. => Click “Add money in” or “Add money out”.
+Đã xóa số liệu của bạn => Your data has been deleted
+Cần có mạng để đọc và tạo file Excel. => An internet connection is needed for Excel files.
+Hãy kiểm tra kết nối rồi thử lại. => Check your connection and try again.
+File lớn hơn 5 MB. => The file is larger than 5 MB.
+Hãy bỏ bớt trang không cần thiết. => Remove sheets you do not need.
+Không mở được file. => The file could not be opened.
+Hãy lưu lại dạng Excel (.xlsx), không đặt mật khẩu. => Save it as Excel (.xlsx) without a password.
+File cần có trang “Dự báo” và “Lịch thu chi”. => The file needs the “Forecast” and “Cash schedule” sheets.
+Bấm “Tải file mẫu” để lấy file đúng mẫu. => Click “Download template” to get the right format.
+Lịch thu chi => Cash schedule
+Khoản này đã có phiếu {0}. => This item already has receipts for {0}.
+Hãy hủy phiếu ở trang Thu chi trước => Cancel them on the Cash book page first
+Khoản chi đã đổi nên cần duyệt lại => This payment changed, so it needs approval again
+Đã xóa {0} => Deleted {0}
+một dòng => a row
+Đã tải so-lieu-mau.xlsx. => Downloaded so-lieu-mau.xlsx.
+Đã tải file mẫu. => Template downloaded.
+Bấm “Nạp file” rồi chọn file đó => Click “Load file” and choose it
+Chưa tải được file mẫu. => The template could not be downloaded.
+Hãy thử lại. => Please try again.
+Đã mở số liệu ví dụ => Example data restored
+Tài liệu là hóa đơn nên được chuyển sang phần đọc hóa đơn => The document is an invoice, so it was moved to the Invoices page
+Đang đọc file… => Reading file…
+File chưa có khoản thu chi nào. => The file has no items.
+Hãy điền trang “Lịch thu chi” từ dòng 6. => Fill in the “Cash schedule” sheet from row 6.
+Lịch thu chi, dòng {0} => Cash schedule, row {0}
+{0}, dòng {1} => {0}, row {1}
+Bản xem này chỉ nhận file Excel đúng mẫu. => This preview only accepts Excel files in the template format.
+Đang gửi file => Sending file
+Không mở được file, hoặc file lớn hơn 8 MB. => The file could not be opened or is larger than 8 MB.
+Mất kết nối khi đang đọc. => Connection lost while reading.
+Chưa đọc được {0} => Could not read {0}
+Đang đọc {0} => Reading {0}
+Đang đọc {0}, còn {1} tài liệu => Reading {0}, {1} document~ left
+Số liệu đang có được giữ nguyên cho tới khi bạn bấm nạp. => Your current data stays unchanged until you click load.
+Sang file tiếp theo => Next file
+Không dùng => Not used
+Ngày đến hạn, dự kiến => Due or expected date
+Ngày lập chứng từ => Document date
+Đối tác, nội dung => Partner, description
+Số chứng từ => Document number
+Loại thu hay chi => In or out
+Số tiền => Amount
+Tiền thu vào => Money in
+Tiền chi ra => Money out
+Đã thanh toán => Paid
+Còn phải thu, trả => Outstanding
+Số dư => Balance
+Kiểm tra trước khi nạp: {0} => Check before loading: {0}
+Bỏ chọn hoặc sửa những dòng chưa đúng rồi bấm nạp. => Untick or fix any wrong rows, then click load.
+Số tiền tính bằng triệu đồng. => Amounts are in VND million.
+Trang đang hiểu các cột như thế nào => How the columns are being read
+Lấy từ “{0}” => Use “{0}”
+Cột {0} => Column {0}
+Ví dụ: {0} => Example: {0}
+Cột trống => Empty column
+Cả bảng là => The whole table is
+Khi không có cột loại => When there is no type column
+Chưa rõ => Unknown
+Khoản thu => Money in
+Khoản chi => Money out
+Số tiền ghi theo => Amounts are in
+Đơn vị trong file => Unit used in the file
+đồng => VND
+nghìn đồng => VND thousand
+Khi thiếu hạn trả => If the due date is missing
+Tính từ ngày lập chứng từ => Counted from the document date
+Để tôi tự điền => I will fill it in
+Sau {0} ngày => After {0} days
+Trả ngay => Immediately
+Bản gốc để so => Original for comparison
+Bản gốc => Original
+“Của tôi” đang có {0} khoản => “My data” has {0} item~
+Cách nạp => How to load
+Thêm vào => Add
+Thay hết => Replace all
+{0} khoản cũ sẽ được thay bằng các khoản chọn bên dưới. => {0} existing item~ will be replaced by those selected below.
+Số tiền đang có cũng lấy theo file. => Cash on hand is also taken from the file.
+Các khoản cũ được giữ nguyên. => Existing items are kept.
+Số dư đọc được => Balance found
+Số tiền theo file => Amounts in the file
+Còn thiếu để dự báo => Needed for the forecast
+Triệu đồng => VND million
+Triệu đồng, ngày {0} => VND million, on {0}
+Chọn tất cả => Select all
+Còn {0} khoản không hiện ở đây, đều đã đủ thông tin hoặc sẽ được bỏ qua nếu thiếu. => {0} more item~ not shown here. They are complete, or will be skipped if not.
+Chưa thấy khoản nào. => No items found.
+Hãy chọn đúng cột ngày, đối tác và số tiền ở trên. => Choose the right date, partner and amount columns above.
+số tiền => amount
+tên => name
+loại thu hay chi => in or out
+Có thể đã có trong số liệu của bạn => May already be in your data
+Thiếu {0} => Missing {0}
+Đã trả trước {0} => {0} already paid
+Lấy khoản này => Include this item
+Chọn => Choose
+Đối tác => Partner
+Số tiền, triệu đồng => Amount, VND million
+Chọn {0} trên {1} khoản => {0} of {1} items selected
+Chọn {0} trên {1} khoản, {2} khoản còn thiếu thông tin => {0} of {1} items selected, {2} incomplete
+Thay bằng {0} khoản => Replace with {0} item~
+Nạp {0} khoản => Load {0} item~
+Dùng số dư này => Use this balance
+Nạp => Load
+Đang đọc lại theo cách chọn mới… => Reading again with your choices…
+Hãy điền số tiền đang có. => Enter your cash on hand.
+Đã thay bằng {0} khoản mới => Replaced with {0} new item~
+Đã nạp {0} khoản vào “Của tôi” => Loaded {0} item~ into “My data”
+Đã cập nhật số tiền đang có => Cash on hand updated
+Đang tạo file… => Creating file…
+Đã tạo file Excel => Excel file created
+Chưa tải được file. => The file could not be downloaded.
+Chưa tạo được file. => The file could not be created.
+Bỏ {0} dòng: {1}, dòng {2} => Skipped {0} row~: {1}, row {2}
+chưa điền => not set
+Đọc hóa đơn bằng AI đang tắt => AI invoice reading is off
+Bản này chưa gắn khóa AI. => This copy has no AI key.
+Phần dùng AI cần đường link có mã truy cập. => AI features need a link with an access code.
+Bạn vẫn nhập tay được. => You can still enter items manually.
+Nhập ở trang Số liệu => Enter on the Data page
+Dừng => Stop
+Không thấy hóa đơn nào. => No invoices found.
+Tài liệu gốc không còn vì trang đã được tải lại. => The original is gone because the page was reloaded.
+Hãy so với bản bạn đang giữ. => Compare with your own copy.
+Đang mở tài liệu gốc… => Opening the original…
+Chưa hiện được tài liệu gốc. => The original could not be shown.
+Hãy mở file trên máy bạn để so. => Open the file on your device to compare.
+Chỉ hiện 3 trong {0} trang. => Showing 3 of {0} pages.
+loại (AI đọc: {0}) => type (AI read: {0})
+đối tác (AI đọc: {0}) => partner (AI read: {0})
+số tiền (AI đọc: {0}) => amount (AI read: {0})
+ngày trả (AI đọc: {0}) => payment date (AI read: {0})
+số hóa đơn (AI đọc: {0}) => invoice number (AI read: {0})
+trống => empty
+Đã đọc {0} hóa đơn: {1} hợp lệ, {2} cần xem. => Read {0} invoice~: {1} valid, {2} to review.
+Đã đọc {0} hóa đơn: {1} hợp lệ, {2} cần xem, trong đó {3} đang chờ trả lời. => Read {0} invoice~: {1} valid, {2} to review, {3} of them awaiting a reply.
+Trung bình {0} giây mỗi tờ. => Average {0} second~ each.
+Nhật ký duyệt ({0}) => Review log ({0})
+Đã sửa {0} => Edited {0}
+Bạn đã sửa {0} => You edited {0}
+Khác với AI ({0}) => Differs from the AI ({0})
+Đề xuất thêm => Suggests adding
+Đề xuất bỏ qua => Suggests skipping
+Đề xuất chờ trả lời => Suggests waiting for a reply
+AI đề xuất thêm => AI suggests adding
+AI đề xuất bỏ qua => AI suggests skipping
+AI đề xuất chờ trả lời => AI suggests waiting for a reply
+Đã thêm => Added
+Bỏ qua => Skip
+Chờ trả lời => Awaiting reply
+Đang chờ trả lời => Awaiting reply
+Thư nháp gửi => Draft letter to
+Thư nháp gửi {0} => Draft letter to {0}
+Điền {0} để thêm => Enter {0} to add
+ngày trả => payment date
+Đồng ý, thêm vào dự báo => Agree, add to forecast
+Đã xem, vẫn thêm => Reviewed, add anyway
+Thêm vào dự báo => Add to forecast
+Đồng ý, bỏ qua => Agree, skip
+Đồng ý, chờ trả lời => Agree, wait for a reply
+Dùng ngày gợi ý {0} => Use suggested date {0}
+Thêm {0} hóa đơn không có lỗi => Add {0} invoice~ without errors
+Tải kết quả ra Excel => Download results as Excel
+Chưa rõ đối tác => Unknown partner
+{0}, chưa rõ số tiền => {0}, amount unknown
+Cần xem {0} điểm => {0} point~ to review
+Đạt mọi kiểm tra => Passed every check
+{0} quy tắc: => {0} rules:
+{0} đạt => {0} passed
+{0} cần xem => {0} to review
+{0} chưa đủ dữ liệu để kiểm => {0} without enough data to check
+{0} (chưa đủ dữ liệu để kiểm) => {0} (not enough data to check)
+{0} (cần xem) => {0} (to review)
+Sửa số liệu AI đọc => Edit what the AI read
+Số tiền (đồng) => Amount (VND)
+Ngày phải trả => Payment due date
+Trên hóa đơn ghi: “{0}” => The invoice says: “{0}”
+File {0} => File {0}
+AI đã làm {0} bước => The AI took {0} step~
+Đã thêm {0} hóa đơn. => Added {0} invoice~.
+Chưa tải được hóa đơn mẫu => Sample invoices could not be loaded
+Đã để hóa đơn {0} chờ trả lời. => Invoice {0} is now awaiting a reply.
+Thư nháp nằm ở trang Việc cần làm => The draft letter is on the To do page
+Đã bỏ qua hóa đơn {0} => Skipped invoice {0}
+Tiền và thuế cộng đúng => Amounts and tax add up
+Đủ thông tin cần có => Required details present
+Mã số thuế đủ số => Tax code has enough digits
+Ngày và hạn trả hợp lệ => Dates and due date are valid
+Không trùng hóa đơn đã có => Not a duplicate invoice
+Chưa ghi là đã trả tiền => Not marked as already paid
+Số tiền không cao bất thường => Amount is not unusually high
+Hai agent đọc giống nhau => Both agents read the same
+Chưa thấy tên đối tác => Partner name not found
+Chưa thấy tổng tiền phải thanh toán => Total amount due not found
+Hóa đơn dùng {0}, cần đổi sang đồng => The invoice uses {0} and must be converted to VND
+Chưa thấy số hóa đơn => Invoice number not found
+{0}: số lượng nhân đơn giá là {1}, hóa đơn ghi {2} => {0}: quantity times unit price is {1}, the invoice says {2}
+Các dòng hàng cộng lại là {0}, hóa đơn ghi {1} => The lines add up to {0}, the invoice says {1}
+Tiền hàng cộng thuế là {0}, hóa đơn ghi tổng {1}, lệch {2} => Goods plus tax is {0}, the invoice total is {1}, a difference of {2}
+Thuế {0}% phải là {1}, hóa đơn ghi {2} => Tax at {0}% should be {1}, the invoice says {2}
+Thuế suất {0}% không phải mức thường gặp (0, 5, 8, 10%) => A {0}% tax rate is not one of the usual rates (0, 5, 8, 10%)
+Mã số thuế bên bán không đủ số => The seller's tax code has too few digits
+Chưa thấy ngày lập hóa đơn => Invoice date not found
+Ngày lập hóa đơn ở tương lai => The invoice date is in the future
+Hóa đơn ghi hạn “{0}”, cần chọn ngày trả cụ thể => The invoice terms are “{0}”, choose a specific payment date
+Hóa đơn không ghi hạn thanh toán, cần chọn ngày trả => The invoice has no due date, choose a payment date
+Hạn thanh toán trước ngày lập hóa đơn => The due date is before the invoice date
+Hóa đơn ghi đã thanh toán, thêm vào sẽ tính hai lần => The invoice is marked as paid, adding it would count it twice
+Số hóa đơn {0} của {1} đã có trong số liệu => Invoice {0} from {1} is already in your data
+Số hóa đơn {0} của {1} đã có trong số liệu nhưng khác tiền: số liệu ghi {2}, hóa đơn ghi {3} => Invoice {0} from {1} is already in your data with a different amount: your data says {2}, the invoice says {3}
+Số hóa đơn {0} xuất hiện hai lần trong các tài liệu vừa đọc => Invoice {0} appears twice in the documents just read
+Số hóa đơn {0} xuất hiện hai lần trong các tài liệu vừa đọc nhưng khác tiền: tờ kia ghi {1} => Invoice {0} appears twice in the documents just read with a different amount: the other says {1}
+Cao hơn 3 lần mức thường thấy của đối tác này ({0}) => More than 3 times this partner's usual amount ({0})
+Khó đọc: {0} => Hard to read: {0}
+Agent soát không thấy hóa đơn này trong tài liệu => The checking agent did not find this invoice in the document
+Hai agent đọc khác nhau ở {0}: agent xử lý đọc {1}, agent soát đọc {2} => The two agents read {0} differently: the first read {1}, the checker read {2}
+Đã đọc hóa đơn {0}: đạt mọi quy tắc kiểm được => Read invoice {0}: passed every rule that could be checked
+Đã đọc hóa đơn {0}: {1} điểm có vấn đề => Read invoice {0}: {1} issue~ found
+Đọc lại hóa đơn {0}: đạt mọi quy tắc kiểm được => Read invoice {0} again: passed every rule that could be checked
+Đọc lại hóa đơn {0}: {1} điểm có vấn đề => Read invoice {0} again: {1} issue~ found
+Đề xuất: {0} => Suggestion: {0}
+Phóng to để xem lại: {0} => Zoomed in to look again: {0}
+Agent soát: {0} => Checking agent: {0}
+đọc lại tài liệu một cách độc lập => reading the document again independently
+Không phóng to được chỗ cần xem => Could not zoom in on the area
+Tra sổ {0}: thấy {1} khoản => Searched the books for {0}: {1} item~ found
+Tra sổ {0}: không có khoản nào => Searched the books for {0}: nothing found
+Tính thử dự báo nếu trả ngày {0} => Tested the forecast if paid on {0}
+Soạn thư nháp gửi {0} => Drafted a letter to {0}
+So hai bản: khớp nhau => Compared both readings: they match
+So hai bản: {0} chỗ khác nhau => Compared both readings: {0} difference~
+Hết lượt trong phút này, tự chạy tiếp sau {0} giây => Limit reached for this minute, continuing in {0} second~
+Đã mở file => File opened
+Đã nhớ cách đọc kiểu file này từ lần trước => Remembered how to read this kind of file
+Tự nhận ra các cột, không cần AI => Recognised the columns without AI
+Nhờ AI nhận ra các cột => Asking AI to recognise the columns
+Nhờ AI chép lại nội dung => Asking AI to copy out the content
+AI đã nhận ra các cột => AI recognised the columns
+Đây là hóa đơn, chuyển sang phần đọc hóa đơn => This is an invoice, moving to the Invoices page
+Đã chép {0} khoản => Copied {0} item~
+Khóa AI đang hết lượt dùng. => The AI key has run out of uses.
+Hãy thử lại sau. => Please try again later.
+AI chưa đọc được tài liệu này. => The AI could not read this document.
+Vui lòng nhập tay. => Please enter it manually.
+AI chưa đọc được file này. => The AI could not read this file.
+AI chưa nhận ra đủ các cột. => The AI could not recognise every column.
+Hãy tự chọn cột bên dưới. => Choose the columns yourself below.
+AI đoán ý nghĩa các cột. => The AI guessed what the columns mean.
+Hãy kiểm tra lại bên dưới. => Please check below.
+Số tiền này không có trong chữ của tài liệu => This amount is not in the document text
+Chữ khó đọc, hãy so với bản gốc => Hard to read, compare with the original
+AI chép danh sách này từ tài liệu. => The AI copied this list from the document.
+Hãy so từng dòng với bản gốc. => Compare each row with the original.
+Mỗi lần mở trang chỉ đọc được {0} tài liệu. => Only {0} documents can be read per visit.
+Hôm nay đã hết lượt dùng AI. => Today's AI limit has been reached.
+Vui lòng thử lại vào ngày mai. => Please try again tomorrow.
+File bị hỏng khi gửi. => The file was damaged while sending.
+Phiên làm việc đã hết. => The session has expired.
+Hãy nạp lại file. => Load the file again.
+Chỉ nhận ảnh JPG, PNG hoặc file PDF. => Only JPG, PNG or PDF files are accepted.
+File bị hỏng hoặc sai định dạng. => The file is damaged or in the wrong format.
+File quá lớn. => The file is too large.
+Mỗi file tối đa 8 MB. => The limit is 8 MB per file.
+Dịch vụ AI đang gặp sự cố. => The AI service is having problems.
+Không kết nối được tới dịch vụ AI. => Could not reach the AI service.
+Đang có quá nhiều yêu cầu. => Too many requests right now.
+Hãy thử lại sau một phút. => Try again in a minute.
+Khóa API không đúng hoặc không có quyền dùng model này. => The API key is wrong or cannot use this model.
+Khóa Gemini đã hết lượt dùng hôm nay. => The Gemini key has reached today's limit.
+Tài khoản API đã hết tiền. => The API account is out of credit.
+AI không nhận tài liệu này. => The AI rejected this document.
+File có thể bị khóa mật khẩu hoặc quá nhiều trang. => It may be password protected or have too many pages.
+Không nhận ra loại file này. => This file type is not recognised.
+Hãy dùng Excel, CSV, Word, PDF hoặc ảnh. => Use Excel, CSV, Word, PDF or an image.
+File này trống. => This file is empty.
+File này không có dữ liệu. => This file has no data.
+Không thấy khoản thu chi nào trong tài liệu này. => No items were found in this document.
+Trang => Page
+Thao tác => Action
+Trợ giúp => Help
+Hiển thị => Display
+Giao diện sáng => Light theme
+Giao diện tối => Dark theme
+Chuyển sang giao diện sáng => Switch to light theme
+Chuyển sang giao diện tối => Switch to dark theme
+Hiện số tiền => Show amounts
+Che số tiền => Hide amounts
+Đã tải ảnh biểu đồ => Chart image downloaded
+Chưa tải được ảnh. => The image could not be downloaded.
+Đã tải bảng 13 tuần => 13-week table downloaded
+Từ ngày => From
+Đến ngày => To
+Đầu tuần (triệu) => Opening (million)
+Không tìm thấy. => Nothing found.
+Thử tên khách, số hóa đơn hoặc số tuần. => Try a customer name, invoice number or week number.
+Chưa có khoản nào để tổng kết => Nothing to review yet
+Mỗi khoản cần có ngày, số tiền và số đã thu hoặc đã trả. => Each item needs a date, an amount and how much was received or paid.
+Thêm số liệu => Add data
+{0} (đang diễn ra) => {0} (in progress)
+{0} chưa ghi khoản nào đã thu, đã trả => {0} has nothing recorded as received or paid
+{0}: thu và chi bằng nhau => {0}: money in equals money out
+{0}: thu hơn chi {1} => {0}: {1} more in than out
+{0}: chi hơn thu {1} => {0}: {1} more out than in
+Quý đã kết thúc. => The quarter has ended.
+Quý đã kết thúc => The quarter has ended
+Quý còn {0} ngày nên các số dưới đây chưa phải kết quả cuối. => {0} day~ left in the quarter, so these figures are not final.
+Quý còn {0} ngày => {0} day~ left in the quarter
+Mở từng khoản ở trang Số liệu và điền ô “Đã thu” hoặc “Đã trả” để có kết quả của quý. => Open each item on the Data page and fill in “Received” or “Paid” to get results.
+{0} khoản chưa điền đủ nên không được tính. => {0} incomplete item~ not counted.
+Bằng {0} => Same as {0}
+Tăng {0}% so với {1} => Up {0}% on {1}
+Giảm {0}% so với {1} => Down {0}% on {1}
+{0} chi nhiều hơn thu => {0}: more out than in
+Cả 3 tháng đều thu bằng hoặc nhiều hơn chi => Money in matched or beat money out in all 3 months
+Các tháng đã ghi đều thu bằng hoặc nhiều hơn chi => Money in matched or beat money out in every recorded month
+{0} chiếm {1}% tiền đã chi => {0} made up {1}% of spending
+{0} trả nhiều nhất => {0} paid the most
+{0}, chiếm {1}% tiền đã thu => {0}, {1}% of money received
+{0} khoản khách chưa trả đủ, còn {1} => {0} customer item~ not fully paid, {1} outstanding
+Đã qua ngày đến hạn. => Past the due date.
+Xem ở trang Công nợ. => See the Debts page.
+{0} khoản phải trả chưa ghi đã trả đủ => {0} payable~ not recorded as fully paid
+Còn {0}, đã qua ngày đến hạn => {0} outstanding, past the due date
+Dòng tiền ròng đã ghi => Recorded net cash flow
+Tiền đã thu trừ tiền đã chi => Money received minus money paid
+{0} triệu so với {1} => {0} million vs {1}
+Đã thu => Received
+Đã chi => Paid out
+{0} triệu đến hạn trong quý => {0} million due in the quarter
+{0} triệu đến hạn cả quý => {0} million due over the quarter
+Trên {0} triệu đến hạn trong quý => Of {0} million due in the quarter
+Trên {0} triệu của cả quý => Of {0} million for the whole quarter
+Thu và chi từng tháng => Money in and out by month
+Cột nhạt là {0} => Pale bars are {0}
+{0}: đã thu {1}, đã chi {2} => {0}: received {1}, paid {2}
+{0}: thu {1}, chi {2} => {0}: in {1}, out {2}
+Khách đã trả => Customers paid
+Trên {0} khách phải trả trong quý => Of {0} customers owed in the quarter
+Trên {0} khách phải trả cả quý => Of {0} customers owe over the quarter
+Giữ lại được => Kept
+Phần còn lại sau khi chi, so với tiền đã thu => What is left after spending, compared with money received
+{0}% tiền đã chi => {0}% of spending
+Nhận xét => Insights
+Chưa đủ số liệu để nhận xét. => Not enough data for insights.
+Khoản gần nhất trong quý => Latest items this quarter
+còn {0} => {0} left
+Chưa ghi khoản nào đã thu, đã trả. => Nothing recorded as received or paid.
+Khoản có phiếu thu, chi được tính theo ngày trên phiếu. => Items with receipts are counted on the receipt date.
+Khoản khác tính theo ngày đến hạn. => Other items are counted on the due date.
+Các tháng trước trong bộ ví dụ là số liệu hư cấu, không nằm trong trang Số liệu. => Earlier months in the example are fictional and do not appear on the Data page.
+Muốn xem lại các quý cũ, hãy giữ các khoản đã xong trong trang Số liệu. => To review past quarters, keep completed items on the Data page.
+Đăng ký tài khoản dùng thử. => Create a trial account.
+Tạo tài khoản => Create account
+Đã có tài khoản? => Already have an account?
+Chưa có tài khoản? => No account yet?
+Ít nhất 8 ký tự => At least 8 characters
+Điền tên công ty. => Enter your company name.
+Email chưa đúng, ví dụ ten@congty.vn. => That email is not valid. Example: name@company.com.
+Mật khẩu cần ít nhất 8 ký tự. => The password needs at least 8 characters.
+Điền mật khẩu. => Enter your password.
+Hãy mở trang bằng địa chỉ https để đăng nhập. => Open the page over https to sign in.
+Email này đã có tài khoản. => This email already has an account.
+Hãy đăng nhập. => Please sign in.
+Email hoặc mật khẩu chưa đúng. => Wrong email or password.
+Tài khoản demo chỉ dùng được trên trình duyệt đã đăng ký. => Demo accounts only work in the browser where they were created.
+Đã đăng nhập => Signed in
+Đã đăng xuất => Signed out
+Đã tạo tài khoản và giữ lại số liệu bạn nhập trước đây => Account created, and your earlier data was kept
+Đã tạo tài khoản => Account created
+Đã đưa số liệu mẫu vào trang của bạn => Sample data added to your page
+Số liệu ví dụ (hư cấu) => Example data (fictional)
+Số liệu mẫu (hư cấu) => Sample data (fictional)
+{0}, xuất ngày {1} => {0}, exported on {1}
+Tổng quan công ty ví dụ => Example company overview
+Chào {0} => Hello {0}
+bạn => there
+Chọn một cách để đưa số liệu vào. => Choose how to add your data.
+Đang dùng số liệu mẫu, công ty hư cấu. => Using sample data from a fictional company.
+Giữ dự phòng {0} => Keeping a {0} reserve
+Khách còn nợ => Customers owe
+Quá hạn {0} => {0} overdue
+Chưa có khoản quá hạn => Nothing overdue
+Còn thiếu tiền đang có hoặc mức dự phòng => Cash on hand or cash reserve is missing
+Điền ở trang Số liệu => Enter on the Data page
+{0} khoản chi chờ duyệt => {0} payment~ awaiting approval
+{0} khách quá hạn, tổng {1} => {0} customer~ overdue, total {1}
+Nhắc nợ => Send reminder
+{0} khoản đã duyệt, chưa ghi chi => {0} approved payment~ not yet recorded
+{0} hóa đơn chờ duyệt => {0} invoice~ awaiting approval
+Xem => View
+Hôm nay không có việc nào. => Nothing to do today.
+Trong hộp thoại in, chọn “Lưu dưới dạng PDF” => In the print dialog, choose “Save as PDF”
+Tài khoản của bạn => Your account
+Khi chưa đăng nhập, bạn xem công ty ví dụ. => Before signing in, you see the example company.
+Đăng ký hoặc đăng nhập để dùng số liệu công ty mình. => Sign up or sign in to use your own data.
+Kết luận nằm ở đầu trang => The conclusion is at the top
+Dòng này cho biết trong 13 tuần tới tiền có đủ không, và tuần nào thấp nhất. => This line tells you whether cash lasts for the next 13 weeks, and which week is lowest.
+Số dư từng tuần => Balance week by week
+Mỗi cột là một tuần. => Each bar is one week.
+Bấm vào một tuần để xem khoản thu, khoản chi của tuần đó. => Click a week to see what comes in and goes out.
+Khi sắp thiếu tiền => When cash is running short
+Nút này gợi ý khoản nên thu sớm hoặc trả chậm. => This button suggests what to collect early or pay later.
+Hệ thống chỉ tính thử, không gửi gì cho đối tác. => It only runs the numbers and sends nothing to your partners.
+Kết quả của phương án => Result of the options
+Bật hoặc tắt từng phương án bên dưới. => Turn each option below on or off.
+Số ở đây đổi theo ngay. => The figures here update at once.
+Đọc hóa đơn bằng AI => Read invoices with AI
+Chọn ảnh hoặc PDF. => Choose images or PDFs.
+Bạn xem lại rồi mới thêm vào dự báo. => You review before anything is added to the forecast.
+Điền tên công ty trước => Enter your company name first
+Nhờ tên này, AI biết hóa đơn là khoản thu hay khoản chi. => This tells the AI whether an invoice is money in or money out.
+Nạp số liệu của bạn => Load your data
+Nhận file Excel, CSV, Word, PDF hoặc ảnh, không cần đúng mẫu. => Accepts Excel, CSV, Word, PDF or images. No template needed.
+Bạn được xem lại từng khoản trước khi nạp. => You review every item before loading.
+Số tiền đang có => Cash on hand
+Mở dòng này để điền tổng tiền đang có và mức dự phòng. => Open this row to enter total cash on hand and the cash reserve.
+Thiếu hai số này thì chưa dự báo được. => Without these two figures there is no forecast.
+Ai còn nợ bạn => Who still owes you
+Khách quá hạn lâu nhất nằm trên cùng. => The longest overdue customers come first.
+Bấm vào tên để soạn thư nhắc hoặc ghi tiền đã thu. => Click a name to write a reminder or record a payment.
+Duyệt trước khi chi => Approve before paying
+So số dư thấp nhất nếu trả hôm nay, trả đúng hạn hoặc hoãn 14 ngày, rồi bạn quyết định. => Compare the lowest balance if you pay today, on time or 14 days later, then decide.
+Ghi tiền thật => Record actual cash
+Khi tiền vào hoặc ra, bấm ghi ở đây. => When money moves, record it here.
+Tiền đang có, công nợ và dự báo đổi theo. => Cash on hand, debts and the forecast update to match.
+Tải số liệu ra Excel => Download your data as Excel
+Số liệu chỉ nằm trong trình duyệt này. => Your data exists only in this browser.
+Tải về để giữ lâu dài hoặc mở trên máy khác. => Download it to keep it or open it on another device.
+Xem lại bất cứ lúc nào => Come back any time
+Bấm dấu hỏi này để mở danh sách hướng dẫn cho từng việc. => Click this question mark for step-by-step guides.
+Nạp số liệu của công ty => Load your company's data
+Vào trang => Go to
+, bấm => , click
+rồi chọn file. => and choose a file.
+Xem bảng các khoản đọc được. => Look over the items found.
+Sửa ô sai, bỏ dấu chọn ở khoản không cần. => Fix wrong cells and untick items you do not need.
+để giữ số liệu cũ, hoặc => to keep existing data, or
+để làm mới. => to start fresh.
+Bấm nút => Click
+ở cuối bảng. Nếu nạp nhầm, bấm => at the bottom. If that was a mistake, click
+Điền tổng tiền đang có và mức dự phòng nếu trang còn báo thiếu. => Enter total cash on hand and the reserve if the page still asks for them.
+, điền tên công ty của bạn. => and enter your company name.
+Bấm => Click
+. Không tải lên hóa đơn mật. => . Do not upload confidential invoices.
+Mở từng hóa đơn, so với bản gốc và xem các điểm được đánh dấu. => Open each invoice, compare it with the original and check the flagged points.
+Đồng ý thì thêm vào dự báo, không thì bỏ qua. => Add it to the forecast if you agree, otherwise skip it.
+Xem tuần nào thiếu tiền => See which week runs short
+, đọc dòng kết luận ở đầu trang. => and read the conclusion at the top.
+Bấm một tuần dưới biểu đồ để xem các khoản của tuần đó. => Click a week under the chart to see its items.
+Mở dòng => Open
+Đang tính => Assuming
+để thử trường hợp khách trả đúng hạn hoặc trả trễ. => to test customers paying on time or late.
+Tìm cách khi thiếu tiền => Find options when cash is short
+Ở trang => On
+Xem phương án, bật hoặc tắt từng khoản và theo dõi kết quả. => Review the options, turn each on or off and watch the result.
+Bạn tự liên hệ đối tác. => You contact your partners yourself.
+Hệ thống không gửi gì thay bạn. => Nothing is sent on your behalf.
+Nhắc khách trả nợ => Remind customers to pay
+, bấm vào khách cần nhắc. => and click the customer to remind.
+, đọc lại, chép rồi gửi qua email hoặc Zalo. => , check it, copy it and send it by email or Zalo.
+Duyệt và ghi tiền chi => Approve and record payments
+, so ba mốc trả rồi bấm => , compare the three dates, then click
+hoặc => or
+Tự chuyển tiền ở ngân hàng. => Make the transfer at your bank.
+Trang này không chuyển tiền thay bạn. => This site does not move money for you.
+ở khoản vừa trả. => on the item you just paid.
+Lưu số liệu => Save your data
+, mở mục => and open
+Lần sau, bấm => Next time, click
+và chọn lại file đó. => and choose that file again.
+Chỉ cho tôi trên màn hình => Show me on screen
+{0} trên {1} => {0} of {1}
+Theo công ty ví dụ => In the example company
+Theo số liệu mẫu => In the sample data
+Theo số liệu của bạn => In your data
+Trang của bạn chưa có số liệu. => Your page has no data yet.
+Hãy đưa số liệu vào trước. => Add your data first.
+Mở Số liệu => Open Data
+Còn thiếu tiền đang có hoặc mức dự phòng nên chưa tính được. => Cash on hand or the reserve is missing, so this cannot be calculated yet.
+Điền ở Số liệu => Enter in Data
+Tuần nào thiếu tiền? => Which week runs short?
+{0}, tuần {1} sẽ thiếu {2}, vào ngày {3}. => {0}, week {1} will be {2} short, on {3}.
+{0}, tuần {1} thấp nhất, còn {2}. => {0}, week {1} is the lowest, with {2} left.
+Mức dự phòng là {0}, nên thiếu {1}. => The reserve is {0}, so you are {1} below it.
+{0}, 13 tuần tới đủ tiền. => {0}, there is enough cash for the next 13 weeks.
+Tuần {0} thấp nhất, còn {1}. => Week {0} is the lowest, with {1} left.
+Xem dự báo => View forecast
+Ai đang nợ quá hạn? => Who is overdue?
+{0}, {1} khách quá hạn, tổng {2}: => {0}, {1} customer~ overdue, total {2}:
+{0}: {1}, trễ {2} ngày => {0}: {1}, {2} day~ late
+và {0} khách khác => and {0} more customer~
+{0}, chưa có khách nào quá hạn. => {0}, no customers are overdue.
+Khoản nào đang chờ duyệt? => What is awaiting approval?
+{0}, {1} khoản chi trong 30 ngày tới chờ duyệt. => {0}, {1} payment~ in the next 30 days await approval.
+Gần nhất là {0}, {1}, hạn {2}. => The nearest is {0}, {1}, due {2}.
+{0}, không có khoản chi nào chờ duyệt trong 30 ngày tới. => {0}, no payments await approval in the next 30 days.
+Mở Duyệt chi => Open Approvals
+Bắt đầu thế nào? => How do I start?
+1. Đăng ký tài khoản dùng thử. => 1. Create a trial account.
+2. Nạp file hoặc nhập tay ở trang Số liệu. => 2. Load a file or enter items on the Data page.
+3. Điền tiền đang có và mức dự phòng. => 3. Enter cash on hand and the cash reserve.
+4. Xem trang Dự báo. => 4. Open the Forecast page.
+Xem hướng dẫn từng việc => See step-by-step guides
+Thiếu tiền thì làm sao? => What if cash runs short?
+Trang Cân đối dòng tiền liệt kê khoản có thể thu sớm hoặc trả chậm. => The Balance cash flow page lists what you could collect early or pay later.
+Bật từng khoản để thử, kết quả đổi theo ngay. => Turn items on to test them and see the result at once.
+Bạn là người quyết định và tự liên hệ đối tác. => You decide, and you contact your partners yourself.
+Mở Cân đối dòng tiền => Open Balance cash flow
+Nhắc nợ thế nào? => How do I send a reminder?
+Ở trang Công nợ, bấm vào tên khách rồi bấm Soạn thư. => On the Debts page, click a customer, then Write letter.
+Đọc lại, chép và tự gửi qua email hoặc Zalo. => Check it, copy it and send it yourself by email or Zalo.
+Nạp được file nào? => Which files can I load?
+Excel, CSV, Word, PDF hoặc ảnh. => Excel, CSV, Word, PDF or images.
+Một số file cần AI để đọc. => Some files need AI to read them.
+Bạn xem lại từng khoản trước khi nạp. => You review every item before loading.
+Hãy vào trang Số liệu và bấm Nạp file. => Go to the Data page and click Load file.
+AI đọc hóa đơn ra sao? => How does the AI read invoices?
+Chọn ảnh hoặc PDF ở trang Hóa đơn. => Choose images or PDFs on the Invoices page.
+AI đọc và đánh dấu điểm bất thường, bạn duyệt rồi mới vào dự báo. => The AI reads them and flags anything unusual, and you approve before they enter the forecast.
+Tài liệu được gửi tới dịch vụ AI bên ngoài, nên đừng tải lên hóa đơn mật. => Documents go to an external AI service, so do not upload confidential invoices.
+Mở Hóa đơn => Open Invoices
+Phần đọc hóa đơn bằng AI đang tắt ở bản này. => AI invoice reading is off in this copy.
+Bạn nhập tay ở trang Số liệu nhé. => Please enter items on the Data page.
+Dự báo tính thế nào? => How is the forecast calculated?
+Lấy tiền đang có, cộng khoản sẽ thu, trừ khoản sẽ chi theo từng ngày trong 13 tuần. => Cash on hand, plus money coming in, minus money going out, day by day for 13 weeks.
+Khách hay trả trễ thì ngày thu được lùi lại. => For customers who often pay late, the date is pushed back.
+Đây là số ước tính, phụ thuộc vào số liệu bạn nhập. => This is an estimate and depends on the data you enter.
+Số liệu lưu ở đâu? => Where is my data stored?
+Trong trình duyệt bạn đang dùng. => In the browser you are using.
+Xóa dữ liệu trình duyệt là mất, nên hãy tải ra Excel để giữ. => Clearing browser data deletes it, so download an Excel copy to keep it.
+Đây là bản demo, đừng dùng mật khẩu thật. => This is a demo, so do not use a real password.
+Trang có chuyển tiền không? => Does this site move money?
+Không. => No.
+Bạn tự chuyển ở ngân hàng, rồi vào trang Thu chi bấm Ghi chi hoặc Ghi thu để số dư đổi theo. => You make transfers at your bank, then click Record payment or Record receipt on the Cash book page to update your balance.
+Mở Thu chi => Open Cash book
+Xuất báo cáo ở đâu? => Where do I export reports?
+Trang Dự báo và Tổng kết quý đều có nút Xuất Excel và Xuất PDF. => The Forecast and Quarter review pages both have Export Excel and Export PDF buttons.
+Mở Tổng kết quý => Open Quarter review
+Câu khác => More questions
+Nhắn cho nhóm => Message the team
+Chào bạn! => Hello!
+Chọn một câu bên dưới nhé. => Pick a question below.
+Bạn muốn hỏi gì? => What would you like to know?
+Chọn một câu mẫu bên dưới. => Pick a question below.
+Không có gì. => You are welcome.
+Bạn cần hỏi thêm gì không? => Anything else?
+Mình chưa có sẵn câu trả lời cho câu này. => I do not have an answer for that yet.
+Bạn chọn một câu bên dưới, hoặc nhắn cho nhóm. => Pick a question below, or message the team.
+Nhắn cho nhóm qua email => Message the team by email
+Chọn câu mẫu hoặc tự nhập => Pick a question or type your own
+Hãy viết tin nhắn trước => Write a message first
+Đã mở {0}. => Opened {0}.
+ứng dụng email => your email app
+Tin chỉ được gửi khi bạn bấm Gửi ở đó. => The message is sent only when you press Send there.
+Nếu không thấy mở, hãy viết tới {0}. => If nothing opened, write to {0}.
+Trường hợp => Scenario
+Phương án đang thử => Options being tested
+Không => No
+Có => Yes
+Nguồn => Source
+Tóm tắt => Summary
+Chỉ số (triệu đồng) => Measure (VND million)
+Giá trị => Value
+Số dư thấp nhất 13 tuần => Lowest balance in 13 weeks
+Tuần thấp nhất => Lowest week
+13 tuần => 13 weeks
+Các khoản => Items
+Ngày dự kiến => Expected date
+Khách phải trả trong quý => Customers owed in the quarter
+Phải chi trong quý => Payable in the quarter
+Cách tính => Method
+Có phiếu thu, chi thì theo ngày trên phiếu, còn lại theo ngày đến hạn => Receipt date where there is a receipt, otherwise the due date
+Từng tháng => By month
+Tháng => Month
+Tỷ lệ => Share
+Số hóa đơn, phiếu => Invoice or receipt number
+Đã thu, đã trả => Received or paid
+Trạng thái => Status
+Ngày lập => Issued
+Hạn trả => Due
+Tiền trước thuế => Before tax
+Tổng thanh toán => Total due
+Loại tiền => Currency
+Mã số thuế bên bán => Seller tax code
+Điểm cần xem => Points to review
+AI đề xuất => AI suggestion
+Lý do của AI => AI reasoning
+Đã sửa tay => Manual edits
+Đối tác / nội dung => Partner / description
+Chứng từ / đợt => Document / instalment
+Giá trị đợt => Amount
+Còn dự kiến => Remaining
+Nguồn đối chiếu => Reference
+Hoãn được? => Postponable?
+Khách thường trễ (ngày) => Customer usually late (days)
+Dự báo dòng tiền 13 tuần   |   Triệu đồng => 13-week cash flow forecast   |   VND million
+Điền các ô màu xanh, rồi điền trang Lịch thu chi. => Fill in the blue cells, then the Cash schedule sheet.
+Ngày bắt đầu tuần 1 => Start of week 1
+Tổng tiền đầu kỳ (gồm ký quỹ) => Opening cash (including deposits)
+Tiền bị hạn chế sử dụng => Restricted cash
+Tiền khả dụng đầu kỳ => Available opening cash
+Mức dự phòng mong muốn => Desired cash reserve
+Tiền đầu tuần => Opening balance
+Dự kiến thu => Expected in
+Dự kiến chi => Expected out
+Tiền cuối tuần => Closing balance
+Bảng này tính theo ngày đã nhập, chưa tính khách trả trễ và khoản quá hạn. Trang web có tính. => This table uses the dates entered and does not account for late or overdue customers. The website does.
+Lịch thu chi   |   Triệu đồng => Cash schedule   |   VND million
+Mỗi dòng là một lần thu hoặc chi. Ghi số dương, chọn Thu hoặc Chi. Cột I đến K không bắt buộc. => Each row is one payment in or out. Enter positive amounts and choose Money in or Money out. Columns I to K are optional.
+`;
+const THANG=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let dungMau=false;const nhoDich=new Map,CAU_DICH=new Map,KHUON=[];
+for(const d of TU_DIEN.trim().split("\n")){const i=d.indexOf(" => "),v=d.slice(0,i),a=d.slice(i+4);if(/\{0\}/.test(v))KHUON.push([v.replace(/\{\d\}/g,"").length,RegExp("^"+v.split(/\{\d\}/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("(.+?)")+"$"),a]);else CAU_DICH.set(v,a)}
+KHUON.sort((a,b)=>b[0]-a[0]);
+const batMau=b=>{if(b!==dungMau){dungMau=b;nhoDich.clear()}},hoaDau=s=>s[0].toUpperCase()+s.slice(1),thuongDau=s=>/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+function dichCau(s){const c=CAU_DICH.get(s);if(c!=null)return c;if(dungMau&&TEN_MAU.has(s))return TEN_MAU.get(s);
+  if(s.endsWith(".")){const x=CAU_DICH.get(s.slice(0,-1));if(x!=null)return x+"."}else if(CAU_DICH.has(s+"."))return CAU_DICH.get(s+".").replace(/\.$/,"");
+  if(s[0]!==hoaDau(s)[0]){const x=CAU_DICH.get(hoaDau(s));if(x!=null)return thuongDau(x)}
+  let m;if(m=/^quý (\d)\/(\d+)$/i.exec(s))return`Q${m[1]} ${m[2]}`;if(m=/^Tháng (\d+)$/.exec(s))return THANG[m[1]-1]||s;if(m=/^T(\d+)$/.exec(s))return THANG[m[1]-1]?.slice(0,3)||s}
+/* Dịch một câu. Không có trong từ điển thì tách nhỏ dần; phần nào vẫn không biết thì giữ nguyên. */
+function dich(goc,sau=0){const s0=String(goc??"");if(!/\p{L}/u.test(s0)||sau>6)return s0;let kq=nhoDich.get(s0);if(kq!=null)return kq;
+  const s=s0.trim(),tr=s0.slice(0,s0.indexOf(s)),cuoi=s0.slice(tr.length+s.length);kq=dichCau(s);
+  if(kq==null&&s.includes("\n"))kq=s.split("\n").map(x=>dich(x,sau+1)).join("\n");
+  if(kq==null){const p=s.split(/(?<=[.!?”]) (?=[\p{Lu}“])/u);if(p.length>1){const q=p.map(x=>dich(x,sau+1));if(q.some((x,i)=>x!==p[i]))kq=q.join(" ")}}
+  /* Thử ba cách ghép: theo khuôn câu, theo dấu hai chấm, theo danh sách; lấy cách còn sót ít chữ Việt nhất. */
+  if(kq==null){const thu=[];for(const[,r,a]of KHUON){const m=r.exec(s);if(!m)continue;let so="",sai=false;const c=a.replace(/\{(\d)\}|~/g,(x,i)=>i==null?(/^[\d.,•]+$/.test(so)||(sai=true),so==="1"?"":"s"):so=dich(m[+i+1],sau+1));if(!sai){thu.push(c);break}}
+    const n=/^(.+?): (.+)$/.exec(s);if(n)thu.push(dich(n[1],sau+1)+": "+dich(n[2],sau+1));
+    if(s.includes(", ")){const p=s.split(", "),q=[];for(let i=0;i<p.length;){let j=p.length;while(j>i+1&&dichCau(p.slice(i,j).join(", "))==null)j--;if(i===0&&j===p.length)j=1;q.push(dich(p.slice(i,j).join(", "),sau+1));i=j}thu.push(q.join(", "))}
+    const sot=x=>(x.match(/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi)||[]).length;if(thu.length)kq=thu.reduce((x,y)=>sot(y)<sot(x)?y:x)}
+  kq=tr+(kq??s)+cuoi;if(nhoDich.size>6000)nhoDich.clear();nhoDich.set(s0,kq);return kq}
+/* L: dịch khi đang ở tiếng Anh, còn lại giữ nguyên. */
+const L=s=>NN==="en"&&typeof s==="string"?dich(s):s,DV=()=>NN==="en"?" million":" triệu",GIO=()=>NN==="en"?"en-GB":"vi-VN";
+const THUOC_TINH=["aria-label","title","placeholder","alt","data-ten","data-giai","data-loi"],nhoChu=new WeakMap,nhoTT=new WeakMap,BO=new Set(["SCRIPT","STYLE","TEXTAREA"]);
+function dichChu(n){const cha=n.parentNode;if(!cha||BO.has(cha.nodeName))return;const v=n.data,c=nhoChu.get(n);if(c&&c[1]===v)return;const a=dich(v);if(a===v)return;
+  if(cha.nodeName==="OPTION"&&!cha.hasAttribute("value"))cha.setAttribute("value",cha.value);nhoChu.set(n,[v,a]);n.data=a}
+function dichTT(e){for(const k of THUOC_TINH){const v=e.getAttribute(k);if(!v)continue;let c=nhoTT.get(e);if(c?.[k]?.[1]===v)continue;const a=dich(v);if(a===v)continue;if(!c)nhoTT.set(e,c={});c[k]=[v,a];e.setAttribute(k,a)}}
+function dichCay(g){if(g.nodeType===3)return dichChu(g);if(g.nodeType!==1||BO.has(g.nodeName)&&g.nodeName!=="TEXTAREA")return;dichTT(g);const w=document.createTreeWalker(g,5);for(let n;n=w.nextNode();)n.nodeType===3?dichChu(n):dichTT(n)}
+const dichDS=ds=>{for(const m of ds)if(m.type==="childList")m.addedNodes.forEach(dichCay);else if(m.type==="attributes")dichTT(m.target);else dichChu(m.target)};
+const theoDoi=typeof MutationObserver==="undefined"?null:new MutationObserver(dichDS),dichNgay=()=>{if(NN==="en")dichDS(theoDoi.takeRecords())};
+function batDich(en){theoDoi.disconnect();if(en){dichCay(document.body);theoDoi.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:THUOC_TINH});return}
+  const w=document.createTreeWalker(document.body,5);for(let n;n=w.nextNode();)if(n.nodeType===3){const c=nhoChu.get(n);if(c&&c[1]===n.data)n.data=c[0]}else{const c=nhoTT.get(n);for(const k in c)if(n.getAttribute(k)===c[k][1])n.setAttribute(k,c[k][0])}}
+</script>
 <script>const svGoc=sv;</script>
 <script>{
 document.documentElement.classList.toggle("dam-may",location.hostname.endsWith(".streamlit.app"));
@@ -539,7 +1738,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const GD="tro-ly-giao-dien";let gd={};try{gd=JSON.parse(localStorage.getItem(GD))||{}}catch{}
 const luuGD=()=>{try{localStorage.setItem(GD,JSON.stringify(gd))}catch{}},ic=(n,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* Khi che số: mọi con số hiện trên trang thành dấu chấm; thư, file tải về và ô đang sửa vẫn là số thật. */
-let che=!!gd.che;const svT=svGoc,sv=x=>che?"•••":svT(x).replace("-","−"),tien=x=>sv(x)+" triệu",that=f=>{const c=che;che=false;try{return f()}finally{che=c}};
+NN=gd.nn==="en"?"en":"vi";document.documentElement.lang=NN;let che=!!gd.che;const svT=svGoc,sv=x=>che?"•••":svT(x).replace("-","−"),tien=x=>sv(x)+DV(),that=f=>{const c=che;che=false;try{return f()}finally{che=c}};
 const co1=x=>(x>0?"+":x<0?"−":"")+sv(Math.abs(x));
 const homNay=()=>{const d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const macDinh=()=>{const v=viDu(homNay()),r=v.rows[1];v.rows[3].duyet="duyet";return{...v,vidu:true,kb:"thuong",chon:{},ky:4,uu:[...NHOM],ct:"",tuan:0,nkd:[],phieu:[{id:"pv1",so:"PT-001",loai:"Thu",ngay:iso(sang(v.start)-3),tien:30,cach:"Chuyển khoản",khoan:r.id,ten:r.ten,ma:r.ma,nhom:"",cong:false}]}};
@@ -563,14 +1762,14 @@ const LIEN_HE={email:"todoroki463@gmail.com",sdt:""};
 $("cc-the").innerHTML=$("ch-the").innerHTML;$("cc-the").querySelector("#ct-mau").remove();if(LIEN_HE.email||LIEN_HE.sdt){$("gt-lh").hidden=false;$("gt-lh-o").innerHTML=(LIEN_HE.email?`<span>Email: <a href="mailto:${esc(LIEN_HE.email)}">${esc(LIEN_HE.email)}</a></span>`:"")+(LIEN_HE.sdt?`<span>Điện thoại: <a href="tel:${esc(LIEN_HE.sdt.replace(/\s/g,""))}">${esc(LIEN_HE.sdt)}</a></span>`:"")}
 function chuyenBo(v){if(!v&&!TK){moDN("dk");return false}if(v===!!S.vidu)return true;if(dangDoc){bao("Đang đọc hóa đơn. Hãy chờ xong rồi chuyển.");return false}
   luu();S=layBo(v);gd.bo=v?"vidu":"toi";luuGD();loc="";$("tim").value="";thuSua={};daThu=0;dangSua=moHD=cu=null;moTuan=xemHet=moCach=false;$("bao").hidden=true;$("hd-congty").value=S.ct;bang();tinh();veHD();return true}
-const nhap=x=>x===""||x==null?"":typeof x==="number"?String(x).replace(".",",").replace(/^\d+/,n=>n.replace(/\B(?=(\d{3})+$)/g,".")):x;
+const nhap=x=>x===""||x==null?"":typeof x==="number"?String(x).replace(".",NN==="en"?".":",").replace(/^\d+/,n=>n.replace(/\B(?=(\d{3})+$)/g,NN==="en"?",":".")):x;
 const hienNgay=v=>sang(v)==null?v||"":nv(sang(v));
 /* Nhận 25/12/2026, 25-12-26 hoặc 25/12; thiếu năm thì lấy lần tới gần ngày bắt đầu nhất. */
 const goNgay=v=>{const m=/^(\d{1,2})[\/.\- ](\d{1,2})(?:[\/.\- ](\d{4}|\d{2}))?$/.exec(v);if(!m)return v;const bd=sang(S.start)??homNay(),D=n=>`${n}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;let n=m[3]?+m[3]+(m[3].length===2?2000:0):+iso(bd).slice(0,4);if(!m[3]&&sang(D(n))<bd-180)n++;return sang(D(n))==null?v:D(n)};
 const nut=(ds,chon)=>ds.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${String(v)===String(chon)}">${t}</button>`).join("");
 
 const dangThu=kb=>cacCach(dl,kb).filter(p=>S.chon[p.id]===p.kieu);
-const loiO=(k,v)=>k==="ten"?"Điền tên":k==="ngay"?(v?"Ghi như 25/12/2026":"Chọn ngày"):k==="tre"?"Số ngày, từ 0 đến 365":k==="so"&&!v?"Điền số tiền":so(v)==null?"Chỉ ghi số, ví dụ 230":"Đang lớn hơn số tiền";
+const loiO=(k,v)=>k==="ten"?"Điền tên":k==="ngay"?(v?"Ghi như 25/12/2026":"Chọn ngày"):k==="tre"?"Số ngày, từ 0 đến 365":k==="so"&&!v?"Điền số tiền":soGo(v)==null?"Chỉ ghi số, ví dụ 230":"Đang lớn hơn số tiền";
 const RIENG="Ảnh, PDF, Word và vài dòng đầu của bảng có cột lạ sẽ được gửi tới AI để đọc.";
 /* Khoản bị từ chối chi không vào dự báo. */
 const kt=()=>kiemTra({...S,rows:hieuLuc(S.rows)});
@@ -580,7 +1779,7 @@ function tinh(){
   document.querySelectorAll("#bang tr[data-id]").forEach(tr=>{const e=q.loi[tr.dataset.id];tr.classList.toggle("loi",!!e);tr.querySelectorAll("[data-k]").forEach(i=>{const x=!!e?.includes(i.dataset.k);i.classList.toggle("loi",x);i.toggleAttribute("aria-invalid",x);const l=i.closest("label");if(x)l.dataset.loi=loiO(i.dataset.k,i.value.trim());else delete l.dataset.loi})});
   $("dk-tom").innerHTML=q.chung.length?"<b>Điền tiền đang có và mức dự phòng</b>":`Đang có <b>${che?"•••":esc(nhap(S.tong))}</b>, giữ dự phòng <b>${che?"•••":esc(nhap(S.du))}</b>`;if(q.chung.length)$("dau-ky").open=true;
   veBo();$("sl-ten").textContent=S.vidu?"Số liệu ví dụ":"Số liệu của tôi";$("sl-y").textContent=S.vidu?"Công ty hư cấu, đơn vị triệu đồng.":"Đơn vị triệu đồng. Bấm vào một dòng để sửa.";$("trong").hidden=!!S.vidu;$("vidu").hidden=!S.vidu;const co=!!dl&&dl.khoan.length>0;
-  for(const i of["mottuan","phantich","tiep","xoay","chia","viec"])$(i).hidden=!co||(i==="mottuan"&&!moTuan);$("chuaco").hidden=co;$("dubao").hidden=!co;$("cc-ten").textContent=S.rows.length?"Còn thiếu thông tin để tính":"Chưa có khoản thu chi nào";$("cc-y").textContent=S.rows.length?`${q.chung.join(". ")||"Các khoản đã nhập đều cần sửa lại"}. Hãy bổ sung ở trang Số liệu.`:S.vidu?"Vào trang Số liệu, mở “Tải về hoặc làm lại từ đầu” rồi bấm “Khôi phục ví dụ ban đầu”.":RIENG;if(!co)$("xemcach").hidden=true;$("luc").textContent="Tính lúc "+new Date().toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"});document.querySelectorAll("#dubao [data-xuat]").forEach(b=>b.hidden=!co);for(const i of["kpi","khungbd","tinhhuong","goiy1"])$(i).toggleAttribute("hidden",!co);
+  for(const i of["mottuan","phantich","tiep","xoay","chia","viec"])$(i).hidden=!co||(i==="mottuan"&&!moTuan);$("chuaco").hidden=co;$("dubao").hidden=!co;$("cc-ten").textContent=S.rows.length?"Còn thiếu thông tin để tính":"Chưa có khoản thu chi nào";$("cc-y").textContent=S.rows.length?`${q.chung.join(". ")||"Các khoản đã nhập đều cần sửa lại"}. Hãy bổ sung ở trang Số liệu.`:S.vidu?"Vào trang Số liệu, mở “Tải về hoặc làm lại từ đầu” rồi bấm “Khôi phục ví dụ ban đầu”.":RIENG;if(!co)$("xemcach").hidden=true;$("luc").textContent="Tính lúc "+new Date().toLocaleString(GIO(),{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"});document.querySelectorAll("#dubao [data-xuat]").forEach(b=>b.hidden=!co);for(const i of["kpi","khungbd","tinhhuong","goiy1"])$(i).toggleAttribute("hidden",!co);
   veQuy();$("ch-tiep").textContent=TK?"Vào Trang của tôi":"Dùng thử ví dụ";
   if(!co){$("kl").textContent="Nhập số liệu để xem tuần nào thiếu tiền";$("kl2").textContent=dl?"Thêm ít nhất một khoản thu hoặc chi ở trang Số liệu.":q.chung.join(". ")+".";F=G=null;veQT();luu();return}
   cach=cacCach(dl,S.kb);pa=dangThu(S.kb);G=duBao(dl,S.kb);F=duBao(dl,S.kb,pa);
@@ -644,7 +1843,7 @@ $("bieudo").addEventListener("pointermove",tro);$("bieudo").addEventListener("po
 $("bieudo").addEventListener("click",e=>{if(!BD)return;const i=Math.floor((e.clientX-$("bieudo").getBoundingClientRect().left-BD.L)/BD.bw);if(i>=0&&i<soT)$("tuan").children[i].click()});
 function phongTo(){const k=$("khungbd"),to=k.classList.toggle("to");document.body.style.overflow=to?"hidden":"";$("phong").innerHTML=ic(to?"dong":"phong");$("phong").dataset.ten=to?"Thu nhỏ":"Phóng to";$("phong").setAttribute("aria-label",to?"Thu nhỏ biểu đồ":"Phóng to biểu đồ");veCot()}
 /* ---- phân tích: mọi con số đều tính từ khoản thu chi đã nhập ---- */
-const phanTram=(ds,t)=>{const a=ds.map(x=>x/t*1000),b=a.map(Math.floor);let c=1000-b.reduce((s,x)=>s+x,0);a.map((x,i)=>[x-b[i],i]).sort((p,q)=>q[0]-p[0]).slice(0,c).forEach(([,i])=>b[i]++);return b.map(x=>(x/10).toFixed(1).replace(".",",")+"%")};
+const phanTram=(ds,t)=>{const a=ds.map(x=>x/t*1000),b=a.map(Math.floor);let c=1000-b.reduce((s,x)=>s+x,0);a.map((x,i)=>[x-b[i],i]).sort((p,q)=>q[0]-p[0]).slice(0,c).forEach(([,i])=>b[i]++);return b.map(x=>(x/10).toFixed(1).replace(".",NN==="en"?".":",")+"%")};
 const gop=(loai,k)=>{const m=new Map;for(const t of F.tuan)for(const[,r,x]of t.ds)if(r.loai===loai)m.set(r[k],(m.get(r[k])||0)+x);return[...m].sort((a,b)=>b[1]-a[1])};
 /* ---- thu chi: ba cách xem cùng một số liệu ---- */
 let kieuTC="cot";
@@ -716,7 +1915,7 @@ function veDuyet(){const nay=homNay(),chi=S.rows.filter(r=>r.loai==="Chi"&&conLa
   $("dc-loai").innerHTML=nut([["cho",`Chờ duyệt (${gan.length})`],["duyet",`Đã duyệt (${ok.length})`],["tuchoi",`Từ chối (${tc.length})`]],xemDuyet);
   if(xemDuyet==="cho"){const ds=hetDS.dc?cho.slice(0,200):gan;$("dc-chu").hidden=!ds.length||!dl;$("dc-ds").innerHTML=ds.map(r=>`<article class="bang dc" data-id="${esc(r.id)}"><header><div><h3>${esc(r.ten)}</h3><small>${phu(r)}</small></div><strong>${sv(conLai(r))} <small>triệu</small></strong></header>${tacDong(r,nay)}<div class="hang"><button class="c" data-d="duyet">Duyệt</button><button data-d="hoan">Dời ngày</button><button data-d="tuchoi">Từ chối</button></div></article>`).join("")+(cho.length>gan.length?`<button class="nhe" data-het="dc">${hetDS.dc?"Chỉ xem 30 ngày tới":`Xem thêm ${cho.length-gan.length} khoản đến hạn sau`}</button>`:"")||RONG_DS("Đã duyệt xong. Khoản chi mới sẽ hiện ở đây trước hạn 30 ngày.")}
   else{$("dc-chu").hidden=true;const a=xemDuyet==="duyet"?ok:tc;$("dc-ds").innerHTML=a.length?`<ul class="bang lgs">${catDS(a,"dc2").map(r=>hang("",r.ten,phu(r),sv(conLai(r)),xemDuyet==="duyet"?`<button data-bo="${esc(r.id)}">Bỏ duyệt</button><button class="c" data-ghi="${esc(r.id)}">Ghi chi</button>`:`<button data-bo="${esc(r.id)}">Xem xét lại</button>`)).join("")}</ul>${nutThem(a,"dc2")}`:RONG_DS(xemDuyet==="duyet"?"Chưa có khoản nào được duyệt.":"Chưa từ chối khoản nào.")}
-  const l=S.nkd||[];$("dc-nk").hidden=!l.length;$("dc-nk-ds").innerHTML=l.slice(0,50).map(x=>`<li><time>${new Date(x.luc).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}</time><span>${esc(x.viec)}: ${esc(x.ten)}</span><b>${sv(x.so)}</b></li>`).join("")}
+  const l=S.nkd||[];$("dc-nk").hidden=!l.length;$("dc-nk-ds").innerHTML=l.slice(0,50).map(x=>`<li><time>${new Date(x.luc).toLocaleString(GIO(),{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}</time><span>${esc(x.viec)}: ${esc(x.ten)}</span><b>${sv(x.so)}</b></li>`).join("")}
 function vePhieu(){const nay=homNay(),con=S.rows.filter(r=>conLai(r)>0).sort((a,b)=>sang(a.ngay)-sang(b.ngay)),thu=con.filter(r=>r.loai==="Thu"),chi=con.filter(r=>r.loai==="Chi"&&r.duyet==="duyet"),ph=[...(S.phieu||[])].sort((a,b)=>sang(b.ngay)-sang(a.ngay)),co=dungDuoc(S),th=l=>ph.filter(p=>p.loai===l&&thangCua(sang(p.ngay))===thangCua(nay)).reduce((s,p)=>s+Math.round(p.tien*TR),0);
   $("ph-kl").textContent=co==null?"Thu chi":`Tiền dùng được ${tien(co)}`;$("ph-y").textContent=!ph.length?"":`Tháng này đã ghi thu ${tien(th("Thu"))}, chi ${tien(th("Chi"))}.`;
   $("ph-loai").innerHTML=nut([["Thu",`Chờ thu (${thu.length})`],["Chi",`Chờ chi (${chi.length})`],["so",`Sổ quỹ (${ph.length})`]],xemPhieu);const k="ph"+xemPhieu;
@@ -749,7 +1948,7 @@ for(const t of["congno","duyetchi","phieu"])$(t).addEventListener("click",e=>{co
 function bang(){
   $("d-ngay").value=hienNgay(S.start);$("d-tong").value=nhap(S.tong);$("d-han").value=nhap(S.han);$("d-du").value=nhap(S.du);$("congty").value=S.ct;
   $("loc").innerHTML=nut([["","Tất cả"],["Thu","Thu"],["Chi","Chi"]],loc);const t=$("tim").value.trim().toLowerCase();
-  const r=S.rows.filter(r=>(!loc||r.loai===loc)&&(!t||(r.ten+" "+r.ma).toLowerCase().includes(t)));
+  const r=S.rows.filter(r=>(!loc||r.loai===loc)&&(!t||(r.ten+" "+r.ma+" "+L(r.ten)).toLowerCase().includes(t)));
   if(xep.k){const g=x=>xep.k==="so"?(so(x.so)==null?null:(x.loai==="Chi"?-1:1)*(so(x.so)-(so(x.da)||0))):xep.k==="ngay"?sang(x.ngay):String(x.ten||"").toLowerCase()||null;r.sort((x,y)=>{const u=g(x),v=g(y);return u==null?(v==null?0:1):v==null?-1:(typeof u==="string"?u.localeCompare(v,"vi"):u-v)*xep.h})}else{const g=x=>x.id===dangSua?-2:sang(x.ngay)??-1;r.sort((x,y)=>g(x)-g(y))}
   $("xep").hidden=!r.length;document.querySelectorAll("#xep button").forEach(b=>{b.dataset.h=b.dataset.k===xep.k?xep.h:"";b.setAttribute("aria-label",b.textContent+(b.dataset.k===xep.k?xep.h>0?", đang xếp tăng dần":", đang xếp giảm dần":", bấm để xếp"))});
   /* Dòng gọn để đọc; dòng đang sửa mới mở thành ô nhập. */
@@ -770,22 +1969,22 @@ const o1=v=>v&&typeof v==="object"&&!(v instanceof Date)?(v.result??v.text??(v.r
 const oNgay=v=>{v=o1(v);if(v instanceof Date)return iso(Math.floor(v/864e5+1e-6));const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(v).trim());if(!m)return"";const s=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;return sang(s)==null?"":s};
 async function docFile(f){if(f.size>5e6)throw Error("File lớn hơn 5 MB. Hãy bỏ bớt trang không cần thiết.");await thuVien();const wb=new ExcelJS.Workbook;
   try{await wb.xlsx.load(await f.arrayBuffer())}catch{throw Error("Không mở được file. Hãy lưu lại dạng Excel (.xlsx), không đặt mật khẩu.")}
-  const a=wb.getWorksheet("Dự báo"),b=wb.getWorksheet("Lịch thu chi");if(!a||!b)throw Object.assign(Error("File cần có trang “Dự báo” và “Lịch thu chi”. Bấm “Tải file mẫu” để lấy file đúng mẫu."),{la:true});
+  const tr=x=>wb.getWorksheet(x)||wb.getWorksheet(dich(x)),a=tr("Dự báo"),b=tr("Lịch thu chi"),goc=(v,ds)=>ds.find(x=>x===v||dich(x)===v);if(!a||!b)throw Object.assign(Error("File cần có trang “Dự báo” và “Lịch thu chi”. Bấm “Tải file mẫu” để lấy file đúng mẫu."),{la:true});
   const g=k=>o1(a.getCell(k).value),rows=[];
-  b.eachRow((r,n)=>{if(n<6||n>5005)return;const c=i=>o1(r.getCell(i).value);if(![1,3,4,5].some(i=>c(i)!==""))return;const loai=String(c(2)).trim()==="Thu"?"Thu":"Chi",ten=String(c(3)).trim();
-    rows.push({id:"x"+n,ngay:oNgay(c(1)),loai,ten,ma:String(c(4)).trim(),so:c(5),da:c(6)||"",tre:c(11)||"",hoan:/^(có|co|x)$/i.test(String(c(10)).trim()),nhom:loai==="Chi"?(NHOM.includes(c(9))?c(9):doanNhom(ten)):"",nguon:String(c(8))})});
+  b.eachRow((r,n)=>{if(n<6||n>5005)return;const c=i=>o1(r.getCell(i).value);if(![1,3,4,5].some(i=>c(i)!==""))return;const loai=goc(String(c(2)).trim(),["Thu"])||"Chi",ten=String(c(3)).trim();
+    rows.push({id:"x"+n,ngay:oNgay(c(1)),loai,ten,ma:String(c(4)).trim(),so:c(5),da:c(6)||"",tre:c(11)||"",hoan:/^(có|co|x|yes)$/i.test(String(c(10)).trim()),nhom:loai==="Chi"?(goc(c(9),NHOM)||doanNhom(ten)):"",nguon:String(c(8))})});
   return{...macDinh(),start:oNgay(g("B4")),tong:g("B5"),han:g("B6"),du:g("B8"),rows,vidu:false,ct:S.ct,uu:S.uu}}
-async function taoFile(){await thuVien();const wb=new ExcelJS.Workbook,a=wb.addWorksheet("Dự báo"),b=wb.addWorksheet("Lịch thu chi",{views:[{state:"frozen",ySplit:5}]}),D=s=>sang(s)==null?null:new Date(sang(s)*864e5),X=v=>v===""||v==null?null:so(v)??String(v),nen={type:"pattern",pattern:"solid",fgColor:{argb:"FFD9F1F4"}},f="dd/mm/yyyy";
-  a.getCell("A1").value="Dự báo dòng tiền 13 tuần   |   Triệu đồng";a.getCell("A2").value="Điền các ô màu xanh, rồi điền trang Lịch thu chi.";
-  [[4,"Ngày bắt đầu tuần 1",D(S.start)],[5,"Tổng tiền đầu kỳ (gồm ký quỹ)",X(S.tong)],[6,"Tiền bị hạn chế sử dụng",X(S.han)??0],[8,"Mức dự phòng mong muốn",X(S.du)]].forEach(([h,t,v])=>{a.getCell("A"+h).value=t;a.getCell("B"+h).value=v;a.getCell("B"+h).fill=nen});a.getCell("B4").numFmt=f;
-  a.getCell("A7").value="Tiền khả dụng đầu kỳ";a.getCell("B7").value={formula:"B5-B6"};["Tuần","Từ ngày","Tiền đầu tuần","Dự kiến thu","Dự kiến chi","Tiền cuối tuần"].forEach((t,i)=>{const c=a.getCell(11,i+1);c.value=t;c.font={bold:true}});
-  const T=(l,h)=>`SUMIFS('Lịch thu chi'!$G$6:$G$5005,'Lịch thu chi'!$B$6:$B$5005,"${l}",'Lịch thu chi'!$A$6:$A$5005,">="&B${h},'Lịch thu chi'!$A$6:$A$5005,"<"&B${h}+7)`;
-  for(let i=0;i<13;i++){const h=12+i;[i+1,{formula:i?`B${h-1}+7`:"B4"},{formula:i?`F${h-1}`:"B7"},{formula:T("Thu",h)},{formula:T("Chi",h)},{formula:`C${h}+D${h}-E${h}`}].forEach((v,j)=>a.getCell(h,j+1).value=v);a.getCell(h,2).numFmt=f}
-  a.getCell("A26").value="Bảng này tính theo ngày đã nhập, chưa tính khách trả trễ và khoản quá hạn. Trang web có tính.";a.columns.forEach((c,i)=>c.width=i?16:32);
-  b.getCell("A1").value="Lịch thu chi   |   Triệu đồng";b.getCell("A2").value="Mỗi dòng là một lần thu hoặc chi. Ghi số dương, chọn Thu hoặc Chi. Cột I đến K không bắt buộc.";
-  COT.forEach((t,i)=>{const c=b.getCell(5,i+1);c.value=t;c.font={bold:true};c.fill=nen;b.getColumn(i+1).width=i===2?30:17});
-  for(let i=0;i<Math.max(200,S.rows.length+50);i++){const h=6+i,r=S.rows[i];if(r)[D(r.ngay),r.loai,r.ten||null,r.ma||null,X(r.so),X(r.da)??0,null,r.nguon||null,r.loai==="Chi"?(r.nhom||doanNhom(r.ten||"")):null,r.loai==="Chi"?(r.hoan?"Có":"Không"):null,r.loai==="Thu"?X(r.tre)??0:null].forEach((v,j)=>{if(v!=null)b.getCell(h,j+1).value=v});
-    b.getCell(h,7).value={formula:`IF(E${h}="","",E${h}-F${h})`};b.getCell(h,1).numFmt=f;[["B","Thu,Chi"],["J","Có,Không"]].forEach(([c,l])=>b.getCell(c+h).dataValidation={type:"list",allowBlank:true,formulae:[`"${l}"`]})}
+async function taoFile(S0=S){await thuVien();const S=S0,wb=new ExcelJS.Workbook,LT=L("Lịch thu chi"),a=wb.addWorksheet(L("Dự báo")),b=wb.addWorksheet(LT,{views:[{state:"frozen",ySplit:5}]}),D=s=>sang(s)==null?null:new Date(sang(s)*864e5),X=v=>v===""||v==null?null:so(v)??String(v),nen={type:"pattern",pattern:"solid",fgColor:{argb:"FFD9F1F4"}},f="dd/mm/yyyy";
+  a.getCell("A1").value=L("Dự báo dòng tiền 13 tuần   |   Triệu đồng");a.getCell("A2").value=L("Điền các ô màu xanh, rồi điền trang Lịch thu chi.");
+  [[4,"Ngày bắt đầu tuần 1",D(S.start)],[5,"Tổng tiền đầu kỳ (gồm ký quỹ)",X(S.tong)],[6,"Tiền bị hạn chế sử dụng",X(S.han)??0],[8,"Mức dự phòng mong muốn",X(S.du)]].forEach(([h,t,v])=>{a.getCell("A"+h).value=L(t);a.getCell("B"+h).value=v;a.getCell("B"+h).fill=nen});a.getCell("B4").numFmt=f;
+  a.getCell("A7").value=L("Tiền khả dụng đầu kỳ");a.getCell("B7").value={formula:"B5-B6"};["Tuần","Từ ngày","Tiền đầu tuần","Dự kiến thu","Dự kiến chi","Tiền cuối tuần"].forEach((t,i)=>{const c=a.getCell(11,i+1);c.value=L(t);c.font={bold:true}});
+  const T=(l,h)=>`SUMIFS('${LT}'!$G$6:$G$5005,'${LT}'!$B$6:$B$5005,"${l}",'${LT}'!$A$6:$A$5005,">="&B${h},'${LT}'!$A$6:$A$5005,"<"&B${h}+7)`;
+  for(let i=0;i<13;i++){const h=12+i;[i+1,{formula:i?`B${h-1}+7`:"B4"},{formula:i?`F${h-1}`:"B7"},{formula:T(L("Thu"),h)},{formula:T(L("Chi"),h)},{formula:`C${h}+D${h}-E${h}`}].forEach((v,j)=>a.getCell(h,j+1).value=v);a.getCell(h,2).numFmt=f}
+  a.getCell("A26").value=L("Bảng này tính theo ngày đã nhập, chưa tính khách trả trễ và khoản quá hạn. Trang web có tính.");a.columns.forEach((c,i)=>c.width=i?16:32);
+  b.getCell("A1").value=L("Lịch thu chi   |   Triệu đồng");b.getCell("A2").value=L("Mỗi dòng là một lần thu hoặc chi. Ghi số dương, chọn Thu hoặc Chi. Cột I đến K không bắt buộc.");
+  COT.forEach((t,i)=>{const c=b.getCell(5,i+1);c.value=L(t);c.font={bold:true};c.fill=nen;b.getColumn(i+1).width=i===2?30:17});
+  for(let i=0;i<Math.max(200,S.rows.length+50);i++){const h=6+i,r=S.rows[i];if(r)[D(r.ngay),L(r.loai),S0.dichTen?L(r.ten):r.ten||null,r.ma||null,X(r.so),X(r.da)??0,null,r.nguon||null,r.loai==="Chi"?L(r.nhom||doanNhom(r.ten||"")):null,r.loai==="Chi"?L(r.hoan?"Có":"Không"):null,r.loai==="Thu"?X(r.tre)??0:null].forEach((v,j)=>{if(v!=null)b.getCell(h,j+1).value=v});
+    b.getCell(h,7).value={formula:`IF(E${h}="","",E${h}-F${h})`};b.getCell(h,1).numFmt=f;[["B",L("Thu")+","+L("Chi")],["J",L("Có")+","+L("Không")]].forEach(([c,l])=>b.getCell(c+h).dataValidation={type:"list",allowBlank:true,formulae:[`"${l}"`]})}
   return new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 const itDong=matchMedia("(prefers-reduced-motion: reduce)");
 let tai=null;const trongKhung=!window.TU_HOST&&location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -797,7 +1996,7 @@ const TRANG=["chao","cuatoi","hoadon","congno","duyetchi","phieu","dubao","quy",
 /* luu=true thì thêm vào lịch sử, để nút quay lại của trình duyệt về đúng trang trước. */
 function mo1(t,luu=true){if(!TRANG.includes(t)||(t==="hoadon"&&!CO_AI))t=TK?"cuatoi":"chao";const cu=document.body.dataset.trang;document.body.dataset.trang=t;
   const con=["xoay","chia","viec"].includes(t);document.querySelectorAll("#ben a,#duoi a").forEach(a=>{const o=a.getAttribute("href")==="#"+(con&&a.closest("#duoi")?"dubao":t);if(o)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  $("duong").innerHTML=(con?`<a href="#dubao">Dự báo</a><span aria-hidden="true">/</span>`:"")+`<b>${TEN_TRANG[t]}</b>`;document.title=TEN_TRANG[t]+" | Trợ lý dòng tiền";if($("khungbd").classList.contains("to"))phongTo();
+  $("duong").innerHTML=(con?`<a href="#dubao">Dự báo</a><span aria-hidden="true">/</span>`:"")+`<b>${TEN_TRANG[t]}</b>`;document.title=L(TEN_TRANG[t])+" | "+L("Trợ lý dòng tiền");if($("khungbd").classList.contains("to"))phongTo();
   const oD=document.querySelector("#duoi [aria-current]");if(oD)$("duoi").scrollLeft=oD.offsetLeft-$("duoi").clientWidth/2+oD.offsetWidth/2;
   if(luu&&t!==cu)try{history.pushState({t},"","#"+t)}catch{try{history.pushState({t},"")}catch{}}
   if(t!==cu)diChuyen(t);if(t==="dubao"&&F)veCot(); // lúc ẩn không đo được chiều cao
@@ -818,10 +2017,10 @@ bam("ky","button",b=>{S.ky=+b.dataset.v;chia();luu();document.querySelector(`#ky
 bam("c-ds","button",b=>{const i=+b.dataset.i,j=i+ +b.dataset.d;[S.uu[i],S.uu[j]]=[S.uu[j],S.uu[i]];chia();luu();const n=document.querySelector(`#c-ds [data-i="${j}"][data-d="${b.dataset.d}"]`);(n?.disabled?document.querySelector(`#c-ds [data-i="${j}"]:not(:disabled)`):n)?.focus()});
 $("congty").oninput=e=>{S.ct=$("hd-congty").value=e.target.value;veCT();if(dl)viec();luu()};
 $("thu").addEventListener("input",e=>{if(e.target.id.startsWith("th"))thuSua[e.target.id.slice(2)]=e.target.value});
-bam("thu","[data-chep]",b=>{const t=$("th"+b.dataset.chep);chep(t.value,t)});$("chep-tt").onclick=()=>{const t=that(tomTat);$("tomtat").textContent=t;chep(t,$("tomtat"))};
-for(const[i,k]of[["d-ngay","start"],["d-tong","tong"],["d-han","han"],["d-du","du"]])$(i).onchange=e=>{const v=e.target.value.trim();S[k]=k==="start"?goNgay(v):so(v)??v;e.target.value=k==="start"?hienNgay(S[k]):nhap(S[k]);if(k==="tong"||k==="start")chotPhieu(S);thuSua={};tinh()};
+bam("thu","[data-chep]",b=>{const t=$("th"+b.dataset.chep);chep(t.value,t)});$("chep-tt").onclick=()=>{const t=L(that(tomTat));$("tomtat").textContent=t;chep(t,$("tomtat"))};
+for(const[i,k]of[["d-ngay","start"],["d-tong","tong"],["d-han","han"],["d-du","du"]])$(i).onchange=e=>{const v=e.target.value.trim();S[k]=k==="start"?goNgay(v):soGo(v)??v;e.target.value=k==="start"?hienNgay(S[k]):nhap(S[k]);if(k==="tong"||k==="start")chotPhieu(S);thuSua={};tinh()};
 document.querySelector("#bang").addEventListener("change",e=>{const k=e.target.dataset.k,r=S.rows.find(r=>r.id===e.target.closest("tr")?.dataset.id);if(!r||!k)return;let v=e.target.type==="checkbox"?e.target.checked:e.target.value.trim();
-  if(["so","da","tre"].includes(k)){if(k==="da"||(k==="so"&&r.loai==="Chi"))v=v.replace(/^[-−]\s*/,"");/* danh sách hiện khoản chi có dấu trừ nên nhiều người gõ theo */v=v===""?"":so(v)??v;e.target.value=nhap(v)}if(k==="ngay"){v=goNgay(v);e.target.value=hienNgay(v)}
+  if(["so","da","tre"].includes(k)){if(k==="da"||(k==="so"&&r.loai==="Chi"))v=v.replace(/^[-−]\s*/,"");/* danh sách hiện khoản chi có dấu trừ nên nhiều người gõ theo */v=v===""?"":soGo(v)??v;e.target.value=nhap(v)}if(k==="ngay"){v=goNgay(v);e.target.value=hienNgay(v)}
   const pd=daCoPhieu(S.phieu,r.id);if(pd&&(k==="loai"||["so","da"].includes(k)&&Math.round((so(v)||0)*TR)<pd)){e.target.value=["so","da"].includes(k)?nhap(r[k]):r[k];return bao(`Khoản này đã có phiếu ${tien(pd)}. Hãy hủy phiếu ở trang Thu chi trước`)}
   if(r.duyet==="duyet"&&["so","ten","loai"].includes(k)&&v!==r[k]){r.duyet="";bao("Khoản chi đã đổi nên cần duyệt lại")}r[k]=v;delete thuSua[r.id];delete S.chon[r.id];
   if(k==="ten"&&r.loai==="Chi"&&!r.nhom){const s=e.target.closest("tr").querySelector("[data-k=nhom]");if(s)s.value=doanNhom(v)}
@@ -831,7 +2030,7 @@ $("bao").lastElementChild.onclick=()=>{if(cu){S=luiVe(cu,S);cu=null;bang();tinh(
 bam("loc","button",b=>{loc=b.dataset.v;bang();tinh();document.querySelector(`#loc [data-v="${loc}"]`).focus()});$("tim").oninput=()=>{bang();tinh()};
 $("themthu").onclick=()=>them("Thu");$("themchi").onclick=()=>them("Chi");$("trong").onclick=trong;
 document.querySelectorAll("[data-nap]").forEach(b=>b.onclick=()=>TK?$("tep").click():moDN("dk",null));
-document.querySelectorAll("[data-mau-xl]").forEach(b=>{b.hidden=!window.TU_HOST;b.onclick=async()=>{try{const t=await fetch("mau/so-lieu-mau.xlsx");if(!t.ok)throw 0;await luuTep("so-lieu-mau.xlsx",await t.blob());bao("Đã tải so-lieu-mau.xlsx. Bấm “Nạp file” rồi chọn file đó")}catch{bao("Chưa tải được file mẫu. Hãy thử lại.")}}});
+document.querySelectorAll("[data-mau-xl]").forEach(b=>{b.hidden=!window.TU_HOST;b.onclick=async()=>{if(NN==="en"){bao("Đang tạo file…");try{const cu=dungMau;let b;batMau(true);try{b=await taoFile({...macDinh(),dichTen:true})}finally{batMau(cu)}await luuTep("cash-data-template.xlsx",b);bao("Đã tải file mẫu. Bấm “Nạp file” rồi chọn file đó")}catch(x){bao(x?.message?.startsWith("Cần có mạng")?x.message:"Chưa tải được file mẫu. Hãy thử lại.")}return}try{const t=await fetch("mau/so-lieu-mau.xlsx");if(!t.ok)throw 0;await luuTep("so-lieu-mau.xlsx",await t.blob());bao("Đã tải so-lieu-mau.xlsx. Bấm “Nạp file” rồi chọn file đó")}catch{bao("Chưa tải được file mẫu. Hãy thử lại.")}}});
 $("vidu").onclick=()=>thay({...macDinh(),ct:S.ct},"Đã mở số liệu ví dụ");
 /* ---- nạp file bất kỳ: file đúng mẫu đọc ngay tại trang, còn lại Python đọc rồi người dùng duyệt ---- */
 let choNap=[],hdCho=[],dangNap=null,henNap=0,XT=null;const LS_COT="tro-ly-kieu-cot",nhoCot=()=>{try{return JSON.parse(localStorage.getItem(LS_COT))||{}}catch{return{}}};
@@ -867,18 +2066,18 @@ function veXT(){const b=boToi(),chuaDu=so(b.tong)==null||!!XT.mau&&(XT.thay||!b.
   +(XT.sao_ke||chuaDu&&XT.ds.length?`<div><h3>${XT.sao_ke?"Số dư đọc được":XT.mau?"Số tiền theo file":"Còn thiếu để dự báo"}</h3><div class="xt-cot"><label>Tổng tiền đang có<small>Triệu đồng${XT.sao_ke?.ngay?", ngày "+hienNgay(XT.sao_ke.ngay):""}</small><input id="xt-tong" inputmode="decimal" value="${esc(nhap(XT.tong??(XT.sao_ke?XT.sao_ke.so_du/TR:"")))}"></label><label>Mức dự phòng<small>Số dư tối thiểu cần giữ</small><input id="xt-du" inputmode="decimal" value="${esc(nhap(XT.du??b.du))}"></label></div></div>`:"")
   +(XT.ds.length?`<div><div class="xt-hang dau"><input type="checkbox" id="xt-het" aria-label="Chọn tất cả"><span>Ngày</span><span>Loại</span><span>Đối tác, nội dung</span><span>Chứng từ</span><span>Số tiền</span></div><div id="xt-ds">${XT.ds.slice(0,300).map(hangXT).join("")}</div>${XT.ds.length>300?`<p class="phu">Còn ${XT.ds.length-300} khoản không hiện ở đây, đều đã đủ thông tin hoặc sẽ được bỏ qua nếu thiếu.</p>`:""}</div>`:XT.sao_ke?"":`<p class="phu">Chưa thấy khoản nào. Hãy chọn đúng cột ngày, đối tác và số tiền ở trên.</p>`);demXT()}
 function hangXT(k,i){const t=thieuX(k),l=x=>t.includes(x)?' class="thieu" aria-invalid="true"':"",TEN={ngay:"ngày",so:"số tiền",ten:"tên",loai:"loại thu hay chi"};
-  const y=[k.trung&&"Có thể đã có trong số liệu của bạn",t.length&&"Còn thiếu "+t.map(x=>TEN[x]).join(", "),k.canh,k.da>0&&"Đã trả trước "+sv(k.da*TR)+" triệu"].filter(Boolean);
+  const y=[k.trung&&"Có thể đã có trong số liệu của bạn",t.length&&"Thiếu "+t.map(x=>TEN[x]).join(", "),k.canh,k.da>0&&"Đã trả trước "+tien(k.da*TR)].filter(Boolean);
   return`<div class="xt-hang" data-i="${i}"><input type="checkbox" data-x="lay" aria-label="Lấy khoản này" ${k.lay?"checked":""} ${t.length?"disabled":""}><input data-x="ngay" aria-label="Ngày" placeholder="25/12/2026" value="${esc(hienNgay(k.ngay))}"${l("ngay")}><select data-x="loai" aria-label="Loại"${l("loai")}>${chonO([["","Chọn"],["Thu","Thu"],["Chi","Chi"]],k.loai)}</select><input data-x="ten" aria-label="Đối tác" value="${esc(k.ten)}"${l("ten")}><input data-x="ma" aria-label="Chứng từ" value="${esc(k.ma)}"><input data-x="so" aria-label="Số tiền, triệu đồng" inputmode="decimal" value="${esc(nhap(k.so))}"${l("so")}>${y.length?`<small>${esc(y.join(". "))}. ${esc(k.goc)}</small>`:""}</div>`}
 function demXT(){const n=XT.ds.filter(k=>k.lay).length,thieu=XT.ds.filter(k=>thieuX(k).length).length,nut=$("xt-nap");$("xt-dem").textContent=XT.ds.length?`Chọn ${n} trên ${XT.ds.length} khoản${thieu?`, ${thieu} khoản còn thiếu thông tin`:""}`:"";nut.hidden=false;nut.disabled=!n&&!XT.sao_ke;nut.textContent=n?`${XT.thay?"Thay bằng":"Nạp"} ${n} khoản`:XT.sao_ke?"Dùng số dư này":"Nạp";const h=$("xt-het"),dc=XT.ds.filter(k=>!thieuX(k).length).length;if(h){h.checked=!!n&&n===dc;h.indeterminate=!!n&&n<dc}}
-$("xt-than").addEventListener("change",e=>{const o=e.target,v=o.value.trim();if(o.id==="xt-tong"||o.id==="xt-du"){XT[o.id.slice(3)]=v===""?"":so(v)??v;return}
+$("xt-than").addEventListener("change",e=>{const o=e.target,v=o.value.trim();if(o.id==="xt-tong"||o.id==="xt-du"){XT[o.id.slice(3)]=v===""?"":soGo(v)??v;return}
   if(o.id==="xt-het"){XT.ds.forEach(k=>k.lay=o.checked&&!thieuX(k).length);$("xt-ds").innerHTML=XT.ds.slice(0,300).map(hangXT).join("");return demXT()}
-  if(o.dataset.x){const h=o.closest(".xt-hang"),i=+h.dataset.i,k=XT.ds[i],truoc=thieuX(k).length;if(o.dataset.x==="lay")k.lay=o.checked;else{k[o.dataset.x]=o.dataset.x==="so"?(so(v)??""):o.dataset.x==="ngay"?goNgay(v):v;const t=thieuX(k).length;k.lay=!t&&(k.lay||truoc>0);h.outerHTML=hangXT(k,i)}return demXT()}
+  if(o.dataset.x){const h=o.closest(".xt-hang"),i=+h.dataset.i,k=XT.ds[i],truoc=thieuX(k).length;if(o.dataset.x==="lay")k.lay=o.checked;else{k[o.dataset.x]=o.dataset.x==="so"?(soGo(v)??""):o.dataset.x==="ngay"?goNgay(v):v;const t=thieuX(k).length;k.lay=!t&&(k.lay||truoc>0);h.outerHTML=hangXT(k,i)}return demXT()}
   const b=o.closest("[data-i]");if(!b)return;const t=XT.trang[+b.dataset.i];if(o.dataset.cot!=null){t.cot=t.cot.map((x,c)=>c===+o.dataset.cot?v:x===v?"":x)}else if(o.dataset.c==="dung")t.dung=o.checked;else t[o.dataset.c]=o.dataset.c==="cong_ngay"?(v===""?null:+v):v;
   XT.moCot=true;$("xt-than").inert=true;$("xt-y").textContent="Đang đọc lại theo cách chọn mới…";guiNap({viec:"nap_cot",trang:XT.trang.map(({cot,loai,don_vi,cong_ngay,dung})=>({cot,loai,don_vi,cong_ngay,dung}))})});
 bam("xt-than","#xt-che button",b=>{XT.thay=!!b.dataset.v;chonLai();veXT();document.querySelector(`#xt-che [data-v="${b.dataset.v}"]`).focus()});
 const dongNap=()=>{if(dangNap?.url)URL.revokeObjectURL(dangNap.url);if(dangNap?.so)guiST("setComponentValue",{dataType:"json",value:{so:Date.now()+"-"+ ++soTin,viec:"huy"}});dangNap=XT=null;clearTimeout(henNap)};
 $("xt-huy").onclick=()=>{dongNap();napTiep()};$("xt").addEventListener("cancel",e=>{e.preventDefault();$("xt-huy").click()});
-$("xt-nap").onclick=()=>{const ds=XT.ds.filter(k=>k.lay&&!thieuX(k).length),sk=XT.sao_ke,tong=so($("xt-tong")?.value??""),du=so($("xt-du")?.value??"");if(sk&&tong==null){$("xt-y").textContent="Hãy điền số tiền đang có.";return}
+$("xt-nap").onclick=()=>{const ds=XT.ds.filter(k=>k.lay&&!thieuX(k).length),sk=XT.sao_ke,tong=soGo($("xt-tong")?.value??""),du=soGo($("xt-du")?.value??"");if(sk&&tong==null){$("xt-y").textContent="Hãy điền số tiền đang có.";return}
   if(XT.trang.length&&ds.length){const n=nhoCot();for(const t of XT.trang)if(t.dung)n[t.dau_van]={cot:t.cot,loai:t.loai,don_vi:t.don_vi,cong_ngay:t.cong_ngay};try{localStorage.setItem(LS_COT,JSON.stringify(Object.fromEntries(Object.entries(n).slice(-30))))}catch{}}
   if(!chuyenBo(false))return;const m=JSON.parse(JSON.stringify(S)),ten=dangNap.ten;if(tong!=null&&$("xt-tong")){m.tong=tong;chotPhieu(m)}if(du!=null&&$("xt-du"))m.du=du;if(XT.mau&&$("xt-tong")){m.start=XT.mau.start||m.start;m.han=XT.mau.han}if(m.han===""||m.han==null)m.han=0;const thayHet=XT.thay;if(thayHet){m.mau=false;m.rows=[];m.phieu=[];m.nkd=[];m.chon={}}
   for(const k of ds)m.rows.push({id:"n"+Math.random().toString(36).slice(2,11),ngay:k.ngay,loai:k.loai,ten:k.ten.trim(),ma:k.ma.trim(),so:k.so,da:k.da||"",tre:"",hoan:false,nhom:k.loai==="Chi"?doanNhom(k.ten):"",nguon:ten,...k.them});
@@ -893,7 +2092,7 @@ const CO_AI=!!window.TU_HOST&&parent!==window,MAU=["1-thep.pdf","2-xang-dau.png"
 let moSua=null,choDoc=[],dangDoc=null,henHD=0,soTin=0,loiHD=[],moHD=null;
 const guiST=(type,d)=>parent.postMessage({isStreamlitMessage:true,type:"streamlit:"+type,...d},location.origin);
 const guiPy=d=>{dangDoc.so=Date.now()+"-"+ ++soTin;clearTimeout(henHD);henHD=setTimeout(()=>xongHD("Mất kết nối khi đang đọc. Hãy thử lại."),200000);guiST("setComponentValue",{dataType:"json",value:{so:dangDoc.so,phien:dangDoc.id,...d}})};
-const soDong=v=>{v=String(v??"").replace(/[\s.,₫đ]/gi,"");return/^\d+$/.test(v)?+v:null},hienDong=v=>v==null||v===""?"":typeof v==="number"?String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,"."):v;
+const soDong=v=>{v=String(v??"").replace(/[\s.,₫đ]/gi,"");return/^\d+$/.test(v)?+v:null},hienDong=v=>v==null||v===""?"":typeof v==="number"?String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,NN==="en"?",":"."):v;
 const hdThieu=h=>[!String(h.ten).trim()&&"tên",!(soDong(h.so)>0)&&"số tiền",sang(h.ngay)==null&&"ngày trả"].filter(Boolean);
 const veChay=()=>{const o=$("hd-chay");o.hidden=!dangDoc;if(dangDoc)o.innerHTML=`<strong>Đang đọc ${esc(dangDoc.ten)}${choDoc.length?`, còn ${choDoc.length} tài liệu`:""}</strong><ol>${dangDoc.buoc.map(b=>`<li>${esc(b)}</li>`).join("")}</ol><button id="hd-dung">Dừng</button>`;$("hd-loi").innerHTML=loiHD.map(l=>`<p class="hdloi">${esc(l)}</p>`).join("");$("hd-chon").disabled=$("hd-mau").disabled=!!dangDoc||!$("hd-tat").hidden};
 const b64=b=>new Promise((k,l)=>{const f=new FileReader;f.onload=()=>k(f.result.split(",")[1]);f.onerror=l;f.readAsDataURL(b)});
@@ -929,10 +2128,10 @@ const daSua=h=>Object.entries(h.goc0||{}).filter(([k,v])=>v!==h[k]).map(([k,v])=
 const ghiNK=(ds,kq)=>{S.nk=[...ds.map(h=>({...h,kq,luc:Date.now(),khac:!!h.dx&&DX[h.dx.de_xuat][1]!==kq})),...(S.nk||[])].slice(0,500)};
 function veTongHD(){const nk=S.nk||[],tat=[...(S.hd||[]),...nk],n=tat.length,sach=tat.filter(h=>h.sach0??!h.xem.length).length,g=tat.filter(h=>h.giay>0),o=$("hd-tk"),l=$("hd-nk");o.hidden=!n;l.hidden=!nk.length;
   if(n)o.innerHTML=`Đã đọc ${n} hóa đơn: ${sach} hợp lệ, ${n-sach} cần xem${tat.some(h=>h.cho&&!h.kq)?`, trong đó ${tat.filter(h=>h.cho&&!h.kq).length} đang chờ trả lời`:""}.${g.length?` <span>Trung bình ${Math.max(1,Math.round(g.reduce((a,h)=>a+h.giay,0)/g.length))} giây mỗi tờ.</span>`:""}`;
-  if(nk.length)l.innerHTML=`<summary>Nhật ký duyệt (${nk.length})</summary><div><ul>${nk.slice(0,50).map(h=>`<li>${esc([h.kq,h.ten,h.ma].filter(Boolean).join(", "))}, ${esc(new Date(h.luc).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}${daSua(h).length?`. Đã sửa ${esc(daSua(h).join(", "))}`:""}${h.khac?`. Khác với AI (${esc(DX[h.dx.de_xuat][0].toLowerCase())})`:""}</li>`).join("")}</ul></div>`}
-async function excelHD(){await thuVien();const wb=new ExcelJS.Workbook,a=wb.addWorksheet("Hóa đơn",{views:[{state:"frozen",ySplit:1}]}),D=s=>sang(s)==null?null:new Date(sang(s)*864e5);
-  a.columns=[["Trạng thái",14],["Loại",8],["Đối tác",34],["Số hóa đơn",14],["Ngày lập",12],["Hạn trả",12],["Tiền trước thuế",18],["Thuế",16],["Tổng thanh toán",18],["Loại tiền",10],["Mã số thuế bên bán",18],["Điểm cần xem",60],["AI đề xuất",22],["Lý do của AI",60],["Đã sửa tay",40],["File",24]].map(([header,width])=>({header,width}));a.getRow(1).font={bold:true};
-  for(const h of[...(S.hd||[]).map(h=>({...h,kq:h.cho?"Chờ trả lời":"Chờ duyệt"})),...(S.nk||[])])a.addRow([h.kq,h.loai,h.ten,h.ma,D(h.lap),D(h.ngay),h.truoc??null,h.thue??null,soDong(h.so),h.tt0||"",h.mst||"",h.xem.map(x=>x.noi_dung).join("; "),h.dx?DX[h.dx.de_xuat][0]:"",h.dx?.ly_do||"",daSua(h).join(", "),h.tep]);
+  if(nk.length)l.innerHTML=`<summary>Nhật ký duyệt (${nk.length})</summary><div><ul>${nk.slice(0,50).map(h=>`<li>${esc([h.kq,h.ten,h.ma].filter(Boolean).join(", "))}, ${esc(new Date(h.luc).toLocaleString(GIO(),{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}${daSua(h).length?`. Đã sửa ${esc(daSua(h).join(", "))}`:""}${h.khac?`. Khác với AI (${esc(DX[h.dx.de_xuat][0].toLowerCase())})`:""}</li>`).join("")}</ul></div>`}
+async function excelHD(){await thuVien();const wb=new ExcelJS.Workbook,a=wb.addWorksheet(L("Hóa đơn"),{views:[{state:"frozen",ySplit:1}]}),D=s=>sang(s)==null?null:new Date(sang(s)*864e5);
+  a.columns=[["Trạng thái",14],["Loại",8],["Đối tác",34],["Số hóa đơn",14],["Ngày lập",12],["Hạn trả",12],["Tiền trước thuế",18],["Thuế",16],["Tổng thanh toán",18],["Loại tiền",10],["Mã số thuế bên bán",18],["Điểm cần xem",60],["AI đề xuất",22],["Lý do của AI",60],["Đã sửa tay",40],["File",24]].map(([h,width])=>({header:L(h),width}));a.getRow(1).font={bold:true};
+  for(const h of[...(S.hd||[]).map(h=>({...h,kq:h.cho?"Chờ trả lời":"Chờ duyệt"})),...(S.nk||[])])a.addRow([L(h.kq),L(h.loai),h.ten,h.ma,D(h.lap),D(h.ngay),h.truoc??null,h.thue??null,soDong(h.so),h.tt0||"",h.mst||"",h.xem.map(x=>L(x.noi_dung)).join("; "),h.dx?L(DX[h.dx.de_xuat][0]):"",h.dx?.ly_do||"",daSua(h).map(L).join(", "),h.tep]);
   for(const i of[5,6])a.getColumn(i).numFmt="dd/mm/yyyy";for(const i of[7,8,9])a.getColumn(i).numFmt="#,##0";a.autoFilter="A1:P1";
   return new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 /* Đề xuất của agent chỉ là gợi ý: mọi thay đổi số liệu đều do người dùng bấm. */
@@ -984,6 +2183,9 @@ function veKhung(){const toi=R0.dataset.theme==="dark";$("mau").innerHTML=ic(toi
   $("che").innerHTML=ic(che?"mattat":"mat");$("che").dataset.ten=che?"Hiện số tiền":"Che số tiền";$("che").setAttribute("aria-label",$("che").dataset.ten);$("che").setAttribute("aria-pressed",che);
   const g=hop1.matches||!!gd.gon;document.body.classList.toggle("gon",g);$("thugon").setAttribute("aria-expanded",!g);$("thugon").dataset.ten=g?"Mở rộng":"Thu gọn";$("thugon").setAttribute("aria-label",g?"Mở rộng thanh bên":"Thu gọn thanh bên")}
 $("mau").onclick=()=>{gd.theme=R0.dataset.theme=R0.dataset.theme==="dark"?"light":"dark";luuGD();veKhung();if(F&&dl)veCot()};
+const veNgu=()=>{const en=NN==="en",o=$("ngu");o.innerHTML=`<span ${en?"":'class="chon"'}>VI</span><span ${en?'class="chon"':""}>EN</span>`;o.setAttribute("aria-label",en?"Chuyển sang tiếng Việt":"Switch to English");o.title=en?"Chuyển sang tiếng Việt":"Switch to English"};
+/* Đổi ngôn ngữ: chữ cố định do lớp dịch đổi, số và ngày thì vẽ lại. Số liệu đã lưu không đổi. */
+$("ngu").onclick=()=>{batDich(false);NN=gd.nn=NN==="en"?"vi":"en";luuGD();R0.lang=NN;nhoDich.clear();khoaT="";veNgu();veKhung();bang();tinh();veHD();mo1(document.body.dataset.trang,false);if(NN==="en")batDich(true)};veNgu();
 $("che").onclick=()=>{gd.che=che=!che;luuGD();veKhung();bang();tinh();veHD()};
 $("thugon").onclick=()=>{document.body.classList.add("truot");gd.gon=!document.body.classList.contains("gon");luuGD();veKhung()};hop1.addEventListener("change",veKhung);veKhung();
 const luuTep=async(ten,b)=>{if(tai)return tai.save({filename:ten,data:b});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=ten;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
@@ -993,10 +2195,10 @@ bam("kieu","button",b=>{kieuBD=b.dataset.v;veCot();diChuyen("bieudo");document.q
 bam("tam","button",b=>{soT=+b.dataset.v;const x=tuanDangXem()-1;dauT=Math.max(0,Math.min(13-soT,soT===13?0:x-Math.floor(soT/2)));veCot();document.querySelector(`#tam [data-v="${soT}"]`).focus()});
 $("lui").onclick=()=>{dauT=Math.max(0,dauT-1);veCot()};$("toi").onclick=()=>{dauT=Math.min(13-soT,dauT+1);veCot()};$("phong").onclick=phongTo;
 $("tai-anh").onclick=async()=>{try{const g=$("bieudo").querySelector("svg"),{W,H,L,bw}=BD,u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(g).replace("<svg ",`<svg width="${W}" `)],{type:"image/svg+xml"})),i=new Image;await new Promise((k,l)=>{i.onload=k;i.onerror=l;i.src=u});
-  const k=document.createElement("canvas"),c=k.getContext("2d");k.width=W*2;k.height=(H+96)*2;c.scale(2,2);c.fillStyle=mau("mat");c.fillRect(0,0,W,H+96);c.fillStyle=mau("chu");c.font='600 16px "Be Vietnam Pro",sans-serif';c.fillText($("kl").textContent,16,26,W-32);c.font='13px "Be Vietnam Pro",sans-serif';c.fillStyle=mau("chu2");c.fillText($("bd-y").textContent+(S.vidu?". Số liệu ví dụ":"")+`. Mức dự phòng ${tien(dl.du)}`,16,46,W-32);c.drawImage(i,0,54,W,H);URL.revokeObjectURL(u);
-  c.textAlign="center";F.tuan.slice(dauT,dauT+soT).forEach((t,j)=>{c.fillText("T"+t.so,L+(j+.5)*bw,H+72);if(bw>40)c.fillText(ng(t.tu),L+(j+.5)*bw,H+88)});
+  const k=document.createElement("canvas"),c=k.getContext("2d");k.width=W*2;k.height=(H+96)*2;c.scale(2,2);c.fillStyle=mau("mat");c.fillRect(0,0,W,H+96);c.fillStyle=mau("chu");c.font='600 16px "Be Vietnam Pro",sans-serif';c.fillText(L($("kl").textContent),16,26,W-32);c.font='13px "Be Vietnam Pro",sans-serif';c.fillStyle=mau("chu2");c.fillText([$("bd-y").textContent,S.vidu?"Số liệu ví dụ":"",`Mức dự phòng ${tien(dl.du)}`].filter(Boolean).map(L).join(". "),16,46,W-32);c.drawImage(i,0,54,W,H);URL.revokeObjectURL(u);
+  c.textAlign="center";F.tuan.slice(dauT,dauT+soT).forEach((t,j)=>{c.fillText((NN==="en"?"W":"T")+t.so,L+(j+.5)*bw,H+72);if(bw>40)c.fillText(ng(t.tu),L+(j+.5)*bw,H+88)});
   await luuTep(`Bieu do dong tien ${iso(dl.bd)}.png`,await new Promise(r=>k.toBlob(r,"image/png")));bao("Đã tải ảnh biểu đồ")}catch{bao("Chưa tải được ảnh. Hãy thử lại.")}};
-$("tai-csv").onclick=async()=>{const n=x=>svT(x).replace(/\./g,"");try{await luuTep(`Du bao 13 tuan ${iso(dl.bd)}.csv`,new Blob(["\ufeff"+[["Tuần","Từ ngày","Đến ngày","Đầu tuần (triệu)","Thu vào","Chi ra","Cuối tuần","Thấp nhất","Tình trạng"],...F.tuan.map(t=>[t.so,nv(t.tu),nv(t.tu+6),n(t.dau),n(t.thu),n(t.chi),n(t.cuoi),n(t.thap),tinhTrang(t.thap,dl.du)])].map(r=>r.join(";")).join("\r\n")],{type:"text/csv"}));bao("Đã tải bảng 13 tuần")}catch{bao("Chưa tải được file. Hãy thử lại.")}};
+$("tai-csv").onclick=async()=>{const en=NN==="en",n=x=>svT(x).replace(en?/,/g:/\./g,"");try{await luuTep(`Du bao 13 tuan ${iso(dl.bd)}.csv`,new Blob(["\ufeff"+[["Tuần","Từ ngày","Đến ngày","Đầu tuần (triệu)","Thu vào","Chi ra","Cuối tuần","Thấp nhất","Tình trạng"],...F.tuan.map(t=>[t.so,nv(t.tu),nv(t.tu+6),n(t.dau),n(t.thu),n(t.chi),n(t.cuoi),n(t.thap),tinhTrang(t.thap,dl.du)])].map(r=>r.map(L).join(en?",":";")).join("\r\n")],{type:"text/csv"}));bao("Đã tải bảng 13 tuần")}catch{bao("Chưa tải được file. Hãy thử lại.")}};
 bam("xep","button",b=>{const k=b.dataset.k;xep=xep.k!==k?{k,h:1}:xep.h>0?{k,h:-1}:{k:"",h:1};bang();tinh()});
 /* Tìm nhanh: trang, tuần, khoản thu chi, hóa đơn chờ duyệt */
 const kd=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");let kqTim=[],chonTim=0;
@@ -1005,7 +2207,7 @@ function timLenh(){const q=kd($("lenh-o").value.trim()),x=[];for(const t of TRAN
   if(q){if(dl&&F)for(const t of F.tuan)x.push(["lich",`Tuần ${t.so}, từ ${nv(t.tu)}`,`Thấp nhất ${sv(t.thap)}`,()=>{mo1("dubao");soT=13;dauT=0;moTuan=false;$("tuan").children.length!==13&&veCot();$("tuan").children[t.so-1].click()}]);
     for(const r of S.rows)x.push([r.loai==="Thu"?"thu":"chi",[r.ten||"Chưa có tên",r.ma].filter(Boolean).join(", "),so(r.so)==null?"":(r.loai==="Thu"?"+":"−")+sv((so(r.so)-(so(r.da)||0))*TR),()=>{mo1("solieu");loc="";$("tim").value="";suaDong(r.id)}]);
     if(CO_AI)for(const h of S.hd||[])x.push(["hd",[h.ten,h.ma].filter(Boolean).join(", "),"Chờ duyệt",()=>{mo1("hoadon");moHD=h.id;veHD()}])}
-  kqTim=x.filter(r=>q.split(/\s+/).every(w=>kd(r[1]).includes(w))).slice(0,30);chonTim=0;veLenh()}
+  kqTim=x.filter(r=>q.split(/\s+/).every(w=>kd(r[1]+" "+L(r[1])).includes(w))).slice(0,30);chonTim=0;veLenh()}
 function veLenh(){$("lenh-ds").innerHTML=kqTim.map((r,i)=>`<li role="option" id="lk${i}" data-i="${i}" aria-selected="${i===chonTim}">${ic(r[0],"n")}<b>${esc(r[1])}</b><span>${r[2]}</span></li>`).join("")||'<li class="khong">Không tìm thấy. Thử tên khách, số hóa đơn hoặc số tuần.</li>';$("lenh-o").setAttribute("aria-activedescendant",kqTim.length?"lk"+chonTim:"");$("lk"+chonTim)?.scrollIntoView({block:"nearest"})}
 const moLenh=()=>{if($("lenh").open||document.body.dataset.trang==="chao")return;$("lenh-o").value="";$("lenh").showModal();timLenh()},chayLenh=i=>{const r=kqTim[i];if(!r)return;$("lenh").close();r[3]()};
 $("mo-tim").onclick=moLenh;$("lenh-o").oninput=timLenh;$("lenh").onclick=e=>{if(e.target===$("lenh"))$("lenh").close();const l=e.target.closest("li[data-i]");if(l)chayLenh(+l.dataset.i)};
@@ -1046,7 +2248,7 @@ function veQuy(){const nay=homNay(),bd=sang(S.start)??nay,{ds,bo}=khoanQuy([...h
   <div class="bang q-2"><h3>Nhận xét</h3><ul class="q-ds nx">${nx.map(([i,m,a,b])=>`<li>${qIc(i,m)}<span>${esc(a)}<small>${esc(b)}</small></span></li>`).join("")||"<li><span></span><span>Chưa đủ số liệu để nhận xét.</span></li>"}</ul></div>
   <div class="bang q-2"><h3>Khoản gần nhất trong quý</h3><ul class="q-ds">${gan.map(x=>`<li>${x.chi?qIc(...Q_NHOM[x.nhom]):qIc("thu")}<span>${esc(x.ten)}<small>${nv(x.ngay)}${x.chi?", "+x.nhom.toLowerCase():""}</small></span><b class="${x.chi?"":"vao"}">${x.chi?"−":"+"}${sv(x.da)}${x.con>0?`<small>còn ${sv(x.con)}</small>`:""}</b></li>`).join("")||"<li><span></span><span>Chưa ghi khoản nào đã thu, đã trả.</span></li>"}</ul></div>`;
   $("q-cach").textContent="Khoản có phiếu thu, chi được tính theo ngày trên phiếu. Khoản khác tính theo ngày đến hạn."+(S.vidu?" Các tháng trước trong bộ ví dụ là số liệu hư cấu, không nằm trong trang Số liệu.":" Muốn xem lại các quý cũ, hãy giữ các khoản đã xong trong trang Số liệu.")}
-const sv1=x=>String(Math.round(x*10)/10).replace(".",",");
+const sv1=x=>String(Math.round(x*10)/10).replace(".",NN==="en"?".":",");
 $("q-chon").onchange=e=>{quyXem=+e.target.value;veQuy();diChuyen("quy")};
 /* ---- chat trả lời tự động ---- */
 /* Câu trả lời viết sẵn, chạy ngay trong trang: không gọi AI, không gửi câu hỏi đi đâu. Con số lấy từ phép tính của trang. */
@@ -1065,9 +2267,11 @@ const CAU=[
   ["Số liệu lưu ở đâu?","luu o dau|luu|bao mat|an toan|rieng tu|mat khau|mat so lieu",()=>["Trong trình duyệt bạn đang dùng. Xóa dữ liệu trình duyệt là mất, nên hãy tải ra Excel để giữ. Đây là bản demo, đừng dùng mật khẩu thật.","solieu","Mở Số liệu"]],
   ["Trang có chuyển tiền không?","chuyen tien|chuyen khoan|thanh toan|ngan hang|ghi chi|ghi thu",()=>["Không. Bạn tự chuyển ở ngân hàng, rồi vào trang Thu chi bấm Ghi chi hoặc Ghi thu để số dư đổi theo.","phieu","Mở Thu chi"]],
   ["Xuất báo cáo ở đâu?","bao cao|xuat|in ra|pdf|tong ket|quy nay|quy truoc",()=>["Trang Dự báo và Tổng kết quý đều có nút Xuất Excel và Xuất PDF.","quy","Mở Tổng kết quý"]]];
+/* Từ khóa tiếng Anh, theo đúng thứ tự của CAU. */
+const KHOA_ANH=["which week|run short|runs short|short of cash|shortage|lowest|enough cash|run out", "who owes|owe|owes|overdue|debts", "approval|approve|pending|to pay|upcoming payments", "start|begin|sign up|sign in|how to use|getting started", "what if|options|solve|fix|balance cash flow", "remind|reminder|letter|chase", "load|upload|file|files|import|excel|csv|word", "invoice|invoices|scan|photo", "calculated|calculate|accurate|formula|forecast", "stored|store|saved|privacy|private|security|safe|password", "move money|transfer|bank|pay for me|payment", "report|reports|export|print|pdf|quarter"];
 const khongDau=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
 /* Chọn câu có tổng độ dài từ khóa trùng lớn nhất; không trùng thì nói thẳng là chưa có. */
-function timCau(s){const k=khongDau(s);let hay=null,diem=0;for(const c of CAU){const d=khongDau(c[0])===k?999:c[1].split("|").reduce((a,x)=>a+(RegExp("\\b"+x+"\\b").test(k)?x.length:0),0);if(d>diem){diem=d;hay=c}}return hay}
+function timCau(s){const k=khongDau(s);let hay=null,diem=0;for(const[i,c]of CAU.entries()){const d=[c[0],L(c[0])].some(x=>khongDau(x)===k)?999:(c[1]+"|"+KHOA_ANH[i]).split("|").reduce((a,x)=>a+(RegExp("\\b"+x+"\\b").test(k)?x.length:0),0);if(d>diem){diem=d;hay=c}}return hay}
 let chuDe="Nhắn từ trang web",daHoi=new Set,luotChat=0;var chatCua;
 const cuonChat=()=>{$("nhan-ds").scrollTop=1e6},bongBong=(l,s)=>{const p=document.createElement("p");p.className=l;p.textContent=s;$("nhan-ds").append(p);cuonChat();return p};
 function goiCau(het){$("nhan-ds").querySelector(".nhan-goi")?.remove();const o=document.createElement("div");o.className="nhan-goi";let ds=CAU.filter(c=>!daHoi.has(c[0]));if(!ds.length){daHoi.clear();ds=CAU}const n=daHoi.size?3:5;
@@ -1080,7 +2284,7 @@ function traLoi(hoi,c){const luot=++luotChat;$("nhan-ds").querySelectorAll(".nha
     else{bongBong("b-den","Mình chưa có sẵn câu trả lời cho câu này. Bạn chọn một câu bên dưới, hoặc nhắn cho nhóm.");$("nhan-o").value=hoi}
     goiCau()},itDong.matches?0:550)}
 /* Đổi tài khoản hoặc đổi bộ số liệu thì xóa đoạn chat, để số của người này không hiện cho người khác. */
-function moiChat(){const k=(TK?.id||"")+"|"+!!S.vidu;if(chatCua===undefined||chatCua===k)return;chatCua=k;luotChat++;daHoi.clear();$("nhan-o").value=$("nhan-cau").value="";$("nhan-ds").innerHTML="";bongBong("b-den","Chào bạn! Bạn muốn hỏi gì? Chọn một câu mẫu bên dưới.");goiCau()}
+function moiChat(){const k=(TK?.id||"")+"|"+!!S.vidu+"|"+NN;if(chatCua===undefined||chatCua===k)return;chatCua=k;luotChat++;daHoi.clear();$("nhan-o").value=$("nhan-cau").value="";$("nhan-ds").innerHTML="";bongBong("b-den","Chào bạn! Bạn muốn hỏi gì? Chọn một câu mẫu bên dưới.");goiCau()}
 function cheDoNhom(b){$("nhan-form").hidden=!b;$("nhan-hoi").hidden=b;$("nhan-phu").textContent=b?"Nhắn cho nhóm qua email":"Chọn câu mẫu hoặc tự nhập";cuonChat()}
 function moNhan(mo,nhom=false){$("nhan").hidden=!mo;$("nhan-mo").setAttribute("aria-expanded",mo);if(mo)cheDoNhom(nhom);const o=!mo?$("nhan-mo"):matchMedia("(pointer: coarse)").matches?$("nhan-dong"):$(nhom?"nhan-o":"nhan-cau");o.focus({preventScroll:true})}
 document.querySelectorAll("[data-nhan]").forEach(b=>b.onclick=()=>b.id==="nhan-mo"?moNhan($("nhan").hidden):moNhan(true,true));$("nhan-dong").onclick=()=>moNhan(false);
@@ -1097,26 +2301,26 @@ $("nhan-form").onsubmit=e=>{e.preventDefault();guiNhan(true)};$("nhan-khac").onc
 /* ---- xuất báo cáo ---- */
 const tr6=x=>Math.round(x/1e5)/10,ngayX=n=>new Date(n*864e5);
 async function baoCao(quy){await thuVien();const wb=new ExcelJS.Workbook,bo=tenBo(),
-  tt=(ten,cot,ds,dk={})=>{const w=wb.addWorksheet(ten,{views:[{state:"frozen",ySplit:1}]});w.columns=cot.map(([header,width])=>({header,width}));w.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0F3B2E"}}});ds.forEach(d=>w.addRow(d));for(const[i,f]of Object.entries(dk))w.getColumn(+i).numFmt=f;return w},S1="#,##0.0",N="dd/mm/yyyy";
+  tt=(ten,cot,ds,dk={})=>{const w=wb.addWorksheet(L(ten),{views:[{state:"frozen",ySplit:1}]});w.columns=cot.map(([h,width])=>({header:L(h),width}));w.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0F3B2E"}}});ds.forEach(d=>w.addRow(d.map(L)));for(const[i,f]of Object.entries(dk))w.getColumn(+i).numFmt=f;return w},S1="#,##0.0",N="dd/mm/yyyy";
   if(quy){const k=KQ,t=k.truoc;tt("Tổng kết",[["Chỉ số (triệu đồng)",38],[tenQuy(k.q),18],[tenQuy(k.q-1),18]],[["Đã thu",tr6(k.daThu),t?tr6(t.daThu):null],["Đã chi",tr6(k.daChi),t?tr6(t.daChi):null],["Dòng tiền ròng",tr6(k.rong),t?tr6(t.rong):null],["Khách phải trả trong quý",tr6(k.thu),t?tr6(t.thu):null],["Phải chi trong quý",tr6(k.chi),t?tr6(t.chi):null],[],["Nguồn",bo],["Tình trạng",k.xong?"Quý đã kết thúc":`Quý còn ${k.conNgay} ngày`],["Cách tính","Có phiếu thu, chi thì theo ngày trên phiếu, còn lại theo ngày đến hạn"]],{2:S1,3:S1});
     tt("Từng tháng",[["Tháng",12],["Đã thu",16],["Đã chi",16],["Chênh lệch",16]],k.thang.map(m=>[`${m.m%12+1}/${Math.floor(m.m/12)}`,tr6(m.daThu),tr6(m.daChi),tr6(m.rong)]),{2:S1,3:S1,4:S1});
     tt("Nhóm chi",[["Nhóm",22],["Đã chi",16],["Tỷ lệ",12]],k.nhom.map(([n,x])=>[n,tr6(x),x/k.daChi]),{2:S1,3:"0.0%"});
     tt("Các khoản",[["Ngày",14],["Loại",8],["Nội dung",34],["Số hóa đơn, phiếu",18],["Nhóm",18],["Số tiền",14],["Đã thu, đã trả",16],["Còn lại",14]],k.ds.map(x=>[ngayX(x.ngay),x.chi?"Chi":"Thu",x.ten,x.ma,x.nhom,tr6(x.so),tr6(x.da),tr6(x.con)]),{1:N,6:S1,7:S1,8:S1})}
-  else{const d=F.day;tt("Tóm tắt",[["Chỉ số (triệu đồng)",38],["Giá trị",34]],[["Tiền dùng được",tr6(dl.kd)],["Số dư thấp nhất 13 tuần",tr6(d.thap)],["Tuần thấp nhất",d.so],["Mức dự phòng",tr6(dl.du)],["Thiếu so với dự phòng",tr6(F.hut)],[],["Tính từ ngày",nv(dl.bd)],["Trường hợp",KB[S.kb]],["Phương án đang thử",pa.map(p=>p.ten).join("; ")||"Không"],["Nguồn",bo]]);
+  else{const d=F.day;tt("Tóm tắt",[["Chỉ số (triệu đồng)",38],["Giá trị",34]],[["Tiền dùng được",tr6(dl.kd)],["Số dư thấp nhất 13 tuần",tr6(d.thap)],["Tuần thấp nhất",d.so],["Mức dự phòng",tr6(dl.du)],["Thiếu so với dự phòng",tr6(F.hut)],[],["Tính từ ngày",nv(dl.bd)],["Trường hợp",KB[S.kb]],["Phương án đang thử",pa.map(p=>L(p.ten)).join("; ")||"Không"],["Nguồn",bo]]);
     tt("13 tuần",[["Tuần",8],["Từ ngày",13],["Đến ngày",13],["Đầu tuần",14],["Thu vào",14],["Chi ra",14],["Cuối tuần",14],["Thấp nhất",14],["Tình trạng",18]],F.tuan.map(t=>[t.so,ngayX(t.tu),ngayX(t.tu+6),tr6(t.dau),tr6(t.thu),tr6(t.chi),tr6(t.cuoi),tr6(t.thap),tinhTrang(t.thap,dl.du)]),{2:N,3:N,4:S1,5:S1,6:S1,7:S1,8:S1});
     tt("Các khoản",[["Tuần",8],["Ngày dự kiến",14],["Loại",8],["Nội dung",34],["Số hóa đơn",14],["Số tiền",14]],F.tuan.flatMap(t=>t.ds.map(([n,k,x])=>[t.so,ngayX(n),k.loai,k.ten,k.ma,tr6(x)])),{2:N,6:S1})}
   return new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 document.querySelectorAll("[data-xuat]").forEach(b=>{if(trongKhung)b.remove();else b.onclick=async()=>{const quy=!!b.closest("#quy");if(b.dataset.xuat==="pdf"){bao("Trong hộp thoại in, chọn “Lưu dưới dạng PDF”");setTimeout(()=>print(),350);return}
   bao("Đang tạo file…");try{await luuTep(quy?`Tong ket quy ${KQ.q%4+1}-${Math.floor(KQ.q/4)}.xlsx`:`Bao cao du bao ${iso(dl.bd)}.xlsx`,await baoCao(quy));bao("Đã tạo file Excel")}catch(x){bao(x?.message?.startsWith("Cần có mạng")?x.message:"Chưa tạo được file. Hãy thử lại.")}}});
 /* Khi in: nền sáng, khổ ngang, biểu đồ vẽ lại theo bề rộng giấy; in xong trả lại như cũ. */
-let cuIn=null;addEventListener("beforeprint",()=>{if(cuIn)return;cuIn=R0.dataset.theme;R0.dataset.theme="light";$("in-nguon").textContent=`${tenBo()}, xuất ngày ${new Date().toLocaleDateString("vi-VN")}`;R0.classList.add("in");if(F&&dl)veCot();if(!$("quy").hidden)veQuy()});
+let cuIn=null;addEventListener("beforeprint",()=>{if(cuIn)return;cuIn=R0.dataset.theme;R0.dataset.theme="light";$("in-nguon").textContent=`${tenBo()}, xuất ngày ${new Date().toLocaleDateString(GIO())}`;R0.classList.add("in");if(F&&dl)veCot();if(!$("quy").hidden)veQuy()});
 addEventListener("afterprint",()=>{if(!cuIn)return;R0.dataset.theme=cuIn;cuIn=null;R0.classList.remove("in");if(F&&dl)veCot()});
 /* ---- chuyển động ---- */
 /* Chạy khi mở trang hoặc đổi quý, không chạy lại mỗi lần sửa số. */
 function diChuyen(t){if(itDong.matches||R0.classList.contains("in"))return;const o=$(t);if(!o)return;
   for(const e of[o,$("bieudo")]){e.classList.remove("dong");void e.offsetWidth;e.classList.add("dong");clearTimeout(e.hDong);e.hDong=setTimeout(()=>e.classList.remove("dong"),2200)} // gỡ ra để biểu đồ luôn hiện, kể cả khi trình duyệt tạm ngừng vẽ
-  if(!che)o.querySelectorAll(".so,.q-so").forEach(e=>{const n=e.firstChild,cuoi=n?.data;if(!cuoi||n.dangChay)return;const m=/[\d.]+(?:,(\d+))?/.exec(cuoi);if(!m)return;n.dangChay=true;const x=+m[0].replace(/\./g,"").replace(",","."),le=m[1]?.length||0,b=performance.now();
-    const chay=l=>{const p=Math.min(1,(l-b)/900),v=(x*(1-(1-p)**3)).toFixed(le).split(".");if(p<1&&n.isConnected){n.data=cuoi.replace(m[0],v[0].replace(/\B(?=(\d{3})+$)/g,".")+(le?","+v[1]:""));requestAnimationFrame(chay)}else n.data=cuoi};
+  if(!che)o.querySelectorAll(".so,.q-so").forEach(e=>{const n=e.firstChild,cuoi=n?.data;if(!cuoi||n.dangChay)return;const en=NN==="en",m=(en?/[\d,]+(?:\.(\d+))?/:/[\d.]+(?:,(\d+))?/).exec(cuoi);if(!m)return;n.dangChay=true;const x=+(en?m[0].replace(/,/g,""):m[0].replace(/\./g,"").replace(",",".")),le=m[1]?.length||0,b=performance.now();
+    const chay=l=>{const p=Math.min(1,(l-b)/900),v=(x*(1-(1-p)**3)).toFixed(le).split(".");if(p<1&&n.isConnected){n.data=cuoi.replace(m[0],v[0].replace(/\B(?=(\d{3})+$)/g,en?",":".")+(le?(en?".":",")+v[1]:""));requestAnimationFrame(chay)}else n.data=cuoi};
     requestAnimationFrame(chay);setTimeout(()=>{n.data=cuoi;n.dangChay=false},1100)})}
 /* Bấm vào nút hoặc mục có biểu tượng thì biểu tượng nảy nhẹ. */
 document.addEventListener("click",e=>{const i=e.target.closest("button,a,.bang")?.querySelector(".ic");if(!i||itDong.matches)return;i.classList.remove("nay");void i.getBoundingClientRect();i.classList.add("nay")});
@@ -1150,7 +2354,7 @@ function veCuaToi(){const co=S.rows.length>0,nay=homNay(),o=(ten,x,phu,lop="")=>
   const v=[];if(dl&&F&&F.hut)v.push(["canh",F.day.thap<0?`Tuần ${F.day.so} thiếu tiền`:`Tuần ${F.day.so} dưới dự phòng ${tien(F.hut)}`,"xoay","Xem phương án"]);if(cd.length)v.push(["khien",`${cd.length} khoản chi chờ duyệt`,"duyetchi","Duyệt"]);if(qh.length)v.push(["khach",`${qh.length} khách quá hạn, tổng ${tien(no.qua)}`,"congno","Nhắc nợ"]);if(cc.length)v.push(["vi",`${cc.length} khoản đã duyệt, chưa ghi chi`,"phieu","Ghi chi"]);if(hd.length&&CO_AI)v.push(["hd",`${hd.length} hóa đơn chờ duyệt`,"hoadon","Xem"]);
   $("ct-viec").innerHTML=v.map(([i,a,h,n])=>`<li>${ic(i)}<span>${a}</span><a href="#${h}">${n}</a></li>`).join("")||"<li><span></span><span>Hôm nay không có việc nào.</span></li>"}
 /* Nhãn đổi theo bộ số liệu đang xem, để ví dụ và số liệu thật không lẫn nhau. */
-function veBo(){moiChat();document.body.classList.toggle("vidu",!!S.vidu);const n=S.vidu?"Tổng quan":"Trang của tôi",o=$("nav-ct");TEN_TRANG.cuatoi=n;o.dataset.ten=n;o.querySelector("span").textContent=n;$("tk-bo").querySelector("span").textContent=S.vidu?"Về số liệu của tôi":"Xem công ty ví dụ";if(document.body.dataset.trang==="cuatoi"){$("duong").innerHTML=`<b>${n}</b>`;document.title=n+" | Trợ lý dòng tiền"}}
+function veBo(){batMau(!!(S.vidu||S.mau));moiChat();document.body.classList.toggle("vidu",!!S.vidu);const n=S.vidu?"Tổng quan":"Trang của tôi",o=$("nav-ct");TEN_TRANG.cuatoi=n;o.dataset.ten=n;o.querySelector("span").textContent=n;$("tk-bo").querySelector("span").textContent=S.vidu?"Về số liệu của tôi":"Xem công ty ví dụ";if(document.body.dataset.trang==="cuatoi"){$("duong").innerHTML=`<b>${n}</b>`;document.title=L(n)+" | "+L("Trợ lý dòng tiền")}}
 const doiBo=()=>{if(chuyenBo(!S.vidu))mo1("cuatoi");$("tk-menu").open=false};$("tk-bo").onclick=$("vd-ve").onclick=doiBo;
 document.querySelectorAll("[data-cuon]").forEach(b=>b.onclick=()=>{$("gt-mo").open=false;const k=itDong.matches?"instant":"smooth";if(b.dataset.cuon==="chao")document.body.scrollTo({top:0,behavior:k});else $(b.dataset.cuon).scrollIntoView({behavior:k})});
 document.addEventListener("click",e=>{if(!e.target.closest("#gt-mo"))$("gt-mo").open=false});
@@ -1187,7 +2391,7 @@ $("hd-viec").innerHTML=VIEC.map((v,i)=>`<details name="hdv"><summary>${v[0]}</su
 /* veCu=true: xem trên số liệu ví dụ, xong thì trả lại đúng bộ số liệu và trang đang xem. */
 function batChi(ds,veCu){boMoi();if($("hd-sach").open)$("hd-sach").close();const bo=!!S.vidu,trang=document.body.dataset.trang;if(veCu&&!chuyenBo(true))return;CD={ds:ds.filter(coB),i:0,bo,trang,veCu};$("chi").showModal();veChi()}
 function veChi(){const[t,q,ten,y]=BUOC[CD.ds[CD.i]],n=CD.ds.length;if(t&&document.body.dataset.trang!==t)mo1(t,!CD.veCu);$("chi-ten").textContent=ten;$("chi-y").textContent=y;$("chi-dem").textContent=n>1?`${CD.i+1} trên ${n}`:"";$("chi-lui").hidden=!CD.i;$("chi-tiep").textContent=CD.i===n-1?"Xong":"Tiếp";
-  const e=document.querySelector(q);if(e){const g=e.closest("details:not([open])");if(g&&g!==e)g.open=true;if(!e.closest("#dau"))document.body.scrollBy({top:e.getBoundingClientRect().top-$("dau").offsetHeight-20,behavior:"instant"})}datChi();$("chi-ten").focus({preventScroll:true})}
+  const e=document.querySelector(q);if(e){const g=e.closest("details:not([open])");if(g&&g!==e)g.open=true;if(!e.closest("#dau"))document.body.scrollBy({top:e.getBoundingClientRect().top-$("dau").offsetHeight-20,behavior:"instant"})}dichNgay();datChi();$("chi-ten").focus({preventScroll:true})}
 /* Đặt khung sáng quanh phần tử, thẻ lời nằm dưới; không đủ chỗ thì nằm trên, vẫn không đủ thì nằm sát đáy. */
 function datChi(){if(!CD)return;const e=document.querySelector(BUOC[CD.ds[CD.i]][1]),o=$("chi-o"),h=$("chi-the"),W=document.documentElement.clientWidth,H=innerHeight,p=6,m=12,d=e?.getClientRects().length?e.getBoundingClientRect():null,ch=h.offsetHeight,cw=h.offsetWidth;
   if(!d){Object.assign(o.style,{left:W/2+"px",top:H/2+"px",width:0,height:0,borderWidth:0});h.style.left=(W-cw)/2+"px";h.style.top=(H-ch)/2+"px";return}
@@ -1203,7 +2407,7 @@ addEventListener("resize",datChi);document.body.addEventListener("scroll",datChi
 /* ---- mở trang ---- */
 mo1(history.state?.t||location.hash.slice(1),false);
 const mo=d=>{try{const c=localStorage.getItem(KHOA),x=JSON.parse(c);/* bản cũ chỉ có một chỗ lưu chung */if(hop(x)){const k=khoaBo(x.vidu);if(!localStorage.getItem(k))localStorage.setItem(k,c);gd.bo??=x.vidu?"vidu":"toi";localStorage.removeItem(KHOA)}}catch{}
-  if(hop(d)){KHO[khoaBo(d.vidu)]=JSON.stringify(d);gd.bo=d.vidu?"vidu":"toi"}S=layBo(!TK||gd.bo==="vidu");if(TK){gd.bo=S.vidu?"vidu":"toi";luuGD()}$("hd-congty").value=S.ct;bang();tinh();veHD()};
+  if(hop(d)){KHO[khoaBo(d.vidu)]=JSON.stringify(d);gd.bo=d.vidu?"vidu":"toi"}S=layBo(!TK||gd.bo==="vidu");if(TK){gd.bo=S.vidu?"vidu":"toi";luuGD()}$("hd-congty").value=S.ct;bang();tinh();veHD();if(NN==="en")batDich(true)};
 if(window.claude?.hot?.ready)window.claude.hot.ready(mo);else mo(window.claude?.hot?.data);
 if(CO_AI){guiST("componentReady",{apiVersion:1});guiST("setFrameHeight",{height:900})}
 }</script></body></html>
